@@ -1,4 +1,10 @@
-import { HomePage, LoginPage, PrivacyPage, TermsPage, ContactPage } from '../../routes.jsx'
+import {
+  HomePage,
+  LoginPage,
+  PrivacyPage,
+  TermsPage,
+  ContactPage,
+} from '../../constants/routes/RouteConstants.jsx'
 
 /**
  * The route component each written-out document needs in hand before the app

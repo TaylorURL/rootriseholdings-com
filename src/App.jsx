@@ -24,7 +24,7 @@ import {
   DemoAccountPage,
   InsightsPage,
   AccountPage,
-} from './routes.jsx'
+} from './constants/routes/RouteConstants.jsx'
 
 /**
  * Every route change opens at the top of the page. A jump to a #hash is left
