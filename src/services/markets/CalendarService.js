@@ -1,4 +1,4 @@
-import { ctDateKey, formatCt } from '../time.js'
+import { ctDateKey, formatCt } from '../../lib/time.js'
 
 /**
  * Economic calendar. The weekly feed is fetched through the site's own
