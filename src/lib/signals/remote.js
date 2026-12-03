@@ -1,5 +1,5 @@
 import { loadSupabase } from '../supabase.js'
-import { fromRow } from './row.js'
+import { fromRow } from '../../utils/signals/SignalRowUtility.js'
 
 /**
  * Reading the published record.

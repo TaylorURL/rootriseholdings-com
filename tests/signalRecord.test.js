@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { fromRow, toRow } from '../src/lib/signals/row.js'
+import { fromRow, toRow } from '../src/utils/signals/SignalRowUtility.js'
 import { loadPreferences, savePreferences } from '../src/lib/signals/store.js'
 
 /** A signal in the engine's own shape, with every optional field populated. */
