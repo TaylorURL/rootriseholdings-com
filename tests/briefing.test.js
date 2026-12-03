@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { composeBriefing, editionForMoment } from '../src/lib/briefing/compose.js'
+import { composeBriefing, editionForMoment } from '../src/utils/briefings/BriefingUtility.js'
 import { computeDayState } from '../src/lib/journal/rules.js'
 import { analyzeStructure } from '../src/lib/smc/structure.js'
 

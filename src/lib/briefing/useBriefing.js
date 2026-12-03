@@ -7,7 +7,7 @@ import { analyzeStructure } from '../smc/structure.js'
 import { presetFor } from '../smc/presets.js'
 import { useInstrumentQuotes } from '../marketData/instrumentQuotes.js'
 import { ctDateKey } from '../time.js'
-import { composeBriefing, editionForMoment } from './compose.js'
+import { composeBriefing, editionForMoment } from '../../utils/briefings/BriefingUtility.js'
 
 /**
  * Fetch-and-compose hook behind the briefing page. Fetched resources cache in

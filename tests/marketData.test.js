@@ -5,7 +5,7 @@ import { oandaInstrumentFor, oandaQuery, toChartPayload } from '../src/lib/marke
 import { normalizeCalendar } from '../src/lib/marketData/calendar.js'
 import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../src/lib/time.js'
 import { sessionForCtMinutes } from '../src/constants/risk/RiskRuleConstants.js'
-import { editionForMoment } from '../src/lib/briefing/compose.js'
+import { editionForMoment } from '../src/utils/briefings/BriefingUtility.js'
 
 /**
  * A chart response in the shape the feed returns it: OHLCV arrays aligned to the

@@ -4,9 +4,9 @@ import {
   INSTRUMENT_META,
   decimalsForInstrument,
 } from '../../constants/instruments/InstrumentConstants.js'
-import { narrateInstrument } from '../smc/narrate.js'
-import { NO_VALUE } from '../format.js'
-import { ctMinutesOfDay, formatCt, sessionForMoment } from '../time.js'
+import { narrateInstrument } from '../../lib/smc/narrate.js'
+import { NO_VALUE } from '../../lib/format.js'
+import { ctMinutesOfDay, formatCt, sessionForMoment } from '../../lib/time.js'
 
 /**
  * The nine-section briefing, assembled from live resources. Section text is
