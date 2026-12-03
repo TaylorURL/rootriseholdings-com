@@ -9,7 +9,7 @@ import path from 'node:path'
  * writes the documents.
  */
 /** The route whose chunk the home document preloads. */
-const HOME_MODULE = 'pages/marketing/HomePage'
+const HOME_MODULE = 'views/marketing/HomeView'
 
 export function routeDocuments() {
   let homeChunks = []
