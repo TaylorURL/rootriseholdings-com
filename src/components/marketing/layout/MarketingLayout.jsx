@@ -6,7 +6,7 @@ import SkipLink from '../../layout/SkipLink'
 import RoutePending from '../../layout/RoutePending'
 import SplitRail from '@taylorurl/split-rail'
 import { useTheme } from '../../../context/ThemeContext'
-import { useRouteFocus } from '../../../lib/routing/useRouteFocus'
+import { useRouteFocus } from '../../../hooks/routes/useRouteFocus'
 
 /** Scroll to the top on route change, or to the section a #hash names. */
 function useScrollOnNavigate() {
