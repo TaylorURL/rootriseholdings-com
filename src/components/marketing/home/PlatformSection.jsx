@@ -1,6 +1,6 @@
 import { Section, SectionHeading } from '../Section'
 import Plate from '../Plate'
-import { PLATFORM_FEATURES } from '../../../lib/copy/content'
+import { PLATFORM_FEATURES } from '../../../constants/marketing/MarketingContentConstants'
 import { SpotlightCard } from '../../motion/Spotlight'
 import Reveal from '../../motion/Reveal'
 

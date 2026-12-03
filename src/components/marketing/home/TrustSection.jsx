@@ -2,7 +2,7 @@ import { Section } from '../Section'
 import Eyebrow from '../Eyebrow'
 import Reveal from '../../motion/Reveal'
 import { COMPLIANCE } from '../../../constants/brand/BrandConstants'
-import { TRUST_PILLARS } from '../../../lib/copy/content'
+import { TRUST_PILLARS } from '../../../constants/marketing/MarketingContentConstants'
 import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
 
 /**
