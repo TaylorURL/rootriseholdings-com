@@ -5,7 +5,7 @@ import { Figure, FigureRow } from '../ui/Figures'
 import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants'
 import { computeRealisedR } from '../../constants/risk/RiskRuleConstants'
 import { useJournal } from '../../context/JournalContext'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCt } from '../../lib/time.js'
 import { formatCurrency, formatInstrumentPrice, formatR, signedColor } from '../../lib/format'
 

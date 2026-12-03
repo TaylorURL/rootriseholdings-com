@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * The native select, dressed as a field.

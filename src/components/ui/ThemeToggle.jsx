@@ -1,6 +1,6 @@
 import { Moon, Sun, SunMoon } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * The icon names the theme the next press lands on, so the control reads as

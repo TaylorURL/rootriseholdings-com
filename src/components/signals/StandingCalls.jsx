@@ -1,6 +1,6 @@
 import TradeCallCard from './TradeCallCard'
 import { PANEL_TITLE } from '../ui/Figures'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCt } from '../../lib/time'
 
 /**

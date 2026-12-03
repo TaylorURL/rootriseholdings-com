@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * The one loading placeholder primitive. Every deferred surface builds its

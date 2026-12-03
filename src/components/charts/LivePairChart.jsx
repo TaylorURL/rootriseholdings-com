@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createChart } from 'lightweight-charts'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import { useInstrumentQuote } from '../../lib/marketData/instrumentQuotes.js'
 import { formatInstrumentPrice } from '../../lib/format'
 import { useTheme } from '../../context/ThemeContext'

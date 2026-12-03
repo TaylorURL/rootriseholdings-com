@@ -1,4 +1,4 @@
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * The line over a heading: the body face, small and quiet, in the Title Case the

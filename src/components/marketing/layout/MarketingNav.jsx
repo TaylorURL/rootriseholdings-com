@@ -6,7 +6,7 @@ import BrandMark from '../BrandMark'
 import MarketingButton from '../MarketingButton'
 import Plate from '../Plate'
 import { COMPLIANCE, NAV_GROUPS } from '../../../constants/brand/BrandConstants'
-import { cn } from '../../../lib/cn'
+import { cn } from '../../../utils/styles/ClassNameUtility'
 import { useAuth } from '../../../context/AuthContext'
 import { EASE_NAV } from '../../../lib/marketingMotion'
 

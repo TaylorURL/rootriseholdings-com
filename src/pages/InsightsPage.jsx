@@ -47,7 +47,7 @@ import { SETUP_TYPES, SESSIONS } from '../constants/risk/RiskRuleConstants'
 import { INSTRUMENT_META, INSTRUMENTS } from '../constants/instruments/InstrumentConstants'
 import { closedTrades, summarize, breakdownBy, dailyPnl, streaks } from '../lib/journal/stats.js'
 import { evaluatePropFirm } from '../lib/journal/propFirm.js'
-import { cn } from '../lib/cn'
+import { cn } from '../utils/styles/ClassNameUtility'
 import { formatCt } from '../lib/time.js'
 import { formatCurrency, formatR, signedColor, NO_VALUE } from '../lib/format'
 

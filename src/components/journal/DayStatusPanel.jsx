@@ -2,7 +2,7 @@ import Card from '../ui/Card'
 import Badge from '../ui/Badge'
 import { RULE_LABEL } from '../ui/Figures'
 import { RISK_RULES } from '../../constants/risk/RiskRuleConstants'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCurrency } from '../../lib/format'
 import { useJournal } from '../../context/JournalContext'
 

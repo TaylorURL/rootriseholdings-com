@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Sunrise, Sunset, Clock, ChevronDown, ChevronUp, RefreshCw, PencilLine } from 'lucide-react'
 import Badge from '../ui/Badge'
 import { PANEL_TITLE, RuleLabel } from '../ui/Figures'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import { Skeleton, SkeletonText, SkeletonRegion } from '../ui/Skeleton'
 
 const TONE_TO_VARIANT = {

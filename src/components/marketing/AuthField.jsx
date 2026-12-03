@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * One field, with its label, its optional leading icon and trailing control,

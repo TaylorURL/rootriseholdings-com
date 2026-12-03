@@ -1,5 +1,5 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import { useInstrumentQuotes } from '../../lib/marketData/instrumentQuotes.js'
 import { formatInstrumentPrice } from '../../lib/format'
 

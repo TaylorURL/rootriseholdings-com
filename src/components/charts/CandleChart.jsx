@@ -3,7 +3,7 @@ import { createChart } from 'lightweight-charts'
 import { useTheme } from '../../context/ThemeContext'
 import { chartOptions, resolveTokens } from '../../utils/charts/LWCThemeUtility'
 import { followChartWidth } from '../../utils/charts/ChartWidthUtility'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCt } from '../../lib/time.js'
 
 /**

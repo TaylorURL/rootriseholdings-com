@@ -1,4 +1,4 @@
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * The drawn art. Three plates on one 400x280 viewBox, sharing a ground and one

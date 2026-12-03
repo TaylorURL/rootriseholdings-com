@@ -14,7 +14,7 @@ import { useJournal } from '../context/JournalContext'
 import { INSTRUMENTS, INSTRUMENT_META } from '../constants/instruments/InstrumentConstants'
 import { SETUP_TYPES, SETUP_NAMES, SESSIONS } from '../constants/risk/RiskRuleConstants'
 import { closedTrades, summarize } from '../lib/journal/stats.js'
-import { cn } from '../lib/cn'
+import { cn } from '../utils/styles/ClassNameUtility'
 import { formatCt } from '../lib/time.js'
 import { formatCurrency, formatInstrumentPrice, formatR, signedColor } from '../lib/format'
 

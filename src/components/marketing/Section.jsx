@@ -1,4 +1,4 @@
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import Reveal from '../motion/Reveal'
 import Eyebrow from './Eyebrow'
 

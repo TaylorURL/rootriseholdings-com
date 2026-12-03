@@ -20,7 +20,7 @@ import {
 import { SETUP_NAMES } from '../constants/risk/RiskRuleConstants'
 import { formatInstrumentPrice, formatR, NO_VALUE } from '../lib/format'
 import { formatCt } from '../lib/time'
-import { cn } from '../lib/cn'
+import { cn } from '../utils/styles/ClassNameUtility'
 
 const HISTORY_TABS = ['All', 'Hit', 'Stopped', 'Expired']
 

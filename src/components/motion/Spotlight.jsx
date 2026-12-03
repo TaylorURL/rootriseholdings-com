@@ -1,5 +1,5 @@
 import { useCallback, useRef } from 'react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * @returns {{ ref: React.RefObject, onPointerMove: Function, onPointerLeave: Function }}

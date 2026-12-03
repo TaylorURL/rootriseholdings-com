@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import { titleForPath } from '../../constants/navigation/NavigationConstants'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * The block a page opens with.

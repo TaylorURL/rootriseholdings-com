@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { Skeleton, SkeletonRegion } from '../ui/Skeleton'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * Defers mounting a recharts chart until it scrolls into view, so the chart's

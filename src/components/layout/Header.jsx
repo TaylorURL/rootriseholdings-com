@@ -4,7 +4,7 @@ import { Menu } from 'lucide-react'
 import { NAV_GROUPS, titleForPath } from '../../constants/navigation/NavigationConstants'
 import ThemeToggle from '../ui/ThemeToggle'
 import { DESK_TIME_ZONE, sessionForMoment } from '../../lib/time.js'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 function useClock() {
   const [now, setNow] = useState(() => new Date())

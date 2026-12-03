@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { RULE_LABEL } from './Figures'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import { EASE_OUT } from '../../lib/marketingMotion'
 
 const ALIGN_CLASSES = {

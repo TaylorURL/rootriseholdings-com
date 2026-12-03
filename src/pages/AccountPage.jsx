@@ -26,7 +26,7 @@ import { parseJournal, serializeJournal } from '../lib/journal/store.js'
 import { formatCurrency } from '../lib/format'
 import { ctDateKey, formatCt } from '../lib/time.js'
 import { useInstrumentQuotes } from '../lib/marketData/instrumentQuotes.js'
-import { cn } from '../lib/cn'
+import { cn } from '../utils/styles/ClassNameUtility'
 
 /**
  * Labelled field wrapper. The label is bound with htmlFor rather than by

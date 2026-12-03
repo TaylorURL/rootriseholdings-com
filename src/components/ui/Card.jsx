@@ -1,5 +1,5 @@
 import { PANEL_TITLE } from './Figures'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * The panel everything in the terminal sits in.

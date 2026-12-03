@@ -1,5 +1,5 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 const VARIANT_CLASSES = {
   buy: 'bg-[var(--ds-positive-soft)] text-positive',

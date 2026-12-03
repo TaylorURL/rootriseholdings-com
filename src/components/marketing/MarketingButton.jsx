@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { Link } from 'react-router-dom'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * Three tiers, told apart by how loud the ground under the label is rather than
