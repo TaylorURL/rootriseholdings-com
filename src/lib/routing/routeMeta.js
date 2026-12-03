@@ -6,7 +6,7 @@ import {
   ROUTE_META,
   BREADCRUMB_TRAILS,
   BREADCRUMB_SCRIPT_ID,
-} from './routeMeta.data.js'
+} from '../../constants/routes/RouteMetaConstants.js'
 
 export { BREADCRUMB_TRAILS }
 

@@ -8,7 +8,7 @@ import {
   BREADCRUMB_TRAILS,
   BREADCRUMB_SCRIPT_ID,
   PRERENDERED_ROUTES,
-} from '../src/lib/routing/routeMeta.data.js'
+} from '../src/constants/routes/RouteMetaConstants.js'
 import { FAQ } from '../src/constants/marketing/FAQConstants.js'
 import { render } from '../dist-ssr/EntryServer.js'
 
