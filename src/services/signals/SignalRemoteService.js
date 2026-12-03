@@ -1,4 +1,4 @@
-import { loadSupabase } from '../../lib/supabase.js'
+import { loadSupabase } from '../supabase/SupabaseService.js'
 import { fromRow } from '../../utils/signals/SignalRowUtility.js'
 
 /**

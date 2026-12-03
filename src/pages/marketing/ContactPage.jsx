@@ -6,7 +6,7 @@ import MarketingButton from '../../components/marketing/MarketingButton'
 import AuthField from '../../components/marketing/AuthField'
 import ClosingCta from '../../components/marketing/ClosingCTA'
 import { COMPLIANCE } from '../../constants/brand/BrandConstants'
-import { loadSupabase } from '../../lib/supabase'
+import { loadSupabase } from '../../services/supabase/SupabaseService'
 
 const EMPTY = { name: '', email: '', message: '' }
 

@@ -7,7 +7,7 @@ import {
 } from '../services/journals/JournalStoreService.js'
 import { reconcile, sameRecord } from '../utils/journals/JournalMergeUtility.js'
 import { fetchJournal, pushJournal } from '../services/journals/JournalRemoteService.js'
-import { loadSupabase } from '../lib/supabase'
+import { loadSupabase } from '../services/supabase/SupabaseService'
 import { useAuth } from './AuthContext.jsx'
 import {
   createTrade,
