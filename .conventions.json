@@ -1,0 +1,10 @@
+{
+  "src": ["src", "lib", "api"],
+  "entry": ["src/main.jsx", "src/EntryServer.jsx", "src/App.jsx"],
+  "acronyms": ["SEO", "FAQ", "CTA", "SMC", "FX", "DXY", "OANDA", "LWC"],
+  "names": ["Trenton", "Trent", "Taylor"],
+  "keep": ["api"],
+  "keepWhy": {
+    "api": "Vercel serves each file under api/ at the URL its path spells and requires functions to live there. /api/version is read by the live check in TaylorURL/.github (ship/live.sh), /api/sweep is called by the Vercel cron, and /api/calendar and /api/market back the /data rewrites the live site and cached pages call. Only these four endpoint files stay; the helpers move to lib/."
+  }
+}
