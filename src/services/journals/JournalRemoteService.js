@@ -1,8 +1,6 @@
 /**
- * The journal on the account: one row per user in `public.journals`, holding the same document
- * JournalStoreService keeps locally, so moving between them is a plain copy. Nothing here
- * throws: an unreachable account leaves the reader on the local copy, and each function
- * reports what happened.
+ * One row per user, holding the same document JournalStoreService keeps locally. Nothing here
+ * throws: an unreachable account leaves the reader on the local copy.
  */
 
 const TABLE = 'journals'
@@ -66,9 +64,8 @@ export async function fetchJournal(supabase, userId) {
 }
 
 /**
- * Writes the journal to the account. `upsert` on the key, so two tabs saving at once do not
- * both try to insert. `updated_at` is set by a database trigger, so a wrong browser clock
- * cannot make an old record look new.
+ * `upsert`, so two tabs saving at once do not both insert. A database trigger sets `updated_at`,
+ * so a wrong browser clock cannot make an old record look new.
  *
  * @param {object} supabase
  * @param {string} userId

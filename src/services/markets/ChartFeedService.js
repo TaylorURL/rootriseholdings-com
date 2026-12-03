@@ -1,8 +1,6 @@
 /**
- * The market data client. Every read goes through this site's `/data/market`, which answers
- * in one chart shape whatever upstream filled it. A quote is the last bar of a series, so one
- * response gives both. A failed read returns a reason instead of null, so "no data" and
- * "could not reach the feed" stay different.
+ * Every read goes through `/data/market`, one chart shape whatever upstream filled it. A failed
+ * read returns a reason, not null, so "no data" and "could not reach the feed" stay apart.
  */
 
 /** Where the browser reaches the proxied chart endpoint. */

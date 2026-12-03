@@ -1,7 +1,6 @@
 /**
- * The Supabase client. The URL and publishable key are meant to be public (row-level security
- * protects the data) and default to the project's values, so the app runs with no `.env`.
- * Loaded on demand, so its 100 KB stays out of the entry bundle.
+ * The URL and publishable key are public by design (row-level security protects the data), so
+ * they default to the project's values and the app runs with no `.env`.
  */
 const SUPABASE_URL =
   import.meta.env?.VITE_SUPABASE_URL ?? 'https://pwvlzopjbuwsaaqtnrkc.supabase.co'

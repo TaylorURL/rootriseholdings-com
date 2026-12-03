@@ -1,7 +1,6 @@
 /**
- * Saves the journal in browser storage as one versioned record (trades, settings, day plans).
- * Every change goes through {@link saveJournal}. Storage is a parameter (localStorage by
- * default), so tests can pass a plain object.
+ * The journal in browser storage as one versioned record. Storage is a parameter (localStorage
+ * by default), so tests can pass a plain object.
  */
 const STORAGE_KEY = 'rr.journal.v1'
 const VERSION = 1
@@ -33,9 +32,8 @@ function defaultStorage() {
 }
 
 /**
- * A parsed record in the shape this version holds, or null when it is not a
- * journal this version can read. Missing settings and plans are filled from
- * the empty journal, so a record written before a field existed still loads.
+ * Null when this version cannot read it. Missing fields are filled from the empty journal, so a
+ * record written before a field existed still loads.
  *
  * @param {unknown} parsed
  * @returns {object | null}

@@ -3,9 +3,8 @@ import { Component, lazy } from 'react'
 const RELOAD_KEY = 'rr.chunk-reload'
 
 /**
- * True when a chunk failed because a new deploy renamed it while the tab still had the old
- * page. iOS Safari 26 reports the same failure through the lazy component's `_result`, so
- * that message counts too.
+ * True when a new deploy renamed a chunk the open tab still asks for. iOS Safari 26 reports it
+ * through the lazy component's `_result`, so that message counts too.
  */
 function isStaleChunkError(error) {
   if (!error) return false
@@ -26,9 +25,8 @@ function isStaleChunkError(error) {
 }
 
 /**
- * Reloads once so the browser gets the current page and its chunk names. A sessionStorage
- * timestamp stops a reload loop when the server itself is broken. Returns true when a reload
- * was scheduled. main.jsx uses it too.
+ * Returns true when a reload was scheduled. A sessionStorage timestamp stops a reload loop when
+ * the server itself is broken.
  */
 export function reloadOnce() {
   try {
@@ -79,9 +77,8 @@ export function withChunkReload(load) {
 }
 
 /**
- * A route that loads its own code and renders at once when that code is already preloaded.
- * Plain `React.lazy` always suspends on first render, which would swap a prerendered page
- * for the loading state. Reloads once if a deploy renamed the chunk.
+ * Renders at once when the code is already preloaded: plain `React.lazy` always suspends first,
+ * which would swap a prerendered page for the loading state.
  */
 export function lazyRoute(loader) {
   const safeLoader = withChunkReload(loader)

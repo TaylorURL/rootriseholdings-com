@@ -8,8 +8,7 @@ import {
   setFeedOrigin,
 } from '../ChartFeedService.js'
 
-// An unknown ticker and a total outage once gave the same answer (an empty 200), so the desk
-// read as unpriced. These tests keep the two apart.
+// An unknown ticker and a total outage must give different answers.
 
 /** A response object that records what the handler said rather than sending it. */
 function recorder() {
@@ -173,8 +172,8 @@ test('every reason a read can fail for has something a reader can be told', () =
   }
 })
 
-// A stored copy looks just like a live read, so the desk once published prices hours old.
-// The copy now says how old it is, and past a few bars it isn't served.
+// A stored copy looks like a live read, so it says how old it is, and past a few bars it isn't
+// served.
 test('a stored copy says how far behind the tape it is', async (t) => {
   let live = true
   stubFetch(t, async () => {
