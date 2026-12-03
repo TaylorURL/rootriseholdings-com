@@ -18,7 +18,7 @@ import {
 } from '../constants/instruments/InstrumentConstants'
 import { useInstrumentQuotes } from '../hooks/markets/useInstrumentQuotes.js'
 import { useSignals } from '../context/SignalsContext'
-import { narrateInstrument } from '../lib/smc/narrate.js'
+import { narrateInstrument } from '../utils/smc/SMCNarrationUtility.js'
 import { cn } from '../utils/styles/ClassNameUtility'
 import { formatInstrumentPrice, signedColor, NO_VALUE } from '../utils/formatting/FormatUtility'
 

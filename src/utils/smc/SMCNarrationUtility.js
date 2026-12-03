@@ -1,5 +1,5 @@
 import { describeSideConstraint } from '../../constants/instruments/InstrumentConstants.js'
-import { OTE_ZONE } from './structure.js'
+import { OTE_ZONE } from '../../lib/smc/structure.js'
 
 /**
  * Renders a structure read as briefing prose. Every sentence is a restatement
