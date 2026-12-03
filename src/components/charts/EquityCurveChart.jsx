@@ -24,7 +24,7 @@ import {
   formatDayTick,
   formatUsdTick,
   niceTicks,
-} from './chartTheme'
+} from '../../constants/charts/ChartThemeConstants'
 
 /**
  * The equity curve.

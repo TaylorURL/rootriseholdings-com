@@ -36,7 +36,7 @@ import {
   formatDayTick,
   formatUsdTick,
   niceTicks,
-} from '../components/charts/chartTheme'
+} from '../constants/charts/ChartThemeConstants'
 import PageHeader from '../components/ui/PageHeader'
 import Card from '../components/ui/Card'
 import { Figure, FigureRow, RuleLabel, RULE_LABEL } from '../components/ui/Figures'
