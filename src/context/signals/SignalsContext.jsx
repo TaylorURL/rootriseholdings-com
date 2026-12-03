@@ -8,7 +8,7 @@ import {
   describeSignal,
   notificationState,
   sendNotification,
-} from '../../services/alerts/NotifyService.js'
+} from '../../services/notifications/NotifyService.js'
 import {
   INSTRUMENT_META,
   decimalsForInstrument,

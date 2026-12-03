@@ -12,7 +12,7 @@ import { Skeleton, SkeletonRegion } from '../../components/ui/Skeleton'
 import { useSignals } from '../../context/signals/SignalsContext'
 import { PUBLISHED_INSTRUMENTS } from '../../utils/signals/SignalEngineUtility.js'
 import { SETTLED } from '../../models/signals/Signal.js'
-import { requestNotificationAccess } from '../../services/alerts/NotifyService.js'
+import { requestNotificationAccess } from '../../services/notifications/NotifyService.js'
 import {
   INSTRUMENT_META,
   decimalsForInstrument,
