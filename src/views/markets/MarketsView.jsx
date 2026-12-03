@@ -1,26 +1,26 @@
 import { useMemo, useRef, useState } from 'react'
 import { Eye } from 'lucide-react'
-import PageHeader from '../components/ui/PageHeader'
-import SegmentedTabs from '../components/ui/SegmentedTabs'
-import SearchInput from '../components/ui/SearchInput'
-import Badge from '../components/ui/Badge'
-import { Figure, FigureRow, RuleLabel } from '../components/ui/Figures'
-import CandleChart from '../components/charts/CandleChart'
-import ChartInView from '../components/charts/ChartInViewport'
-import { Skeleton, SkeletonText, SkeletonRegion } from '../components/ui/Skeleton'
-import TradeCallCard from '../components/signals/TradeCallCard'
+import PageHeader from '../../components/ui/PageHeader'
+import SegmentedTabs from '../../components/ui/SegmentedTabs'
+import SearchInput from '../../components/ui/SearchInput'
+import Badge from '../../components/ui/Badge'
+import { Figure, FigureRow, RuleLabel } from '../../components/ui/Figures'
+import CandleChart from '../../components/charts/CandleChart'
+import ChartInView from '../../components/charts/ChartInViewport'
+import { Skeleton, SkeletonText, SkeletonRegion } from '../../components/ui/Skeleton'
+import TradeCallCard from '../../components/signals/TradeCallCard'
 import {
   INSTRUMENTS,
   INSTRUMENT_CATEGORIES,
   INSTRUMENT_META,
   decimalsForInstrument,
   describeSideConstraint,
-} from '../constants/instruments/InstrumentConstants'
-import { useInstrumentQuotes } from '../hooks/markets/useInstrumentQuotes.js'
-import { useSignals } from '../context/signals/SignalsContext'
-import { narrateInstrument } from '../utils/smc/SMCNarrationUtility.js'
-import { cn } from '../utils/styles/ClassNameUtility'
-import { formatInstrumentPrice, signedColor, NO_VALUE } from '../utils/formatting/FormatUtility'
+} from '../../constants/instruments/InstrumentConstants'
+import { useInstrumentQuotes } from '../../hooks/markets/useInstrumentQuotes.js'
+import { useSignals } from '../../context/signals/SignalsContext'
+import { narrateInstrument } from '../../utils/smc/SMCNarrationUtility.js'
+import { cn } from '../../utils/styles/ClassNameUtility'
+import { formatInstrumentPrice, signedColor, NO_VALUE } from '../../utils/formatting/FormatUtility'
 
 /** The plural each instrument class filters under. */
 const CLASS_LABELS = {
