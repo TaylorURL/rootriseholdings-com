@@ -1,19 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { PUBLISHED_INSTRUMENTS, readInstrument } from '../utils/signals/SignalEngineUtility.js'
-import { SETTLED, signalStats } from '../models/signals/Signal.js'
-import { fetchLastSweep, fetchSignals } from '../services/signals/SignalRemoteService.js'
-import { describeFeedFailure } from '../services/markets/ChartFeedService.js'
-import { loadPreferences, savePreferences } from '../services/signals/SignalPreferenceService.js'
+import { PUBLISHED_INSTRUMENTS, readInstrument } from '../../utils/signals/SignalEngineUtility.js'
+import { SETTLED, signalStats } from '../../models/signals/Signal.js'
+import { fetchLastSweep, fetchSignals } from '../../services/signals/SignalRemoteService.js'
+import { describeFeedFailure } from '../../services/markets/ChartFeedService.js'
+import { loadPreferences, savePreferences } from '../../services/signals/SignalPreferenceService.js'
 import {
   describeSignal,
   notificationState,
   sendNotification,
-} from '../services/alerts/NotifyService.js'
+} from '../../services/alerts/NotifyService.js'
 import {
   INSTRUMENT_META,
   decimalsForInstrument,
-} from '../constants/instruments/InstrumentConstants.js'
-import { formatInstrumentPrice } from '../utils/formatting/FormatUtility.js'
+} from '../../constants/instruments/InstrumentConstants.js'
+import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility.js'
 
 /**
  * The record, and the live read of structure beside it.

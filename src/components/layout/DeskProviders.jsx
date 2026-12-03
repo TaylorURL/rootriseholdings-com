@@ -1,5 +1,5 @@
 import { JournalProvider } from '../../context/journals/JournalContext'
-import { SignalsProvider } from '../../context/SignalsContext'
+import { SignalsProvider } from '../../context/signals/SignalsContext'
 
 /**
  * The journal and the signal sweep belong to the terminal alone. Both open on

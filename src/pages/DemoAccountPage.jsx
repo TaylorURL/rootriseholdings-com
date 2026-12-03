@@ -6,7 +6,7 @@ import { SideBadge } from '../components/ui/Badge'
 import { Figure, FigureRow, PANEL_TITLE, RuleLabel } from '../components/ui/Figures'
 import EquityCurveChart from '../components/charts/EquityCurveChart'
 import ChartInView from '../components/charts/ChartInViewport'
-import { useSignals } from '../context/SignalsContext'
+import { useSignals } from '../context/signals/SignalsContext'
 import { buildDemoBook, DEMO_BOOK } from '../utils/demo/DemoBookUtility.js'
 import {
   INSTRUMENT_META,
