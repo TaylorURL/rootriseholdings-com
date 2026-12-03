@@ -303,11 +303,6 @@
     box-shadow: var(--ds-raise);
   }
 
-  .edge-ring {
-    border-radius: var(--ds-r-card);
-    box-shadow: var(--ds-edge);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .card-lift:hover,
     .panel:hover {
@@ -445,12 +440,6 @@
     font-weight: 500;
     color: var(--ds-text-muted);
     box-shadow: 0 0 0 1px var(--ds-border-strong);
-  }
-
-  .chip-accent {
-    background-color: var(--ds-accent-soft);
-    color: var(--ds-accent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ds-accent) 24%, transparent);
   }
 
   /* Fields. The focus state is a ring the field grows, not a colour it swaps,
@@ -659,14 +648,6 @@
     pointer-events: none;
   }
 
-  .grid-blueprint-fine {
-    background-image:
-      linear-gradient(90deg, var(--ds-rule-fine) 1px, transparent 1px),
-      linear-gradient(var(--ds-rule-fine) 1px, transparent 1px);
-    background-size: 48px 48px;
-    pointer-events: none;
-  }
-
   /* Fades the grid out toward the edges so it reads as texture under the
      content rather than as a sheet the section is printed on. */
   .grid-fade {
@@ -711,10 +692,6 @@
     background: var(--ds-accent-face);
   }
 
-  .inset-face {
-    background: var(--ds-inset);
-  }
-
   .plate-face {
     background: var(--ds-plate-face);
   }
@@ -726,11 +703,6 @@
 
   .accent-glow-strong {
     background: radial-gradient(ellipse at center, var(--ds-glow-strong), transparent 70%);
-    pointer-events: none;
-  }
-
-  .bg-mesh {
-    background-image: var(--ds-mesh);
     pointer-events: none;
   }
 
@@ -822,17 +794,6 @@
     display: flex;
     width: max-content;
     animation: ticker-scroll 48s linear infinite;
-  }
-
-  /* Big quiet type used as texture. Never carries a string that has to be read;
-     the sentence it stands for is given to a screen reader separately. */
-  .type-ghost {
-    color: var(--ds-text-ghost);
-    font-size: clamp(2.4rem, 8.5vw, 6.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    font-weight: 600;
-    user-select: none;
   }
 
   /* A section below the fold is not laid out until it is near the viewport; the
@@ -958,11 +919,6 @@
      rail does not sit under the home indicator. */
   .safe-b {
     padding-bottom: max(0px, env(safe-area-inset-bottom));
-  }
-
-  .safe-x {
-    padding-left: max(0px, env(safe-area-inset-left));
-    padding-right: max(0px, env(safe-area-inset-right));
   }
 }
 
