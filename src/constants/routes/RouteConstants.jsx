@@ -26,7 +26,7 @@ export const RequireAuth = lazyRoute(() => import('../../components/auth/Require
 export const DeskProviders = lazyRoute(() => import('../../components/layout/DeskProviders'))
 export const AppShell = lazyRoute(() => import('../../components/layout/AppShell'))
 
-export const DashboardPage = lazyRoute(() => import('../../pages/DashboardPage'))
+export const DashboardPage = lazyRoute(() => import('../../views/dashboard/DashboardView'))
 export const BriefingPage = lazyRoute(() => import('../../views/briefings/BriefingView'))
 export const JournalPage = lazyRoute(() => import('../../pages/JournalPage'))
 export const MarketsPage = lazyRoute(() => import('../../pages/MarketsPage'))

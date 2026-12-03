@@ -1,30 +1,30 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Newspaper, NotebookPen, Radio, TrendingUp } from 'lucide-react'
-import { SideBadge } from '../components/ui/Badge'
-import { Figure, FigureRow, PANEL_TITLE } from '../components/ui/Figures'
-import Card from '../components/ui/Card'
-import StandingCalls from '../components/signals/StandingCalls'
-import EquityCurveChart from '../components/charts/EquityCurveChart'
-import ChartInView from '../components/charts/ChartInViewport'
-import DailyBriefing from '../components/briefing/DailyBriefing'
-import DayStatusPanel from '../components/journal/DayStatusPanel'
-import { useJournal } from '../context/journals/JournalContext'
-import { useSignals } from '../context/signals/SignalsContext'
-import { useBriefing } from '../hooks/briefings/useBriefing.js'
-import { SETTLED } from '../models/signals/Signal.js'
-import { INSTRUMENT_META } from '../constants/instruments/InstrumentConstants'
-import { SETUP_NAMES } from '../constants/risk/RiskRuleConstants'
-import { closedTrades, equityCurve, summarize } from '../utils/journals/JournalStatsUtility.js'
-import { DESK_TIME_ZONE, formatCt, sessionForMoment } from '../utils/time/DeskTimeUtility.js'
-import { cn } from '../utils/styles/ClassNameUtility'
+import { SideBadge } from '../../components/ui/Badge'
+import { Figure, FigureRow, PANEL_TITLE } from '../../components/ui/Figures'
+import Card from '../../components/ui/Card'
+import StandingCalls from '../../components/signals/StandingCalls'
+import EquityCurveChart from '../../components/charts/EquityCurveChart'
+import ChartInView from '../../components/charts/ChartInViewport'
+import DailyBriefing from '../../components/briefing/DailyBriefing'
+import DayStatusPanel from '../../components/journal/DayStatusPanel'
+import { useJournal } from '../../context/journals/JournalContext'
+import { useSignals } from '../../context/signals/SignalsContext'
+import { useBriefing } from '../../hooks/briefings/useBriefing.js'
+import { SETTLED } from '../../models/signals/Signal.js'
+import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants'
+import { SETUP_NAMES } from '../../constants/risk/RiskRuleConstants'
+import { closedTrades, equityCurve, summarize } from '../../utils/journals/JournalStatsUtility.js'
+import { DESK_TIME_ZONE, formatCt, sessionForMoment } from '../../utils/time/DeskTimeUtility.js'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import {
   formatCurrency,
   formatInstrumentPrice,
   formatR,
   signedColor,
   NO_VALUE,
-} from '../utils/formatting/FormatUtility'
+} from '../../utils/formatting/FormatUtility'
 
 /**
  * The four places a session goes from here. Each is named on the control
