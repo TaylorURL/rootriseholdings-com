@@ -7,7 +7,7 @@ import {
   readFallbackSeries,
   toSeriesPayload,
   tradeTimeToEpoch,
-} from '../api/lib/seriesFallback.js'
+} from '../lib/services/quotes/SeriesFallbackService.js'
 import { FALLBACK_SYMBOLS } from '../lib/services/quotes/QuoteFallbackService.js'
 import { fetchQuote, toCandles } from '../src/lib/marketData/chartFeed.js'
 

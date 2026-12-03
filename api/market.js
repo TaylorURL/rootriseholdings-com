@@ -37,7 +37,10 @@ import {
   readFallbackQuotes,
   toQuotePayload,
 } from '../lib/services/quotes/QuoteFallbackService.js'
-import { readFallbackSeries, toSeriesPayload } from './lib/seriesFallback.js'
+import {
+  readFallbackSeries,
+  toSeriesPayload,
+} from '../lib/services/quotes/SeriesFallbackService.js'
 
 /**
  * The public upstream answers on two hosts. They meter separately, so a
