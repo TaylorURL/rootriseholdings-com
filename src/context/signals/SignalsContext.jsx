@@ -16,34 +16,17 @@ import {
 import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility.js'
 
 /**
- * The record, and the live read of structure beside it.
- *
- * These are two different things and used to be one, which is what made the
- * record unreliable. The record - what was called, and what it did - is
- * produced by the host's sweep and only read here, so every device shows the
- * same history and a call found while nobody was looking is still found. The
- * structure read is the opposite: it is what the desk looks like this minute,
- * it is worth recomputing in the tab, and nothing depends on it later.
- *
- * Announcing stays here because only this layer knows what this reader has
- * already been shown - and it is now the second channel rather than the only
- * one. The host reaches a phone with every tab closed, which is the case that
- * matters; this raises a notification for a call the host has not managed to
- * get out, and for a reader who has asked this browser for them.
+ * The signal record and the live structure read. The record comes from the server's sweep and
+ * is only read here, so every device shows the same history. The structure read is recomputed
+ * in the tab. Browser notifications here are the backup channel: they cover calls the server
+ * has not delivered, for readers who turned them on in this browser.
  */
 const SignalsContext = createContext(null)
 
-/**
- * How often the tab re-reads structure for the live panels. The shortest
- * execution timeframe is fifteen minutes, so a two-minute pass sees every bar
- * close with room to spare.
- */
+// The shortest timeframe is 15 minutes, so a 2-minute read sees every bar close.
 const READ_MS = 120_000
 
-/**
- * How often the tab re-reads the record. The host sweeps on its own clock, so
- * this only decides how quickly a call it published shows up here.
- */
+// The server sweeps on its own clock; this only sets how fast a new call shows up here.
 const RECORD_MS = 60_000
 
 export function SignalsProvider({ children }) {
@@ -58,9 +41,7 @@ export function SignalsProvider({ children }) {
   const [permission, setPermission] = useState(notificationState)
   const announced = useRef(new Set())
   const seededAnnouncements = useRef(false)
-  // The record is re-read on an interval that is set up once, so the callback
-  // that reads it cannot close over the preference without either going stale
-  // or tearing the interval down every time the switch is touched.
+  // A ref, because the interval is set up once and would otherwise read a stale preference.
   const wantsNotifications = useRef(preferences.notifications)
 
   useEffect(() => {
@@ -69,8 +50,7 @@ export function SignalsProvider({ children }) {
   }, [preferences])
 
   const readRecord = useCallback(async (abort) => {
-    // The record and the heartbeat travel together, because the question a
-    // reader asks about an empty record is answered by the second one.
+    // The heartbeat explains an empty record, so both are read together.
     const [{ signals: record, error }, run] = await Promise.all([
       fetchSignals({ signal: abort }),
       fetchLastSweep({ signal: abort }),
@@ -80,11 +60,8 @@ export function SignalsProvider({ children }) {
     setDeskSweep(run)
     setSignals(record)
 
-    // The first read is the record as it already stood. Announcing it would
-    // mean a reader opening the tab gets a notification for every call
-    // published while they were away, which is noise rather than an alert.
-    // A failed read is not that first read: seeding on one would leave the
-    // set empty and announce the entire history on the next read that works.
+    // Do not announce the record as it stood on the first read, or opening the tab would
+    // notify every call made while away. A failed read does not count as the first read.
     if (!seededAnnouncements.current) {
       if (error) return
       for (const entry of record) announced.current.add(entry.id)
@@ -95,19 +72,11 @@ export function SignalsProvider({ children }) {
     for (const entry of record) {
       if (announced.current.has(entry.id)) continue
       announced.current.add(entry.id)
-      // The switch gates delivery and not only the permission prompt. A reader
-      // who has never asked this browser for notifications should not get one
-      // because the browser happens to have been granted them once.
+      // The switch controls delivery, not just the permission prompt.
       if (!wantsNotifications.current) continue
-      // The host may have found and scored a call between two of this tab's
-      // reads, so a new arrival is not always still live. What it must not be
-      // is finished: a call the tape has already answered is history, and
-      // history does not buzz a phone.
+      // A call that is already settled is history and does not notify.
       if (SETTLED.has(entry.status)) continue
-      // A call the host has already put in front of somebody is not raised
-      // again here. The two channels carry the same call and a reader sitting
-      // at the desk holds both, so the one that reaches them wherever they are
-      // goes first and this one covers what it could not.
+      // Skip calls the server already delivered; this channel only covers what it could not.
       if (entry.notifiedAt) continue
       const meta = INSTRUMENT_META[entry.symbol]
       sendNotification(
