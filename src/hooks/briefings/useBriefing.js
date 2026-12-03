@@ -10,9 +10,8 @@ import { ctDateKey } from '../../utils/time/DeskTimeUtility.js'
 import { composeBriefing, editionForMoment } from '../../utils/briefings/BriefingUtility.js'
 
 /**
- * Fetches and builds the briefing. Fetched data is cached per edition and day, so reopening
- * shows the last read at once while it refreshes. The rules and day-plan sections always use
- * live journal data and are never cached.
+ * Fetched data is cached per edition and day, so reopening shows the last read while it
+ * refreshes. The rules and day-plan sections always use live journal data.
  */
 const CACHE_KEY = 'rr.briefing.cache.v1'
 const REFRESH_AFTER_MS = 10 * 60 * 1000

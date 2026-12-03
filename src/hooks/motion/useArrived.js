@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Pages are prerendered, so the reader sees the page before any script runs. The heavy live
- * work (quote reads, rows, the chart engine) waits until after load and an idle moment, so it
- * does not freeze the page during hydration on a phone.
+ * Heavy live work (quotes, rows, the chart engine) waits for load and an idle moment, so it does
+ * not freeze a prerendered page during hydration on a phone.
  */
 
 /** How long the idle callback is given before the work is taken anyway. */
@@ -22,9 +21,8 @@ function whenIdle(run) {
 }
 
 /**
- * Runs `start` once the document has loaded and the main thread has gone quiet
- * after it. A page restored from the back-forward cache, or one whose effects
- * run after the load event has already fired, waits only for the idle callback.
+ * Runs `start` after load and an idle moment; a page already loaded (or restored from the
+ * back-forward cache) waits only for the idle callback.
  *
  * @param {() => void} start
  * @returns {() => void} cancels whichever wait is still outstanding

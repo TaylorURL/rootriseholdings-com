@@ -2,9 +2,8 @@ import { startTransition, useEffect, useState } from 'react'
 import { INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
 
 /**
- * Live quotes for the desk's instruments. One shared poll serves every subscriber, so the
- * request count depends on the instruments, not the number of charts on screen. A missing
- * price is `null`, never a stand-in number.
+ * One shared poll serves every subscriber, so requests scale with instruments, not charts on
+ * screen. A missing price is `null`, never a stand-in number.
  *
  * @typedef {object} Quote
  * @property {string} symbol - the desk's own instrument symbol
@@ -94,9 +93,8 @@ function stop() {
 }
 
 /**
- * Subscribes to the shared quote stream. The poll runs while at least one component listens.
- * `enabled: false` holds it off; prerendered marketing pages use that to keep 30-odd requests
- * out of hydration.
+ * The poll runs while at least one component listens. `enabled: false` holds it off, which
+ * keeps 30-odd requests out of a prerendered page's hydration.
  *
  * @param {object} [options]
  * @param {boolean} [options.enabled=true] - whether to open the stream yet

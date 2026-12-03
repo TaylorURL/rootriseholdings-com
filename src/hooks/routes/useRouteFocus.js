@@ -2,10 +2,8 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
 /**
- * Moves focus to the new page's main region after a client-side route change, as a full page
- * load would, so a screen reader doesn't keep reading the old page. Skipped on first render.
- *
- * Attach the returned ref to a main element carrying tabIndex={-1}.
+ * Moves focus to the new page's main region after a route change, so a screen reader doesn't
+ * keep reading the old page. Attach the ref to a main element with tabIndex={-1}.
  */
 export function useRouteFocus() {
   const { pathname } = useLocation()
