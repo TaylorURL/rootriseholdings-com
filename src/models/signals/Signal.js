@@ -1,9 +1,6 @@
 /**
- * A published call, and how it is scored. A call keeps the four numbers it was published with
- * and is scored only against the bars printed after it.
- * Price must reach the entry first (a call that never fills is not a loss); then whichever of
- * stop or target is touched first wins. If one bar touches both, the stop counts, and the
- * target never counts on the bar that filled the call: ties go against the call.
+ * Scored only on bars after publishing: entry must fill first (an unfilled call is no loss),
+ * then stop or target, whichever is touched first. Ties go against the call.
  *
  * @typedef {object} Signal
  * @property {string} id
@@ -39,9 +36,8 @@ function nextId(at) {
 }
 
 /**
- * What makes two calls the same call: symbol, timeframe, side, setup and target. The entry
- * and stop move on every pass; the target is fixed by the structure while a setup can be
- * published, so it changes only when the structure does.
+ * Entry and stop are left out because they move on every pass; the target changes only when
+ * the structure does.
  */
 export function signalFingerprint({ symbol, timeframe, side, setup, target }) {
   const round = (value) => Number(value).toPrecision(8)
