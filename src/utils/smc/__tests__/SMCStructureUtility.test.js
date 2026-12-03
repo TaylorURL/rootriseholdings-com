@@ -1,12 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {
-  analyzeStructure,
-  atrSeries,
-  OTE_ZONE,
-  RANGE_BARS,
-} from '../src/utils/smc/SMCStructureUtility.js'
-import { presetFor } from '../src/utils/smc/SMCPresetUtility.js'
+import { analyzeStructure, atrSeries, OTE_ZONE, RANGE_BARS } from '../SMCStructureUtility.js'
+import { presetFor } from '../SMCPresetUtility.js'
 
 /** Deterministic candle builder: straight runs of one-point closes. */
 function run(candles, from, steps, direction) {
