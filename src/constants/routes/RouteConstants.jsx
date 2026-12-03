@@ -14,7 +14,7 @@ export const PrivacyPage = lazyRoute(() =>
 export const TermsPage = lazyRoute(() =>
   import('../../pages/marketing/LegalPage').then((m) => ({ default: m.TermsPage }))
 )
-export const ContactPage = lazyRoute(() => import('../../pages/marketing/ContactPage'))
+export const ContactPage = lazyRoute(() => import('../../views/marketing/ContactView'))
 
 /**
  * The terminal's guard, its stores and its frame. None of them renders anywhere
