@@ -5,9 +5,8 @@ import { Writable } from 'node:stream'
 import { AppRoutes } from './App.jsx'
 
 /**
- * Renders a route to HTML at build time. The client hydrates over it, so this must match the
- * client's first render. Waits for `onAllReady`, not `onShellReady`, because routes are
- * code-split and the shell alone is only the loading state.
+ * Must match the client's first render, which hydrates over it. Waits for `onAllReady`: routes
+ * are code-split, so the shell alone is only the loading state.
  */
 export function render(path) {
   return new Promise((resolve, reject) => {

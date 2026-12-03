@@ -6,9 +6,8 @@ import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
 
 /**
- * The page's error reporter and "Script error." throws, which a browser strips of all detail
- * when a script from another site fails. Those are held back, not filed. Both directions are
- * tested, because a filter that grows to swallow real errors would fail silently.
+ * The page's error reporter. Both directions are tested: noise held back, and real errors
+ * filed, because a filter that grows to swallow real errors would fail silently.
  */
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -350,11 +349,7 @@ test('a retry asks for the file rather than for the last retry', () => {
   )
 })
 
-/**
- * A retry must never cancel the one before it. Changing the visible element's `src` drops its
- * in-flight request, so on a slow connection each retry killed the last and the page reported
- * a loss it caused itself. The two tests below cover that.
- */
+/** A retry must never cancel the one before it, or a slow connection reports a false loss. */
 
 test('a try does not abandon the try in front of it', () => {
   const page = collector(PAGE_SCRIPTS)

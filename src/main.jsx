@@ -15,10 +15,8 @@ function reportUnrecoverable(error) {
 }
 
 /**
- * Public pages are prerendered, so the app hydrates the HTML already on screen instead of
- * rebuilding it. The page's code chunk loads first: hydrating without it would swap the page
- * for the loading state. If the chunk fails, try once more, then reload the page (reloadOnce
- * stops loops).
+ * The page's chunk loads before hydrating: without it the prerendered page would swap to the
+ * loading state. A failed chunk is tried once more, then the page reloads (reloadOnce stops loops).
  */
 const container = document.getElementById('root')
 const tree = (
