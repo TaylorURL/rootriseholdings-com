@@ -1,27 +1,27 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import PageHeader from '../components/ui/PageHeader'
-import { SideBadge } from '../components/ui/Badge'
-import { Figure, FigureRow, PANEL_TITLE, RuleLabel } from '../components/ui/Figures'
-import EquityCurveChart from '../components/charts/EquityCurveChart'
-import ChartInView from '../components/charts/ChartInViewport'
-import { useSignals } from '../context/signals/SignalsContext'
-import { buildDemoBook, DEMO_BOOK } from '../utils/demo/DemoBookUtility.js'
+import PageHeader from '../../components/ui/PageHeader'
+import { SideBadge } from '../../components/ui/Badge'
+import { Figure, FigureRow, PANEL_TITLE, RuleLabel } from '../../components/ui/Figures'
+import EquityCurveChart from '../../components/charts/EquityCurveChart'
+import ChartInView from '../../components/charts/ChartInViewport'
+import { useSignals } from '../../context/signals/SignalsContext'
+import { buildDemoBook, DEMO_BOOK } from '../../utils/demo/DemoBookUtility.js'
 import {
   INSTRUMENT_META,
   decimalsForInstrument,
-} from '../constants/instruments/InstrumentConstants'
-import { SETUP_NAMES } from '../constants/risk/RiskRuleConstants'
-import { formatCt } from '../utils/time/DeskTimeUtility.js'
-import { cn } from '../utils/styles/ClassNameUtility'
+} from '../../constants/instruments/InstrumentConstants'
+import { SETUP_NAMES } from '../../constants/risk/RiskRuleConstants'
+import { formatCt } from '../../utils/time/DeskTimeUtility.js'
+import { cn } from '../../utils/styles/ClassNameUtility'
 import {
   formatCurrency,
   formatInstrumentPrice,
   formatR,
   signedColor,
   NO_VALUE,
-} from '../utils/formatting/FormatUtility'
+} from '../../utils/formatting/FormatUtility'
 
 /**
  * The demo book: the published record, priced as a fifty-thousand-dollar
