@@ -125,11 +125,8 @@
           window.location.reload()
           return true
         }
-        // A stylesheet that fails to load is retried before giving up. Each page inlines its
-        // first screen's CSS, but the next page needs the full sheet. Retries are spaced out,
-        // because back-to-back retries fail in the same outage. The deadline runs from the first
-        // failure, since a request that never answers fires no event. Nothing is reported unless
-        // every retry fails.
+        // Retries are spaced out because back-to-back ones fail in the same outage. The deadline
+        // runs from the first failure: a request that never answers fires no event.
         var SHEET_WAITS = [0, 1200, 1400]
         var SHEET_GIVE_UP = 5000
         var sheetTries = 0
@@ -173,11 +170,8 @@
           }, wait)
           return true
         }
-        // An image that fails to load is retried up to three times, spaced out, because the
-        // browser never retries an image itself. Each try gets its own time window, so a slow
-        // refusal can't use up the next try's time. The query string gets past the browser's
-        // memory of the failure. Only this site's own files are retried, and nothing is
-        // reported unless every try fails and no picture is showing.
+        // The browser never retries an image itself. The query string gets past its memory of
+        // the failure; nothing is reported unless every try fails and no picture shows.
         var IMG_WAITS = [0, 1200, 1400]
         // How long one try gets before the next one goes out.
         var IMG_TRY_WINDOW = 2500
@@ -211,9 +205,8 @@
             return false
           }
         }
-        // When every try fails, the image gets a blank picture of its own size, so the layout
-        // holds instead of showing the browser's broken-image icon. The alt text stays for
-        // screen readers, and the report has already gone out.
+        // A blank picture of the image's own size keeps the layout instead of the broken-image
+        // icon; the alt text stays for screen readers.
         function plateFace(state) {
           if (plateHolding(state.node)) return
           try {
@@ -272,10 +265,8 @@
             plateWatch(state)
           }, wait)
         }
-        // Each try loads into a separate image, not the one on the page. Changing the visible
-        // image's `src` cancels the request already in flight, so on a slow connection each try
-        // would kill the one before it. The first try to succeed hands its address to the
-        // visible image, which then paints from the browser cache.
+        // Each try loads into a separate image: changing the visible image's `src` cancels the
+        // request in flight, so on a slow connection each try would kill the one before it.
         function plateAsk(state, n) {
           var url = state.src + (state.src.indexOf('?') === -1 ? '?' : '&') + 'retry=' + n
           var probe = new Image()
@@ -335,18 +326,15 @@
           }
           return true
         }
-        // The same rule for errors with no stack, judged by message. These APIs exist only
-        // inside browser extensions (Safari on iOS reports them with an empty stack), and this
-        // site never calls them. The list is exact, so the filter can't grow to hide real errors.
+        // Extension-only APIs this site never calls, for errors with no stack (Safari on iOS). Keep
+        // the list exact, so the filter can't grow to hide real errors.
         var EXTENSION_API =
           /\b(?:chrome|browser|runtime|tabs|extension)\.(?:sendMessage|connect|onMessage|onConnect)\b|\bExtension context invalidated\b|\bReceiving end does not exist\b|\bThe message port closed before a response was received\b/
         function extensionApi(message) {
           return EXTENSION_API.test(String(message == null ? '' : message))
         }
-        // "Script error." is what a browser reports when a script from another site throws and
-        // hides every detail. This site's own scripts are all CORS-enabled and report in full,
-        // so a muted error comes from something injected, like an extension. It is held back
-        // (still shown in a live console) with a list of the page's non-CORS scripts.
+        // "Script error." hides every detail and comes only from other sites' scripts, since this
+        // site's own are CORS-enabled; it is held back, not reported.
         function muted(event) {
           return (
             (!event.message || event.message === 'Script error.') &&
@@ -558,9 +546,8 @@
               },
               function (error) {
                 if (error && error.name === 'AbortError') throw error
-                // A bare 'Load failed' (Safari) or 'Failed to fetch' (Chrome) means the request
-                // never left or the reply never came back. It names no defect the site can fix,
-                // and callers already handle the null, so it is swallowed like AbortError.
+                // 'Load failed' (Safari) or 'Failed to fetch' (Chrome) is the network, not a defect,
+                // and callers handle it, so it is not reported.
                 var message = error && error.message ? error.message : String(error)
                 if (message === 'Load failed' || message === 'Failed to fetch') throw error
                 report('network', message + ' fetching ' + target.split('?')[0])

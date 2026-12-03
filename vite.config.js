@@ -2,9 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { routeDocuments } from './scripts/routeDocuments.js'
 
-// In production, api/calendar and api/market serve these two paths, because neither upstream
-// sends CORS headers. Dev and preview have no functions, so this proxy calls the upstreams
-// directly, with a browser user-agent because the market feed refuses requests without one.
+// Dev and preview have no functions, so this proxy stands in for api/calendar and api/market,
+// with a browser user-agent because the market feed refuses requests without one.
 const proxy = {
   '/data/calendar': {
     target: 'https://nfs.faireconomy.media',
@@ -30,9 +29,8 @@ export default defineConfig(({ isSsrBuild }) => ({
       output: isSsrBuild
         ? {}
         : {
-            // clsx and tailwind-merge are named here because the chart library uses them too.
-            // Otherwise they land in the chart chunk and the first screen must load the whole
-            // chart library before it can paint.
+            // clsx and tailwind-merge are listed because the chart library uses them too: otherwise
+            // they land in the chart chunk, and the first screen waits for the whole library.
             manualChunks: {
               charts: ['recharts'],
               vendor: [

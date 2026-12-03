@@ -13,9 +13,8 @@ import { FAQ } from '../src/constants/marketing/FAQConstants.js'
 import { render } from '../dist-ssr/EntryServer.js'
 
 /**
- * Writes each public route as a finished HTML page with its own head and content, so the
- * page shows before the scripts run and crawlers that don't run scripts see real content
- * and the right title.
+ * Writes each public route as finished HTML, so the page shows before scripts run and crawlers
+ * that run no scripts see real content and the right title.
  */
 const OUT = path.resolve('dist')
 
@@ -61,11 +60,8 @@ function stylesheetFirst(html) {
 }
 
 /**
- * Starts the scripts one frame after the first paint. Each page is already complete HTML,
- * but on a slow phone a module script can run before anything paints, leaving the page
- * blank while it loads. The entry's script tag is replaced by an inline module that loads it
- * after the first frame, and the chunk preloads move with it so they don't compete with the
- * page for bandwidth.
+ * Starts the scripts one frame after the first paint: on a slow phone a module script can run
+ * first and leave the page blank. The chunk preloads move with it so they don't compete.
  */
 function paintFirst(html, extra = []) {
   const entry = html.match(/^[ \t]*<script type="module" crossorigin src="([^"]+)"><\/script>\n/m)
@@ -114,9 +110,8 @@ function homeChunks() {
 }
 
 /**
- * Writes the route's breadcrumb data into its HTML, so crawlers see it without running
- * scripts. It uses the id the head hook looks for, so hydration reuses this node instead of
- * adding a second one.
+ * Writes the breadcrumb data into the HTML for crawlers, under the id the head hook looks for,
+ * so hydration reuses this node instead of adding a second one.
  */
 function breadcrumb(html, route) {
   const trail = BREADCRUMB_TRAILS[route]
@@ -163,11 +158,8 @@ function homeExtras(html) {
 }
 
 /**
- * Inlines the CSS each page's first screen needs, and loads the full stylesheet without
- * blocking paint (on a media query that matches nothing, switched on when it loads).
- * Rules keyed on data- or aria- attributes are always kept, because those states (theme,
- * scrolled bar, open menu) are set after the page loads. Font faces are kept too, since the
- * head preloads the font files.
+ * Inlines the first screen's CSS and loads the rest without blocking paint. Rules on data- and
+ * aria- attributes stay: theme, scrolled bar and open menu are set after load.
  */
 function inliner() {
   return new Beasties({
@@ -196,9 +188,8 @@ const ENTITIES = {
 }
 
 /*
- * Text inside a style tag is never decoded, so an apostrophe escaped as `&#x27;` would stay
- * six characters long. Hydration would then see a different stylesheet and redraw the whole
- * page. React escapes it anyway, so it is put back here when writing the file.
+ * Style-tag text is never decoded, so an escaped `&#x27;` would differ from React's stylesheet
+ * at hydration and redraw the whole page; it is put back when writing the file.
  */
 const rawText = (markup) =>
   markup.replace(

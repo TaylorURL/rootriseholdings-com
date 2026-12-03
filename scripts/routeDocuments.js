@@ -36,9 +36,8 @@ export function routeDocuments() {
       homeChunks = [...seen]
     },
     /**
-     * Makes preview serve each path the way the host does: a prerendered page gets its own
-     * HTML and signed-in routes get the empty template. Otherwise preview serves the home
-     * page's HTML for every path and hides hydration bugs.
+     * Serves each path the way the host does; otherwise preview serves the home page's HTML
+     * for every path and hides hydration bugs.
      */
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {

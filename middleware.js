@@ -1,7 +1,6 @@
 /**
- * Shows the paused page while TaylorURL has the site paused for a late invoice, and lets
- * every page through otherwise. Anything short of a clear "paused" answer (an error, a slow
- * reply) keeps the site up, so trouble on TaylorURL's side never takes this site down.
+ * Shows the paused page while TaylorURL has the site paused. Anything short of a clear "paused"
+ * answer keeps the site up, so trouble on TaylorURL's side never takes this site down.
  */
 
 const SITE = 'rootriseholdings.com'
