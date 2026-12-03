@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { RULE_LABEL } from './Figures'
 import { cn } from '../../utils/styles/ClassNameUtility'
-import { EASE_OUT } from '../../lib/marketingMotion'
+import { EASE_OUT } from '../../utils/motion/MarketingMotionUtility'
 
 const ALIGN_CLASSES = {
   left: 'text-left',

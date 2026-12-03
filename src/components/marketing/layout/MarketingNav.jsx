@@ -8,7 +8,7 @@ import Plate from '../Plate'
 import { COMPLIANCE, NAV_GROUPS } from '../../../constants/brand/BrandConstants'
 import { cn } from '../../../utils/styles/ClassNameUtility'
 import { useAuth } from '../../../context/AuthContext'
-import { EASE_NAV } from '../../../lib/marketingMotion'
+import { EASE_NAV } from '../../../utils/motion/MarketingMotionUtility'
 
 /* Which plate each panel draws. One per panel, held here rather than beside
    the destinations, because a plate is imagery for a block and a plate keyed on

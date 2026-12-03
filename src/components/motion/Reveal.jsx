@@ -7,7 +7,7 @@ import {
   revealVariants,
   scaleIn,
   useSafeReducedMotion,
-} from '../../lib/marketingMotion'
+} from '../../utils/motion/MarketingMotionUtility'
 
 /**
  * Fades and lifts its children into view as they are scrolled to, animating

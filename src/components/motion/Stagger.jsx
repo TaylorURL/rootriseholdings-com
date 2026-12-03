@@ -5,7 +5,7 @@ import {
   REVEAL_VIEWPORT,
   staggerParentWith,
   useSafeReducedMotion,
-} from '../../lib/marketingMotion'
+} from '../../utils/motion/MarketingMotionUtility'
 
 /**
  * @param {object} props
