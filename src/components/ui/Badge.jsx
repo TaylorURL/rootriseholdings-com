@@ -48,13 +48,8 @@ export default function Badge({ children, variant, dot = false, title, className
 }
 
 /**
- * Which way a trade points.
- *
- * Green against red is the only thing separating a long from a short wherever
- * a side is drawn as a bare word, and that pair is the one a red-green
- * deficiency loses first - on a phone, in daylight, which is where this is
- * read. The arrow carries the same fact in shape, so the direction survives
- * without colour.
+ * Which way a trade points. The arrow shows the side by shape too, for readers who cannot
+ * tell red from green.
  *
  * @param {object} props
  * @param {'BUY'|'SELL'} props.side

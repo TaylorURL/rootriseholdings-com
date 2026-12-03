@@ -1,11 +1,7 @@
 import { ctDateKey, formatCt } from '../../utils/time/DeskTimeUtility.js'
 
-/**
- * Economic calendar. The weekly feed is fetched through the site's own
- * `/data/calendar` path — api/calendar serves and caches the upstream JSON in
- * production and the Vite dev server proxies it directly, because the
- * upstream host sends no CORS headers for direct browser use.
- */
+// The economic calendar, read through this site's `/data/calendar` because the upstream
+// sends no CORS headers (api/calendar in production, the Vite proxy in dev).
 const CALENDAR_PATH = '/data/calendar'
 
 /**

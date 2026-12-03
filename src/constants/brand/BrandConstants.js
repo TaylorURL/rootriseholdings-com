@@ -1,4 +1,4 @@
-/** Single source of truth for brand facts and marketing-site navigation. */
+/** Brand facts and marketing-site navigation, kept in one place. */
 
 export const PRODUCT = {
   name: 'Root & Rise',
@@ -16,20 +16,11 @@ export const COMPLIANCE = {
   long: 'Root & Rise is a private trading desk and the software it runs on. Nothing on this site is investment advice, a signal service, or an offer to manage money. Trading carries substantial risk of loss.',
 }
 
-/**
- * The one sentence the footer is built around, set at display size. It says
- * what the desk is rather than closing with a second call to action, which the
- * band above the footer already carries.
- */
+// The footer's main line. It says what the desk is; the band above already has the call to action.
 export const FOOTER_STATEMENT = 'A desk that answers to its own rules.'
 
-/**
- * Top-level destinations.
- *
- * Two of the five open a panel and carry `groups` and a `feature`; the other
- * three are plain links. A destination with a panel is a disclosure button, so
- * the shape of the entry decides the element rather than the other way round.
- */
+// Top-level menu items. Two open a panel (they have `groups` and a `feature`) and render as
+// buttons; the other three are plain links.
 export const NAV_GROUPS = [
   {
     key: 'method',
@@ -109,14 +100,9 @@ export const FOOTER_LINKS = [
 ]
 
 /**
- * What the charting engine's licence asks for in return for using it.
- *
- * lightweight-charts is Apache-2.0 and asks for the attribution notice and a
- * link to TradingView on a page a reader can reach. It offers a mark drawn on
- * the chart pane as one way of meeting that, which puts another company's logo
- * on the desk's own charts; this is the other way, and it is why the mark is
- * turned off in `LWCThemeUtility`. Remove this and the charts are no longer licensed,
- * so the two move together.
+ * The credit the chart library's license (Apache-2.0) asks for: a notice and a link to
+ * TradingView. Showing it here is why the chart logo is turned off in LWCThemeUtility;
+ * remove one and the other must change too.
  */
 export const CHART_CREDIT = {
   label: 'Charts by TradingView',

@@ -3,12 +3,9 @@ import { Component, lazy } from 'react'
 const RELOAD_KEY = 'rr.chunk-reload'
 
 /**
- * True when the failure is from a content-hashed filename the server no longer
- * has -- the signature of a deployment that changed chunk names while a tab
- * was still open with the previous build's HTML. iOS Safari 26 surfaces the
- * same underlying failure through the lazy component's internal payload
- * access rather than the fetch layer, so `_result` in the message is treated
- * the same way.
+ * True when a chunk failed because a new deploy renamed it while the tab still had the old
+ * page. iOS Safari 26 reports the same failure through the lazy component's `_result`, so
+ * that message counts too.
  */
 function isStaleChunkError(error) {
   if (!error) return false
@@ -29,14 +26,9 @@ function isStaleChunkError(error) {
 }
 
 /**
- * Reload the page once so the browser fetches the current HTML, whose script
- * tags name the chunks the server actually holds. A sessionStorage timestamp
- * prevents a loop when the server itself is broken.
- *
- * Returns true when the reload was scheduled, false when the recent-reload
- * stamp refused it. The entry boot in `main.jsx` reads the same signal to
- * decide between reloading and rendering from a cleared container, so it is
- * exported here rather than duplicated there.
+ * Reloads once so the browser gets the current page and its chunk names. A sessionStorage
+ * timestamp stops a reload loop when the server itself is broken. Returns true when a reload
+ * was scheduled. main.jsx uses it too.
  */
 export function reloadOnce() {
   try {
@@ -44,9 +36,7 @@ export function reloadOnce() {
     if (stamp && Date.now() - Number(stamp) < 30_000) return false
     sessionStorage.setItem(RELOAD_KEY, String(Date.now()))
   } catch {
-    // Private browsing or storage full -- try the reload anyway; the worst
-    // case is one extra attempt when the server is down rather than the chunk
-    // stale.
+    // Private mode or storage full: reload anyway; the worst case is one extra try.
   }
   const url = new URL(window.location.href)
   url.searchParams.set('_cr', Date.now())
@@ -82,33 +72,16 @@ export function withChunkReload(load) {
         return module
       })
       .catch((error) => {
-        // Any failure at the module-import layer means the chunk this build
-        // pointed at is unusable in this tab. Reloading fetches the current
-        // HTML whose script tags name the chunks the server holds; the
-        // sessionStorage stamp keeps a broken server from looping.
+        // A failed import means this tab's chunk is gone; reload to get the current page.
         if (reloadOnce()) return new Promise(() => {})
         throw error
       })
 }
 
 /**
- * A route that loads its own code, and renders without a pending state when
- * that code is already in hand.
- *
- * `React.lazy` alone always suspends on its first render: the module registry
- * may hold the module, but the lazy wrapper only learns that from a promise,
- * and a promise resolves a tick later. On a document written out at build time
- * that tick is expensive - the page is already on screen, and React replaces it
- * with the pending state until the chunk reports in, so the reader watches the
- * page they were reading disappear and come back.
- *
- * Preloading records the module as it arrives, so a route that has been asked
- * for ahead of time renders straight from it and the markup in the document
- * stands. Anything not preloaded behaves exactly as `React.lazy` does.
- *
- * When a chunk fails because a deployment changed the content-hashed filenames,
- * the page reloads once so the browser picks up the current HTML and its
- * matching chunks.
+ * A route that loads its own code and renders at once when that code is already preloaded.
+ * Plain `React.lazy` always suspends on first render, which would swap a prerendered page
+ * for the loading state. Reloads once if a deploy renamed the chunk.
  */
 export function lazyRoute(loader) {
   const safeLoader = withChunkReload(loader)

@@ -8,12 +8,8 @@ import FXTicker from '../FXTicker'
 import { COMPLIANCE, PRODUCT } from '../../../constants/brand/BrandConstants'
 import { useTheme } from '../../../context/themes/ThemeContext'
 
-/**
- * The sign-in shell. It sits outside the marketing layout, so it carries its
- * own root and its own copy of the status bar. The right half is the navy slab
- * the rest of the site is cut with, holding the plate and the live watch list,
- * and it stands down below the large breakpoint rather than stacking.
- */
+// The sign-in page's frame. It sits outside the marketing layout, so it has its own status
+// bar. The navy right half hides below the large breakpoint instead of stacking.
 export default function AuthShell({ eyebrow, title, subtitle, children }) {
   const { shellTheme } = useTheme()
 

@@ -38,14 +38,8 @@ function setBreadcrumb(pathname) {
   if (!existing) document.head.appendChild(script)
 }
 
-/**
- * Keeps the document head describing the route on screen.
- *
- * Each public route is served as its own document with this metadata already in
- * the head, so a crawler that never runs the bundle reads the right title and
- * card. Moving between routes after that happens without a reload, and this is
- * what keeps the head in step with the page.
- */
+// Keeps the page title and share card in step with the route after client-side navigation.
+// Each public page is also prerendered with this data, for crawlers that don't run scripts.
 export function useRouteMeta() {
   const { pathname } = useLocation()
   useEffect(() => {

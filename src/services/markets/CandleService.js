@@ -1,13 +1,7 @@
 import { fetchSeries } from './ChartFeedService.js'
 
-/**
- * Candle history for the structure engine.
- *
- * Series are cached per instrument and timeframe for as long as a bar of that
- * timeframe takes to close, because a second read inside one bar returns the
- * same data: a 15-minute series is worth re-fetching every few minutes, a daily
- * series once an hour.
- */
+// Candle history for the structure engine, cached per instrument and timeframe for about one
+// bar's length, since a second read inside a bar returns the same data.
 
 /** How long a cached series stays current, by timeframe. */
 const CACHE_TTL = {
@@ -24,9 +18,7 @@ function cacheKey(providerSymbol, timeframe) {
 }
 
 /**
- * Only a series is held. A failure is handed back as it came and never stored,
- * so a feed that refuses one read is asked again on the next one rather than
- * being remembered as empty for the rest of the bar.
+ * Only real series are cached. A failure is returned but not stored, so the next read tries again.
  *
  * @param {object} args
  * @param {string} args.providerSymbol - the feed's ticker for this instrument
@@ -47,15 +39,8 @@ export async function fetchCandles({ providerSymbol, timeframe, signal }) {
   return series
 }
 
-/**
- * Drops the cache so the next read goes to the feed.
- *
- * The cache is sized for a long-lived tab, where a series read minutes ago is
- * still the series. A sweep on the host is the opposite case: the function
- * instance it runs in may be warm from a pass two minutes ago, and serving
- * that pass's bars would hand the engine exactly the staleness the sweep
- * exists to avoid.
- */
+// Clears the cache. The server sweep calls this, since a warm function would otherwise reuse
+// the last pass's bars.
 export function clearCandleCache() {
   cache.clear()
 }

@@ -2,12 +2,8 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
 /**
- * Keeps focus with the content across a client-side route change.
- *
- * A router swaps the page without a document load, so focus stays on whatever
- * was pressed and a screen reader goes on reading the old page. Moving it to the
- * new main region is what a full page load would have done. The first render is
- * skipped: focus already belongs wherever the browser put it.
+ * Moves focus to the new page's main region after a client-side route change, as a full page
+ * load would, so a screen reader doesn't keep reading the old page. Skipped on first render.
  *
  * Attach the returned ref to a main element carrying tabIndex={-1}.
  */

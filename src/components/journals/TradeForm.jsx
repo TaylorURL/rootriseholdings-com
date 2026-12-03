@@ -86,18 +86,9 @@ function DerivedStat({ label, value, tone }) {
 }
 
 /**
- * Trade entry. The derived panel recomputes on every keystroke and the same
- * gate that guards the data layer renders its verdict here, so a blocked
- * ticket is visibly blocked before submit is even possible.
- *
- * A rule the ticket departs from is a tick rather than a wall. The journal is
- * only worth reading if it holds every trade the desk actually took, so a
- * setup outside the book still gets logged - it just gets logged as one.
- *
- * The prices are typed into text fields rather than number fields. A number
- * field answers the scroll wheel while it has focus, and a page scrolled with
- * the entry still focused moves the price without a keystroke, which on a
- * ticket is the one thing a control must not do.
+ * The trade entry form. The numbers and the rule check update on every keystroke, so a blocked
+ * trade shows as blocked before submit. A broken rule is a checkbox, not a wall: every trade
+ * taken still gets logged. Prices use text fields, since a number field changes on scroll.
  */
 export default function TradeForm({ onLogged }) {
   const { addTrade, equity, dayState, settings } = useJournal()
@@ -126,13 +117,11 @@ export default function TradeForm({ onLogged }) {
       if (field === 'symbol') {
         const meta = INSTRUMENT_META[value]
         next.timeframe = meta?.primaryTimeframe ?? previous.timeframe
-        // A restricted instrument answers the side question itself, so the
-        // form does not offer a ticket the validator is about to refuse.
+        // A restricted instrument picks the side, so the form never offers a trade that will be refused.
         if (meta?.sideConstraint === 'SHORT') next.side = 'SELL'
         else if (meta?.sideConstraint === 'LONG') next.side = 'BUY'
       }
-      // A tick answers one set of numbers. Changing any of them retires it, so
-      // an acknowledgement can never carry over to a ticket nobody read.
+      // Changing any price clears the acknowledgements, so a tick never carries over to new numbers.
       if (PRICE_FIELDS.has(field)) next.acknowledged = []
       return next
     })
@@ -153,8 +142,7 @@ export default function TradeForm({ onLogged }) {
     setTouched(true)
     setLogged(null)
     if (Object.keys(errors).length > 0 || !gate.allowed) {
-      // The message sits beside its field; focus goes there too, so a reader
-      // who pressed Log at the foot of the form is taken to what stopped it.
+      // Move focus to the first error, so someone who pressed Log at the bottom sees what stopped it.
       requestAnimationFrame(() => {
         formRef.current?.querySelector('[aria-invalid="true"]')?.focus()
       })
@@ -360,9 +348,7 @@ export default function TradeForm({ onLogged }) {
             })}
           </ul>
         )}
-        {/* A warning is about this ticket, so it waits for the ticket to have
-            numbers. Shown against an empty form it is on screen every time the
-            form is, and a warning that is always there is one nobody reads. */}
+        {/* Warnings wait until the form has numbers; one that is always on screen gets ignored. */}
         {hasNumbers && gate.blocks.length === 0 && gate.warnings.length > 0 && (
           <ul className="border-warning/40 bg-[var(--ds-warning-soft)]/40 mt-2 space-y-1.5 rounded-control border p-3">
             {gate.warnings.map((warning) => (
@@ -385,8 +371,7 @@ export default function TradeForm({ onLogged }) {
             </p>
           )}
 
-        {/* The ticket that just landed, said where the form is, because on a
-            narrow screen the book it landed on is a screen further down. */}
+        {/* Confirm next to the form: on a narrow screen the journal is a screen further down. */}
         {logged && (
           <p
             role="status"

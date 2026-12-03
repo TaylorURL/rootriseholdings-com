@@ -1,11 +1,8 @@
 import { useId } from 'react'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
-/**
- * One field, with its label, its optional leading icon and trailing control,
- * and a message slot that holds its height whether or not there is a message
- * in it - so a form never jumps as it is validated.
- */
+// One form field with its label and a message line that keeps its height, so the form doesn't
+// jump when errors appear.
 export default function AuthField({
   label,
   type = 'text',

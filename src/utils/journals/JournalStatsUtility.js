@@ -1,11 +1,8 @@
 import { expectancyInR } from '../../constants/risk/RiskRuleConstants.js'
 import { ctDateKey } from '../time/DeskTimeUtility.js'
 
-/**
- * Aggregations over closed trades. Everything reports in R first and dollars
- * second, matching how the desk judges itself; consumers pass pre-filtered
- * trade lists so date-range slicing stays in one place (the caller).
- */
+// Stats over closed trades, in R first and dollars second. Callers pass already-filtered
+// trades, so date filtering lives in one place.
 
 /** @param {object[]} trades */
 export function closedTrades(trades) {

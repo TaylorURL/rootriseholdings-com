@@ -15,15 +15,9 @@ const QUIET =
   'text-text-muted [@media(hover:hover)]:hover:bg-[var(--ds-neutral-soft)] [@media(hover:hover)]:hover:text-text'
 
 /**
- * The rail: a flat column ruled off the page.
- *
- * Destinations are grouped in the order a session uses them. The active one
- * takes a soft violet tint and a violet icon rather than a solid fill: eight
- * rows where one is a slab of colour reads as a row of buttons, and competes
- * with the one filled control the rail itself has.
- *
- * Under the destinations sits the desk's own figures - the two that decide
- * whether the day is still open - and the way into the journal.
+ * The side menu, in the order a session uses it. The active row gets a soft violet tint, not a
+ * solid fill, so it doesn't compete with the rail's one filled button. Below it sit the two
+ * figures that decide whether the day is still open.
  *
  * @param {object} props
  * @param {() => void} [props.onNavigate] - called after a nav action (closes the mobile drawer)

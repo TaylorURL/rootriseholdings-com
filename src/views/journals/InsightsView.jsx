@@ -80,12 +80,8 @@ function DailyTooltip({ active, payload }) {
 }
 
 /**
- * Expectancy as a bar either side of zero.
- *
- * A column of signed numbers has to be read one row at a time; a bar that runs
- * right for a paying cut and left for a losing one is read down the column in
- * a glance, and the figure at its tip keeps the exact value. Every bar in a
- * card shares one scale, so their lengths compare.
+ * Expectancy as a bar right of zero for a winning group and left for a losing one, with the
+ * exact figure at its tip. Bars in one card share a scale so their lengths compare.
  */
 function ExpectancyBar({ value, scale }) {
   const share = scale > 0 ? Math.min(1, Math.abs(value) / scale) : 0

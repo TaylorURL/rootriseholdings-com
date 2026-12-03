@@ -7,11 +7,8 @@ import TrustSection from '../../components/marketing/home/TrustSection'
 import FAQSection from '../../components/marketing/home/FAQSection'
 import ClosingCTA from '../../components/marketing/ClosingCTA'
 
-/**
- * The ground each band sits on is decided here rather than inside the sections,
- * so the rhythm the page reads as - slab, sheet, slab, sheet - is visible in
- * one place and cannot drift as sections are moved.
- */
+// Each section's background is set here, not inside the sections, so the alternating pattern
+// stays right when sections move.
 export default function HomeView() {
   return (
     <>

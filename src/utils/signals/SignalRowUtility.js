@@ -1,10 +1,5 @@
-/**
- * The table's shape, in the engine's terms.
- *
- * Both sides of the app read the record - the host writes it, the browser
- * renders it - so the mapping lives where both can import it rather than being
- * written twice and drifting.
- */
+// Converts between table rows and the engine's signals. The server writes and the browser
+// reads, so both use this one mapping.
 
 const ms = (value) => (value == null ? null : new Date(value).getTime())
 const iso = (value) => (value == null ? null : new Date(value).toISOString())
@@ -36,23 +31,14 @@ export function fromRow(row) {
     filledAt: ms(row.filled_at),
     resolvedAt: ms(row.resolved_at),
     realisedR: row.realised_r,
-    // When the host got this call off the deployment and in front of a person.
-    // The browser reads it to know whether it still has to raise one of its
-    // own, so a reader with a tab open and a phone in their pocket hears about
-    // a call once rather than twice.
+    // When the server delivered this call; the browser uses it to avoid notifying twice.
     notifiedAt: ms(row.notified_at),
   }
 }
 
 /**
- * A signal in the shape the table stores it.
- *
- * The id is left off deliberately. The engine mints one from a counter that
- * starts again with every process, which is fine inside a sweep and useless as
- * a key across them, so the row keeps the database's own. So is `notified_at`,
- * for a different reason: a call being written down and a call having been told
- * to somebody are separate events, and an insert that claimed both would mark
- * every published call as announced before anything had been sent.
+ * A signal as a table row. The id is left off (the engine's ids restart every process, so the
+ * database makes its own), and so is `notified_at`, since saving a call is not delivering it.
  *
  * @param {object} signal
  * @returns {object} a row ready to insert

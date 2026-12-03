@@ -8,16 +8,8 @@ import {
   setFeedOrigin,
 } from '../ChartFeedService.js'
 
-/**
- * The feed's two answers, and the reader that has to tell them apart.
- *
- * One production morning the whole desk read as unpriced, and what had actually
- * happened was a request for `XAUUSD` - the registry's own name for gold, which
- * no upstream behind this path has ever carried, every caller correctly asking
- * for `GC=F` instead. The answer to it was a two hundred with an empty result
- * and a day-long stale window, which is byte for byte the answer a total outage
- * gives. These tests exist so those two can never be the same response again.
- */
+// An unknown ticker and a total outage once gave the same answer (an empty 200), so the desk
+// read as unpriced. These tests keep the two apart.
 
 /** A response object that records what the handler said rather than sending it. */
 function recorder() {
@@ -91,9 +83,8 @@ test('a ticker no upstream carries is refused rather than answered empty', async
   assert.deepEqual(payload.chart.result, [])
   assert.equal(payload.chart.error.code, 'Not Found')
   assert.match(payload.chart.error.description, /XAUUSD/)
-  // Nothing left the function. A ticker the site does not carry must not spend
-  // an upstream attempt, because a throttle earned on one closes the tier for
-  // every instrument that does.
+  // An unknown ticker must not use an upstream request: a throttle earned on it would block
+  // every real instrument.
   assert.equal(count.calls, 0)
 })
 
@@ -139,8 +130,7 @@ test('a served chart names the tier that answered it', async (t) => {
   const meta = response.parsed().chart.result[0].meta
   assert.equal(response.statusCode, 200)
   assert.equal(meta.feedTier, 'public')
-  // Anything but the keyed feed is a different scale under a standing call, so
-  // the payload carries the fact rather than leaving it to be inferred.
+  // Any source but the keyed feed may be on a different scale, so the payload says so.
   assert.equal(meta.degraded, true)
 })
 
@@ -183,17 +173,8 @@ test('every reason a read can fail for has something a reader can be told', () =
   }
 })
 
-/**
- * A memory served as though it were the tape.
- *
- * The feed holds the last payload each query answered with, so a warm instance
- * can still draw a chart while an upstream is refusing it. What that copy never
- * carried was an age, and a two hundred with a full series on it is exactly what
- * a live read looks like on the wire - so the desk mints an entry from the last
- * close of a series that stopped hours ago and publishes, and emails, a price
- * that has already been traded through. The copy now says how far behind it is,
- * and past a few of its own bars it is not served at all.
- */
+// A stored copy looks just like a live read, so the desk once published prices hours old.
+// The copy now says how old it is, and past a few bars it isn't served.
 test('a stored copy says how far behind the tape it is', async (t) => {
   let live = true
   stubFetch(t, async () => {
@@ -219,8 +200,7 @@ test('a stored copy says how far behind the tape it is', async (t) => {
   const meta = remembered.parsed().chart.result[0].meta
   assert.equal(meta.stale, true)
   assert.equal(typeof meta.staleSeconds, 'number', 'the age is on the payload, not implied by it')
-  // A memory is a degraded answer whatever tier originally filled it, and the
-  // one reader that has to know is the one deciding whether to mint a price.
+  // A stored copy is degraded whichever source filled it.
   assert.equal(meta.degraded, true)
 })
 
@@ -242,9 +222,7 @@ test('a stored copy too far behind the tape is not served at all', async (t) => 
   await marketHandler(request('^DJI', 'interval=15m&range=5d'), warm)
   assert.equal(warm.statusCode, 200)
 
-  // Three fifteen-minute bars on. A series that stopped that long ago is a
-  // memory rather than a reading of anything, and an empty answer from a live
-  // venue is worth more than a full one nobody can date.
+  // Three 15-minute bars old is too old: an honest empty answer beats an undated full one.
   const clock = Date.now
   Date.now = () => clock() + 46 * 60 * 1000
   t.after(() => {

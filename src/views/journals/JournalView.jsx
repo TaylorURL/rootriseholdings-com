@@ -79,9 +79,8 @@ function EquitySetupCard() {
 }
 
 /**
- * The delete control on a closed row. Two presses, both in the row: the first
- * asks, the second removes, and the page offers the trade back afterwards.
- * A closed trade with the wrong exit typed into it is otherwise permanent.
+ * Delete on a closed row: the first press asks, the second removes, and the page offers an
+ * undo afterwards.
  */
 function RowDelete({ trade, onDeleted }) {
   const { deleteTrade } = useJournal()
@@ -150,18 +149,14 @@ export default function JournalView() {
   )
   const filteredStats = useMemo(() => summarize(visibleTrades), [visibleTrades])
 
-  // The table renders a page at a time. Every figure above it is computed from
-  // the whole filtered set, so what is on screen is a window on the history
-  // rather than a different history.
+  // The table shows one page at a time; every figure above it uses the whole filtered set.
   const pagedTrades = useMemo(() => visibleTrades.slice(0, pageSize), [visibleTrades, pageSize])
 
   const columns = [
     {
       key: 'symbol',
       header: 'Instrument',
-      // Eleven columns scroll sideways on a phone, and the two worth scrolling
-      // to are the last two. The column that says which trade the row is has
-      // to come with them or the numbers belong to nobody.
+      // On a phone the table scrolls sideways, so the column naming the trade stays pinned.
       className: 'sticky left-0 z-raised bg-surface group-hover:bg-surface-2',
       headerClassName: 'sticky left-0 z-sticky',
       render: (row) => (
@@ -315,9 +310,7 @@ export default function JournalView() {
         action={<DayStateBanner />}
       />
 
-      {/* A delete is offered back for as long as this stays on screen. The
-          journal is only worth what it holds, and a trade removed by a slip
-          should cost one press to recover rather than being typed in again. */}
+      {/* An undo for a deleted trade, shown while this stays on screen. */}
       {removed && (
         <div
           role="status"

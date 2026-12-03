@@ -2,12 +2,8 @@ import { forwardRef } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
-/**
- * Three tiers, told apart by how loud the ground under the label is rather than
- * by three different shapes: a filled accent, a raised sheet, and a bare label.
- * All of them are the same rectangle at the control radius, so a row of mixed
- * tiers still reads as one row of buttons.
- */
+// Three levels told apart by background (filled, raised, bare), all the same shape so a row of
+// mixed buttons still lines up.
 const VARIANTS = {
   primary: 'btn-primary sheen-sweep',
   secondary: 'btn-secondary',
@@ -20,11 +16,7 @@ const SIZES = {
   lg: 'h-11 px-5 text-sm',
 }
 
-/**
- * Renders as a router link, a plain anchor, or a button, depending on which of
- * `to` and `href` it is given - so a call to action is the right element for
- * where it actually goes without the caller restating the styling.
- */
+// Renders a router link, a plain link or a button, depending on whether `to` or `href` is given.
 const MarketingButton = forwardRef(function MarketingButton(
   { as, to, href, variant = 'primary', size = 'md', className, children, ...props },
   ref

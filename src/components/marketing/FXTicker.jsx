@@ -9,12 +9,8 @@ const FXTickerRows = lazy(withChunkReload(() => import('./FXTickerRows')))
 /** How many placeholder quotes stand in for the strip before any arrive. */
 const PENDING_ITEMS = 8
 
-/**
- * One pending quote, built to the same padding and line box as a real one so the
- * strip stands at its full height before the first read lands. An empty strip
- * collapses to its two borders and pushes the page down by its own height the
- * moment quotes arrive.
- */
+// A placeholder quote the same size as a real one, so the strip is full height before quotes
+// arrive and the page does not jump.
 function PendingItem() {
   return (
     <span className="flex shrink-0 items-center gap-3 px-6 py-3">
@@ -38,16 +34,9 @@ function PendingStrip() {
 }
 
 /**
- * Edge-to-edge live instrument marquee across the desk's traded and watch sets,
- * reading the shared quote stream.
- *
- * The track is duplicated so the CSS scroll never shows a seam at the loop
- * point; reduced-motion readers get the same strip standing still.
- *
- * The strip itself is in the document the build writes out; the rows are asked
- * for once the page is past its own arrival. Until they land the strip stands
- * on the placeholder it has always stood on, which is what it stood on for the
- * whole of the first read anyway.
+ * A scrolling strip of live quotes from the shared stream. The track is doubled so the loop
+ * has no seam; with reduced motion it stands still. The rows load after the page has settled;
+ * until then the strip shows placeholders.
  *
  * @param {object} props
  * @param {string} [props.className]

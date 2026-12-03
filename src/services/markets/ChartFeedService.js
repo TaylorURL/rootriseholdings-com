@@ -1,37 +1,15 @@
 /**
- * The desk's market data client.
- *
- * Everything reads through the site's own `/data/market` path, which answers in
- * one chart shape whichever upstream filled it: in production api/market serves
- * OANDA's real-time CFD pricing where the site holds a data key and the public
- * chart feed otherwise, and the Vite dev server proxies the public feed
- * directly. One response answers both questions a surface asks, because a quote
- * is the last bar of a series: asking for today at a fine interval returns the
- * current price and the session's shape together.
- *
- * A read that does not produce a series says why. It used to return null for
- * every kind of failure at once - a refused request, an unparseable body, a
- * ticker the site does not carry, a market with nothing to report - and
- * everything above it then had one fact to work from: no bars. That is the
- * difference between a desk that looked at the market and found nothing and a
- * desk that never reached the market at all, and collapsing the two is what let
- * a feed the sweep could not reach read, on every surface and in every log, as
- * a quiet morning. So a failure comes back as a reason, and the callers that
- * only want a price still get to ignore it.
+ * The market data client. Every read goes through this site's `/data/market`, which answers
+ * in one chart shape whatever upstream filled it. A quote is the last bar of a series, so one
+ * response gives both. A failed read returns a reason instead of null, so "no data" and
+ * "could not reach the feed" stay different.
  */
 
 /** Where the browser reaches the proxied chart endpoint. */
 const MARKET_PATH = '/data/market'
 
-/**
- * What the feed path is resolved against.
- *
- * A browser resolves `/data/market` against the page it is on and needs
- * nothing here. The sweep runs on the host, where there is no page to resolve
- * against, so it names the origin once at startup and every read underneath it
- * - the same engine, the same registry, the same code - reaches the same
- * function the browser would have.
- */
+// '' in the browser (paths resolve against the page). The sweep runs on the server, with no
+// page, so it sets the site's origin once at startup.
 let feedOrigin = ''
 
 /** @param {string} origin - an absolute origin, or '' to resolve relatively */
@@ -47,22 +25,14 @@ const TIMEFRAME_QUERY = {
   Daily: { interval: '1d', range: '1y' },
 }
 
-/**
- * Four one-hour bars make a four-hour bar. The chart shape carries no 4H
- * interval, so the series is folded down from hourly: open of the first, close
- * of the last, extremes across the group, volume summed.
- */
+// The chart shape has no 4H interval, so four 1-hour bars are folded into one.
 export const FOLD_TO_4H = 4
 
 function toNumber(value) {
   return typeof value === 'number' && Number.isFinite(value) ? value : null
 }
 
-/**
- * The chart shape aligns its OHLCV arrays to the timestamp array and leaves
- * nulls where a bar did not print. A candle is only usable when all four prices
- * are present, so partial bars are dropped rather than patched.
- */
+// Drops bars missing any of their four prices instead of patching them.
 export function toCandles(result) {
   const stamps = result?.timestamp ?? []
   const quote = result?.indicators?.quote?.[0] ?? {}
@@ -103,13 +73,8 @@ export function foldCandles(candles, size) {
   return folded
 }
 
-/**
- * Why a read produced no series.
- *
- * The set is small on purpose: what a caller does about a failure depends on
- * which side of the wire it happened on, and nothing finer than that. Anything
- * needing more detail reads `detail`, which carries the upstream's own words.
- */
+// Why a read gave no series: only as fine as what a caller does differently. `detail` carries
+// the upstream's own words.
 export const FEED_REASONS = {
   /** The request did not come back at all - no network, or the host refused it. */
   unreachable: 'unreachable',
@@ -174,10 +139,8 @@ export async function fetchChart(providerSymbol, { interval, range }, signal) {
     return failed(FEED_REASONS.unreadable, String(error?.message ?? error))
   }
 
-  // The feed fills this field when it has been asked for something it carries
-  // and could not price it. An answer that carries neither a result nor a
-  // stated reason is one the desk cannot read, which is its own fault rather
-  // than the market's.
+  // The feed fills `error` when it carries the ticker but cannot price it; an answer with
+  // neither a result nor an error is unreadable.
   const stated = payload?.chart?.error
   const result = payload?.chart?.result?.[0]
   if (!result?.meta) {
@@ -186,11 +149,8 @@ export async function fetchChart(providerSymbol, { interval, range }, signal) {
     }
     return failed(FEED_REASONS.unreadable, 'the answer carried no chart')
   }
-  // How far behind the tape this answer is, where the feed served it out of its
-  // own memory rather than from an upstream. A caller that only asks whether
-  // the read succeeded gets the same shape it always did; one that mints a
-  // price from the last close has to know, because a two hundred carrying a
-  // full series is exactly what a memory looks like on the wire.
+  // Seconds behind, when the feed answered from memory. Anything that sets a price from the
+  // last close must check it, since a stored series looks like a fresh one.
   const stale = Number.isFinite(result.meta.staleSeconds)
     ? result.meta.staleSeconds
     : result.meta.stale
@@ -216,16 +176,8 @@ function lowestOf(candles, key) {
 }
 
 /**
- * The current price for one instrument, with the venue the feed served it from.
- *
- * The intraday series comes back alongside it because the same response carries
- * both, which is what lets a sparkline draw real intraday shape rather than a
- * generated one.
- *
- * The session's high and low are taken from the feed's own figures where it
- * sends them, and measured off the intraday bars where it does not, so an
- * instrument whose venue reports no daily range still shows the range that
- * printed.
+ * The current price for one instrument, its venue, and the intraday bars (for sparklines).
+ * The day's high and low come from the feed when it sends them, else from the bars.
  *
  * @returns {Promise<{price:number, previousClose:number|null, change:number|null,
  *   changePct:number|null, high:number|null, low:number|null, currency:string|null,
@@ -251,9 +203,7 @@ export async function fetchQuote(providerSymbol, signal) {
     currency: meta.currency ?? null,
     exchange: meta.fullExchangeName ?? meta.exchangeName ?? null,
     marketTime: meta.regularMarketTime ? meta.regularMarketTime * 1000 : null,
-    // The serving feed may price the request under its own name - spot XAU_USD
-    // answering for the GC=F request - and the name it answers with is the one
-    // worth showing.
+    // Show the name the feed answered under (spot XAU_USD for a GC=F request).
     providerSymbol: meta.symbol ?? providerSymbol,
     intraday: candles,
   }
@@ -275,10 +225,7 @@ export async function fetchSeries(providerSymbol, timeframe, signal) {
   if (!query) return failed(FEED_REASONS.untimed, timeframe)
   const chart = await fetchChart(providerSymbol, query, signal)
   if (!chart.ok) return chart
-  // One bar is a price, not a series, and everything above this reads it as
-  // structure. A series that short is reported as short rather than as absent,
-  // because the two are answered differently: one waits for the market, the
-  // other waits for the feed.
+  // Fewer than two bars is "short", not "missing": short waits on the market, missing on the feed.
   if (chart.candles.length < 2) return failed(FEED_REASONS.short, `${chart.candles.length} bars`)
   const candles = timeframe === '4H' ? foldCandles(chart.candles, FOLD_TO_4H) : chart.candles
   return {

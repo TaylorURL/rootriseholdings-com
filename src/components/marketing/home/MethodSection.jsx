@@ -2,11 +2,7 @@ import { Section, SectionHeading } from '../Section'
 import { METHOD_STEPS } from '../../../constants/marketing/MarketingContentConstants'
 import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
 
-/**
- * Three ruled rows, each one step of the read. The step number is set in mono
- * at display size so the column reads as an index down the left rather than as
- * a third heading level.
- */
+// The method as three numbered rows. The large mono numbers read as an index, not as headings.
 export default function MethodSection({ ground = 'page' }) {
   return (
     <Section id="method" ground={ground}>

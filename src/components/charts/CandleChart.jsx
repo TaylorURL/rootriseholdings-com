@@ -7,20 +7,8 @@ import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 
 /**
- * The desk's price chart, drawn by a charting engine rather than by hand.
- *
- * What was here before was a candle body and wick composed as an SVG shape and
- * handed to a general-purpose plotting library one bar at a time. It drew
- * correctly and it could not do the two things anybody opening a price chart
- * tries within five seconds: pinch it, and drag it. A range selector under the
- * plot is not a substitute for either, and on a phone it is a twenty-pixel
- * target on top of a chart that already swallowed the scroll.
- *
- * So the plot is a canvas now. Pan, pinch-zoom, the crosshair and the axis
- * scaling come from the engine, which means they behave the way they do in
- * every other trading application the reader has used. The structure read stays
- * exactly what it was - the same levels, from the same analysis - drawn as
- * price lines on the series instead of as reference shapes in the plot.
+ * The price chart, drawn by a canvas chart engine, which gives pan, pinch-zoom, crosshair and
+ * axis scaling that behave like other trading apps. Structure levels are drawn as price lines.
  *
  * @param {object} props
  * @param {Array<{time:number,open:number,high:number,low:number,close:number,volume:number}>} props.candles
@@ -49,9 +37,7 @@ export default function CandleChart({
   const series = useMemo(() => {
     const rows = (candles ?? [])
       .filter((candle) => candle && Number.isFinite(candle.time))
-      // The engine indexes by time and refuses a series that is not ascending
-      // or that repeats a stamp, which a folded 4H series can do at a session
-      // boundary. Sorting and de-duplicating here is cheaper than the throw.
+      // The engine needs ascending, unique times; a folded 4H series can repeat one.
       .sort((a, b) => a.time - b.time)
     const bars = []
     const volumes = []
@@ -72,9 +58,7 @@ export default function CandleChart({
     return { bars, volumes }
   }, [candles])
 
-  // The chart is built once and then fed. Tearing it down whenever the data
-  // changes would throw away the reader's pan and zoom on every two-minute
-  // refresh, which is the same as not having them.
+  // Built once and then fed, so the reader's pan and zoom survive each refresh.
   useEffect(() => {
     const element = holder.current
     if (!element) return undefined
@@ -104,17 +88,14 @@ export default function CandleChart({
         lastValueVisible: false,
         priceLineVisible: false,
       })
-      // A quarter of the pane, pinned to the bottom, so participation reads
-      // under the price action rather than behind it.
+      // Volume takes the bottom quarter of the pane, under the price.
       chart.priceScale('volume').applyOptions({
         scaleMargins: { top: 0.78, bottom: 0 },
         visible: false,
       })
     }
 
-    // The width follows the column the chart sits in, read off the viewport
-    // rather than off the column itself, so resizing the canvases cannot feed
-    // a second size back into the read that caused it.
+    // Width comes from the window, not the column, so resizing the canvas cannot loop.
     const stopWidth = followChartWidth(element, (width) => chart.applyOptions({ width }))
 
     chart.subscribeCrosshairMove((param) => {
@@ -134,8 +115,7 @@ export default function CandleChart({
       volumeRef.current = null
       linesRef.current = []
     }
-    // The engine is created once per mount. Height, precision and the volume
-    // pane are applied below rather than rebuilt, so none of them belongs here.
+    // Created once per mount; height, precision and volume are applied in later effects.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -143,8 +123,7 @@ export default function CandleChart({
     chartRef.current?.applyOptions({ height })
   }, [height])
 
-  // A theme change repaints rather than rebuilds, so the reader keeps whatever
-  // part of the series they had scrolled to.
+  // A theme change repaints instead of rebuilding, so the scroll position is kept.
   useEffect(() => {
     const chart = chartRef.current
     const element = holder.current
@@ -177,9 +156,7 @@ export default function CandleChart({
     }
   }, [series])
 
-  // The structure read, as price lines. They are cleared and redrawn together
-  // because a level that has moved and a level that is gone look the same from
-  // here, and leaving a stale one on the chart is worse than redrawing three.
+  // Levels are cleared and redrawn together, so a level that moved or vanished never lingers.
   useEffect(() => {
     const price = priceRef.current
     if (!price) return

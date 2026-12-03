@@ -32,10 +32,7 @@ const OUTCOME = {
   expired: { label: 'Expired', variant: 'neutral' },
 }
 
-/**
- * The alert switch. The browser's permission prompt is bound to this click, so
- * a reader who never asks for alerts never meets it.
- */
+// The alert switch. The browser's permission prompt only appears when someone turns it on.
 function AlertToggle() {
   const { preferences, permission, setNotifications } = useSignals()
   const [pending, setPending] = useState(false)
@@ -190,10 +187,7 @@ export default function SignalsView() {
         }
       />
 
-      {/* An unreachable record is said out loud rather than drawn as an empty
-          one. A desk showing no calls because it cannot read the record looks
-          exactly like a desk showing no calls because there were none, and the
-          reader has no way to tell them apart unless it says so. */}
+      {/* A record that can't be read says so, instead of looking like a day with no calls. */}
       {recordError ? (
         <div
           role="status"
@@ -207,8 +201,7 @@ export default function SignalsView() {
         </div>
       ) : null}
 
-      {/* The record, as one strip. Four boxed tiles say the same thing and
-          leave four borders between figures that belong on one line. */}
+      {/* The record's figures as one strip. */}
       <FigureRow min="10rem">
         <Figure label="Published" value={stats.published} note={`${stats.expired} expired`} />
         <Figure
@@ -237,14 +230,10 @@ export default function SignalsView() {
         />
       </FigureRow>
 
-      {/* The three panels are placed rather than nested, so one column reads in
-          the order the questions are asked - what is standing, whether it can
-          reach me, what the desk is looking at - while two columns keep the
-          switch in the rail beside the calls it acts on. */}
+      {/* The panels sit side by side, not nested, so one column reads in question order and two
+          columns keep the alert switch beside the calls it applies to. */}
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        {/* What the record says is open: the calls a reader could be in, or
-            could still take. These are the host's, published and scored on its
-            clock, and the same on every device. */}
+        {/* Open calls from the server's record, the same on every device. */}
         <StandingCalls
           signals={standing}
           sweep={deskSweep}
@@ -262,9 +251,7 @@ export default function SignalsView() {
         </section>
 
         <div className="xl:col-start-1 xl:row-start-2">
-          {/* What structure says this minute, instrument by instrument. This is
-              a view rather than a claim: the record above is what the desk is
-              judged by, and this is what the next sweep will be reading. */}
+          {/* What the structure reads right now per instrument; the record above is what counts. */}
           <section className="panel-static overflow-hidden">
             <header className="flex flex-wrap items-center gap-3 px-5 pb-2 pt-5">
               <RuleLabel as="h2">Live Read</RuleLabel>
@@ -310,8 +297,7 @@ export default function SignalsView() {
         </div>
       </div>
 
-      {/* The tabs sit on the table they filter rather than floating above the
-          page, so what they act on is not a matter of inference. */}
+      {/* The tabs sit on the table they filter. */}
       <section className="panel-static overflow-hidden">
         <header className="flex flex-wrap items-center gap-3 px-5 pb-2 pt-5">
           <RuleLabel as="h2">Settled Record</RuleLabel>

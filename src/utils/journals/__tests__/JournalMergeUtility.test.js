@@ -30,11 +30,8 @@ function journal(overrides = {}) {
   }
 }
 
-/**
- * The whole point of the merge is that neither side can lose work, so the first
- * thing tested is the case the migration actually produces: a laptop with a
- * history signing into an account that already has one from a phone.
- */
+// A merge must never lose work: first, a laptop with a history signs into an account that
+// already has one from a phone.
 test('a merge keeps every trade from both sides, in opening order', () => {
   const mine = journal({ trades: [trade(1), trade(3)] })
   const theirs = journal({ trades: [trade(2), trade(4)] })
@@ -48,11 +45,7 @@ test('a merge keeps every trade from both sides, in opening order', () => {
   )
 })
 
-/**
- * A trade is written once and changed once, when it closes, and closing is the
- * only thing that adds an exit price and the money. So a closed copy strictly
- * contains an open one and there is nothing to weigh.
- */
+// Closing is the only change to a trade and only adds fields, so a closed copy always wins.
 test('a closed copy of a trade beats an open one, whichever side holds it', () => {
   const closed = trade(1, { status: 'closed', closedAt: '2026-09-01T14:00:00.000Z', pnl: 250 })
 
@@ -79,10 +72,8 @@ test('two closed copies of one trade resolve to the one closed later', () => {
   )
 })
 
-/**
- * An unset equity is null, so "the account wins" cannot be applied blindly - a
- * device that never had the figure set would blank it for every other one.
- */
+// An unset equity is null, so "the account wins" can't apply blindly, or one device would
+// blank the figure for the rest.
 test('an equity set on one side survives a side that has none', () => {
   const fromLocal = mergeJournals(
     journal({ settings: { startingEquity: 50000 } }),
@@ -135,10 +126,7 @@ test('a plan edited on both devices on one day resolves to the later revision', 
   assert.equal(otherWay.plans['2026-09-05'].bias, 'long')
 })
 
-/**
- * hasContent decides whether a browser is carrying something worth migrating.
- * A page that has only ever been rendered holds an empty record, not no record.
- */
+// A page that was only ever opened holds an empty journal, which counts as no content.
 test('an untouched journal holds no content, and any one field is content', () => {
   assert.equal(hasContent(emptyJournal()), false)
   assert.equal(hasContent(journal({ trades: [trade(1)] })), true)
@@ -154,10 +142,7 @@ test('sameRecord reads content rather than key order', () => {
   assert.equal(sameRecord({ a: [1, 2] }, { a: [2, 1] }), false, 'order inside an array is content')
 })
 
-/**
- * reconcile is the decision the sync acts on, and every branch of it is a claim
- * about somebody's data.
- */
+// reconcile decides what the sync does, and every branch affects someone's data.
 test('a first sign-in carries the browser record up and marks it migrated', () => {
   const local = journal({ trades: [trade(1)], settings: { startingEquity: 50000 } })
   const decision = reconcile(local, { state: 'absent', record: null })
@@ -175,10 +160,7 @@ test('a first sign-in from a browser holding nothing writes nothing at all', () 
   assert.equal(decision.adopt, null)
 })
 
-/**
- * The case the whole change exists for: a new device, an account that already
- * has the journal. It comes down, and nothing goes up.
- */
+// A new device on an account that already has a journal: it downloads, and nothing uploads.
 test('a fresh browser adopts the account record without writing back', () => {
   const remote = journal({ trades: [trade(1), trade(2)] })
   const decision = reconcile(emptyJournal(), { state: 'read', record: remote })
@@ -210,10 +192,7 @@ test('two records that differ merge, and the merge is what gets written up', () 
   assert.equal(decision.migrated, false, 'a merge is not a migration')
 })
 
-/**
- * A journal that could not be reached is not a journal that is empty, and the
- * difference is somebody's history. Both failures change nothing on either side.
- */
+// An unreachable journal is not an empty one, so neither side changes.
 test('an unreachable account leaves the browser record exactly where it was', () => {
   const local = journal({ trades: [trade(1)] })
 

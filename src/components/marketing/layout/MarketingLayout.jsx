@@ -24,13 +24,8 @@ function useScrollOnNavigate() {
 }
 
 /**
- * Public marketing shell: the site nav and footer around whichever marketing
- * page is routed, painted in the theme the reader has kept.
- *
- * The chrome is fixed, and the strip above the bar is the part of it that has
- * to hold its own space in flow - the bar itself rides transparent over each
- * page's navy masthead, which is why the offset here is the strip's height and
- * not the whole header's.
+ * The public site's frame: nav and footer around the current page, in the saved theme. Only the
+ * strip above the nav takes space; the nav floats over each page's navy masthead.
  */
 export default function MarketingLayout() {
   const { shellTheme } = useTheme()

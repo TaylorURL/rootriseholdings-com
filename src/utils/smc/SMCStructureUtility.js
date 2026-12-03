@@ -1,20 +1,9 @@
 /**
- * Market-structure engine, ported from the desk's TradingView indicator
- * (Structure V6) so the chart annotations, the briefing's written read, and
- * the published calls all describe the same swings.
- *
- * What it reads: ATR-thresholded zigzag swings on a per-instrument threshold,
- * break events confirmed on close, the strength of the candle that made each
- * break, whether the broken level was retested or reclaimed, how far the
- * pullback went, per-leg fib retracement with the 62-79% OTE band, and
- * premium/discount against the last confirmed dealing range.
- *
- * Everything past the swing model exists to be refused on. A break is not a
- * setup: score.js weighs the read and signal.js turns the few that survive
- * into a ticket.
- *
- * Pure function of candle history — no fetching, no globals — so it runs the
- * same under tests, in the browser, and against any provider's candles.
+ * The market-structure engine, ported from the desk's TradingView indicator (Structure V6),
+ * so chart marks, the briefing and published calls all see the same swings. It reads
+ * ATR-sized swings, breaks confirmed on close, break strength, retests, pullback depth, fib
+ * levels (62-79% OTE) and premium/discount. SMCScoreUtility weighs the read and
+ * SMCSignalUtility turns the few that pass into a ticket. A pure function of the candles.
  *
  * @typedef {object} Candle
  * @property {number} open
@@ -60,15 +49,8 @@ export const RANGE_BARS = 20
 /** Bars a fresh break is watched over before it can still be called failed. */
 const FAILED_LOOKBACK = 3
 
-/**
- * How decisively a level was broken.
- *
- * A break is only worth acting on when the bar that made it committed to it:
- * a body filling most of its own range, and a close far enough past the level
- * in ATRs that the next bar's noise cannot undo it. The two thresholds are per
- * instrument, since the same body ratio means different things on gold and on
- * a major.
- */
+// How decisively a level broke: a body filling most of its range and a close far enough past
+// the level in ATRs. Thresholds are per instrument.
 function classifyBreakout({ candle, atr, brokenLevel, isUp, preset }) {
   const range = candle.high - candle.low
   const body = Math.abs(candle.close - candle.open)
@@ -203,18 +185,8 @@ export function analyzeStructure(candles, { atrLength = 14, preset, atrMult } = 
     let brokenAt = null
     let brokeIsUp = false
 
-    // A break against the standing trend is a CHoCH, whatever the trend has
-    // done up to here. It used to have to get past `bosInTrend >= 1` as well,
-    // so a trend that started on a CHoCH and never printed a BOS could not be
-    // reversed at all: the break set its fired flag on the way in, matched
-    // neither arm, and was consumed without recording anything. The trend then
-    // stood in the wrong direction for as long as the series ran - GBPUSD held
-    // `up` through three separate downside breaks and a retracement of 230% of
-    // its own leg - and every read taken off it was of a leg that was already
-    // dead. A stuck trend is not a conservative reading of the tape; it is a
-    // reading of a tape that stopped some bars ago. Whether a break is worth
-    // acting on is decided downstream, by its strength, its retest and the
-    // scores, which is where a whipsaw is supposed to be refused.
+    // A break against the current trend is a CHoCH, even if the trend never printed a BOS.
+    // Otherwise the trend can get stuck facing the wrong way. Weak breaks are filtered later.
     if (brokeUp) {
       highFired = true
       const strength = classifyBreakout({
@@ -280,10 +252,8 @@ export function analyzeStructure(candles, { atrLength = 14, preset, atrMult } = 
     if (trend === 'down' && trendExtreme != null && candle.low < trendExtreme)
       trendExtreme = candle.low
 
-    // A break is only trusted once price has come back to the level it broke
-    // and held the far side of it. Coming back and closing through again is a
-    // failed retest, which is the strongest tell that the break was liquidity
-    // rather than intent.
+    // A break is trusted once price comes back to the level and holds the far side. Closing
+    // back through is a failed retest: the break was a liquidity grab.
     if (brokenAt != null) {
       retestLevel = brokenAt
       retestIsUp = brokeIsUp
@@ -326,8 +296,7 @@ export function analyzeStructure(candles, { atrLength = 14, preset, atrMult } = 
       }
     }
 
-    // A break that closes back through its own level within a few bars was not
-    // a break. The strength it was filed under is withdrawn rather than kept.
+    // A break that closes back through its level within a few bars was not a break.
     if (watchBar != null && i > watchBar && i - watchBar <= FAILED_LOOKBACK) {
       const reclaimed = watchIsUp ? candle.close < watchLevel : candle.close > watchLevel
       if (reclaimed) {
@@ -378,9 +347,7 @@ export function analyzeStructure(candles, { atrLength = 14, preset, atrMult } = 
     }
   }
 
-  // The pullback is measured against the bar's own extreme rather than its
-  // close: what matters is how far price actually came back, not where it
-  // happened to settle.
+  // Pullback depth uses the bar's high or low, not its close: how far price actually came back.
   let pullbackState = null
   let pullbackPct = null
   if (trend !== 'none' && trendOrigin != null && trendExtreme != null && lastCandle) {

@@ -27,14 +27,8 @@ function TickerItem({ quote }) {
 }
 
 /**
- * The strip's live rows, and everything only they need: the quote stream, the
- * price formatter and the arrows.
- *
- * They sit apart from the strip itself because the strip is in the document the
- * build writes out and these are not. Nothing here is on screen until a read of
- * the whole registry has come back, so keeping it out of the first screen's code
- * costs a reader nothing and spares the arrival the rows, the reads and the
- * render they land on.
+ * The ticker's live rows with the quote stream and formatter they need. Split from the strip
+ * so the prerendered first screen doesn't ship code that shows nothing until quotes arrive.
  *
  * @param {object} props
  * @param {React.ReactNode} props.pending - the strip stands at its full height
@@ -45,8 +39,7 @@ export default function FXTickerRows({ pending }) {
   if (quotes.length === 0) return pending
 
   return (
-    // Pausing on hover is what lets a reader hold a quote still long enough
-    // to read it instead of chasing it across the screen.
+    // Pausing on hover lets a reader hold a quote still long enough to read it.
     <div className="ticker-track flex w-max [@media(hover:hover)]:group-hover:[animation-play-state:paused]">
       {[0, 1].map((copy) => (
         <div

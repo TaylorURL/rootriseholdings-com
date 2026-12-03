@@ -5,18 +5,9 @@ import { Writable } from 'node:stream'
 import { AppRoutes } from './App.jsx'
 
 /**
- * Renders a route to the markup its document ships with.
- *
- * The app mounts over this markup rather than replacing it, so what is rendered
- * here is exactly what the client renders on its first pass: the scroll-reveal
- * primitives emit their opening state as inline style on both sides, and the
- * animations run from there once the bundle is live. A reader sees the page it
- * always saw, arriving before the bundle rather than after it, and a crawler
- * that never runs the bundle reads the page at all.
- *
- * The stream is drained on `onAllReady` rather than `onShellReady` because every
- * route below the brand page is code-split: the shell alone is the pending
- * state, and the point of this is to ship the page.
+ * Renders a route to HTML at build time. The client hydrates over it, so this must match the
+ * client's first render. Waits for `onAllReady`, not `onShellReady`, because routes are
+ * code-split and the shell alone is only the loading state.
  */
 export function render(path) {
   return new Promise((resolve, reject) => {

@@ -19,11 +19,9 @@ import { computeDayState, evaluateTradeGate } from '../../utils/journals/Journal
 import { ctDateKey } from '../../utils/time/DeskTimeUtility.js'
 
 /**
- * Journal state for the whole app: trades, account settings, day plans, and
- * the live day-state the rule book derives from them. Mutations validate and
- * gate here — at the data boundary — so the verdict is the same whatever page
- * renders the form: a blocked ticket cannot be saved, and one that departs
- * from a rule saves only once the departure is acknowledged and marked.
+ * Journal state for the whole app: trades, settings, day plans, and today's rule state.
+ * Changes are checked here, so every page gets the same answer: a blocked trade cannot be
+ * saved, and one that breaks a rule saves only after the break is acknowledged.
  */
 const JournalContext = createContext(null)
 
@@ -45,13 +43,8 @@ export function JournalProvider({ children }) {
   const userId = user?.id ?? null
   useMinuteTick()
 
-  /**
-   * What the account is known to hold.
-   *
-   * Until the first sync answers, this is null and nothing is written up - a
-   * browser that pushed before it had read would overwrite an account it had
-   * never looked at, which on a new device is every trade the reader owns.
-   */
+  // Null until the first sync answers. Nothing is pushed before then, or a new device would
+  // overwrite an account it never read.
   const syncedFor = useRef(null)
   /** The record the account is known to be holding, so an unchanged one is not resent. */
   const lastPushed = useRef(null)
@@ -62,14 +55,8 @@ export function JournalProvider({ children }) {
   }, [journal])
 
   /**
-   * Bring the account's journal and this browser's together, once per sign-in.
-   *
-   * Signed out, this does nothing at all and the desk works exactly as it did:
-   * one record in local storage, no network, no account. Signed in, the account
-   * becomes the record - the browser copy stays underneath it as a cache that
-   * survives a refresh and an aeroplane - and the first sign-in on an account
-   * that has never held a journal carries the browser's up rather than starting
-   * empty, which is what stops this change losing anybody's history.
+   * Merges the account's journal with this browser's, once per sign-in. Signed out, only local
+   * storage is used. Signed in, the account is the record and local storage is its cache.
    */
   useEffect(() => {
     if (!userId) {
@@ -88,14 +75,13 @@ export function JournalProvider({ children }) {
       const remote = await fetchJournal(supabase, userId)
       if (!active) return
 
-      // Read against the record as it stands now rather than the one this
-      // effect closed over: an edit made while the fetch was in flight is work
-      // somebody just did, and it has to be on the side that gets merged.
+      // Merge the current record, not the one captured when the fetch started, so edits made
+      // during the fetch are kept.
       let decision = null
       setJournal((current) => {
         decision = reconcile(current, remote)
         if (!decision.adopt) return current
-        // The untouched copy goes down before anything replaces it.
+        // Save the untouched local copy before anything replaces it.
         backupJournalOnce(current)
         return decision.adopt
       })
@@ -129,18 +115,12 @@ export function JournalProvider({ children }) {
   }, [userId])
 
   /**
-   * Every later change, carried up after the typing stops.
-   *
-   * Debounced because a trade form writes on each keystroke that reaches the
-   * record, and a request per keystroke is a request per keystroke. It waits on
-   * the first sync having answered, so an edit can never land on the account
-   * before the merge that decided what the account should hold.
+   * Pushes later changes once typing stops (a form writes on every keystroke). Waits for the
+   * first sync, so an edit never reaches the account before the merge.
    */
   useEffect(() => {
     if (!userId || syncedFor.current !== userId) return
-    // The sync that just ran already wrote whatever it decided to write, and a
-    // journal nobody has touched since is not a change. Without this the first
-    // render after a sign-in posts the record straight back.
+    // Skip an unchanged record, or the first render after sign-in would push it straight back.
     if (lastPushed.current !== null && sameRecord(lastPushed.current, journal)) return
 
     let active = true
@@ -216,9 +196,7 @@ export function JournalProvider({ children }) {
   }, [])
 
   /**
-   * Puts a deleted trade back where it was. The record is kept in the order
-   * trades were opened, so the restored one is slotted by that stamp rather
-   * than appended, and a second restore of the same trade is a no-op.
+   * Puts a deleted trade back in opening-time order. Restoring the same trade twice does nothing.
    */
   const restoreTrade = useCallback((trade) => {
     setJournal((previous) => {

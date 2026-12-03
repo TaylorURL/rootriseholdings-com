@@ -1,17 +1,7 @@
 /**
- * The project's Supabase client.
- *
- * The URL and publishable key are build-time configuration rather than secrets:
- * a publishable key is designed to sit in the browser bundle, and what protects
- * the data behind it is row-level security on the tables, not the key. Both fall
- * back to the project's own values so a checkout builds and runs without an
- * `.env`, and either can be overridden per environment.
- *
- * The client is asked for rather than imported. Nothing on a public page draws
- * anything from it - the account state it answers is read after the page is
- * there, and the contact form reads it only when a message is sent - so built
- * into the entry it was a hundred kilobytes every reader parsed before the first
- * screen could be adopted, for an answer none of them was waiting on.
+ * The Supabase client. The URL and publishable key are meant to be public (row-level security
+ * protects the data) and default to the project's values, so the app runs with no `.env`.
+ * Loaded on demand, so its 100 KB stays out of the entry bundle.
  */
 const SUPABASE_URL =
   import.meta.env?.VITE_SUPABASE_URL ?? 'https://pwvlzopjbuwsaaqtnrkc.supabase.co'
@@ -27,16 +17,8 @@ export function isSessionKey(key) {
   return Boolean(key) && key.startsWith(SESSION_PREFIX) && key.endsWith(SESSION_SUFFIX)
 }
 
-/**
- * Whether this browser is holding a session for the project at all.
- *
- * The client persists a session in local storage under a key of the project's
- * own name, and nothing else writes one. No key means there is no session to
- * verify, and two hundred kilobytes of provider code cannot improve on that
- * answer, so a reader who has never signed in is never sent it. Storage the page
- * cannot read holds nothing either: the wall that hides it would have stopped
- * the client writing through it.
- */
+// True when this browser has a stored session. Without one there is nothing to check, so
+// the provider's code is never downloaded.
 export function hasStoredSession() {
   try {
     for (let index = 0; index < localStorage.length; index += 1) {
@@ -60,12 +42,10 @@ export function loadSupabase() {
     client = import('@supabase/supabase-js').then(({ createClient }) =>
       createClient(SUPABASE_URL, SUPABASE_KEY, {
         auth: {
-          // The session lives in browser storage and refreshes itself, so a
-          // reader who closes the tab comes back signed in.
+          // Kept in browser storage and refreshed, so closing the tab keeps the reader signed in.
           persistSession: true,
           autoRefreshToken: true,
-          // No link in an email ever brings someone back here, so there is no
-          // fragment for the client to detect on load.
+          // No email link ever lands here, so there is nothing in the URL to read.
           detectSessionInUrl: false,
         },
       })

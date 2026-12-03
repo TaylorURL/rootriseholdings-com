@@ -17,8 +17,7 @@ export default function AppShell() {
   const reduceMotion = useReducedMotion()
   const mainRef = useRouteFocus()
 
-  // The drawer covers the page, so Escape has to close it: on a keyboard there
-  // is otherwise no way out except tabbing to the control that opened it.
+  // The drawer covers the page, so Escape must close it for keyboard users.
   useEffect(() => {
     if (!drawerOpen) return undefined
     const onKeyDown = (event) => {
@@ -38,9 +37,8 @@ export default function AppShell() {
       <AnimatePresence>
         {drawerOpen && (
           <div className="fixed inset-0 z-40 lg:hidden">
-            {/* Dismissal runs at about two thirds of the open, on the scrim and
-                the panel alike: matching them makes the drawer feel reluctant to
-                close. */}
+            {/* Closing runs faster than opening, on the backdrop and panel alike;
+                equal speeds make the drawer feel slow to close. */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -66,9 +64,8 @@ export default function AppShell() {
         )}
       </AnimatePresence>
 
-      {/* The bar runs flush across the top of the work area and the page
-          scrolls under it, so the chrome reads as one frame around the panels
-          rather than as another panel among them. */}
+      {/* The page scrolls under the top bar, so the bar frames the panels instead of
+          looking like one more panel. */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <Header onOpenDrawer={() => setDrawerOpen(true)} />
         <main

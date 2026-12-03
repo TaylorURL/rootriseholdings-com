@@ -1,11 +1,7 @@
 import { lazyRoute } from '../../services/routes/LazyRouteService.jsx'
 
-/**
- * Every route loads its own code, the brand page included. Keeping the home
- * page in the entry made every visitor to the terminal or the sign-in page
- * download it first; the home document preloads its chunk instead, so a first
- * visit fetches it alongside the entry rather than after it.
- */
+// Every route loads its own code, the home page included; the home page's HTML preloads its
+// chunk so a first visit doesn't wait for it.
 export const HomeView = lazyRoute(() => import('../../views/marketing/HomeView'))
 export const LoginView = lazyRoute(() => import('../../views/marketing/LoginView'))
 export const PrivacyView = lazyRoute(() =>
@@ -16,12 +12,7 @@ export const TermsView = lazyRoute(() =>
 )
 export const ContactView = lazyRoute(() => import('../../views/marketing/ContactView'))
 
-/**
- * The terminal's guard, its stores and its frame. None of them renders anywhere
- * but under /app; the frame carries the sidebar, the header and the desk rail
- * with it, and the stores carry the structure engine, the rule book and the
- * journal, so a reader on a public page pays for none of it.
- */
+// The signed-in desk's guard, stores and frame load only under /app, so public pages skip them.
 export const RequireAuth = lazyRoute(() => import('../../components/auth/RequireAuth'))
 export const DeskProviders = lazyRoute(() => import('../../components/layout/DeskProviders'))
 export const AppShell = lazyRoute(() => import('../../components/layout/AppShell'))

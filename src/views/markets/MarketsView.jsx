@@ -42,14 +42,8 @@ const CLASS_FOR_LABEL = Object.fromEntries(
 
 const OPENING_SYMBOL = 'XAUUSD'
 
-/**
- * The structure engine's own event names, in words.
- *
- * The engine writes for the engine, and 'BOS Up' sitting in a value slot beside
- * a price is a token rather than a reading. The short code stays alongside for
- * anyone who reads them at speed, and the chart keeps the code on its own,
- * where a reference line has no room for a sentence.
- */
+// The structure engine's event names in plain words. The short code stays beside them, and the
+// chart keeps only the code, since a line label has no room for more.
 const EVENT_PROSE = {
   'BOS Up': 'Break of structure, up',
   'BOS Down': 'Break of structure, down',
@@ -57,14 +51,8 @@ const EVENT_PROSE = {
   'CHoCH Down': 'Change of character, down',
 }
 
-/**
- * The height the two panes run at.
- *
- * The rail scrolls inside itself rather than with the page, so the book stays
- * on screen while a chart is being read - which is the whole reason for a rail
- * rather than a table underneath. It is measured off the viewport less the
- * chrome above it and the page's own padding.
- */
+// The height of both panes: the list scrolls by itself, so it stays on screen while a chart
+// is read. It is the window height minus the header and page padding.
 const PANE = 'lg:h-[calc(100dvh-var(--ds-header-height)-9.5rem)]'
 
 /** One row of the book. Dense, single line, and the whole row is the target. */
@@ -210,9 +198,7 @@ export default function MarketsView() {
   const [symbol, setSymbol] = useState(OPENING_SYMBOL)
   const detailRef = useRef(null)
 
-  // Below the large breakpoint the detail sits under the whole book, so a row
-  // picked at the top of the list would change something a screen or two
-  // down with nothing to show for it. The pick brings the detail up.
+  // Below the large breakpoint the detail sits under the list, so picking a row scrolls up to it.
   const select = (next) => {
     setSymbol(next)
     if (!window.matchMedia('(min-width: 1024px)').matches) {
@@ -251,8 +237,7 @@ export default function MarketsView() {
       />
 
       <div className={cn('grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)]', PANE)}>
-        {/* The book. Filters ride on the rail rather than above the page,
-            because they narrow this list and nothing else on the screen. */}
+        {/* The instrument list. Filters sit on it because they only narrow this list. */}
         <section
           aria-label="Instrument book"
           className="panel-static flex max-h-[26rem] min-h-0 flex-col overflow-hidden lg:max-h-none"

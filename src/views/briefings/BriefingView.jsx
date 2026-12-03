@@ -7,12 +7,7 @@ import DayStateBanner from '../../components/journals/DayStateBanner'
 import { useJournal } from '../../context/journals/JournalContext'
 import { useBriefing } from '../../hooks/briefings/useBriefing.js'
 
-/**
- * The plan, edited in place.
- *
- * It opens above the briefing rather than beside it: the plan is what the nine
- * sections are read against, and a form in a side column is read after them.
- */
+// The plan editor opens above the briefing, because the sections are read against the plan.
 function PlanEditor({ plan, onSave, onClose }) {
   const [focus, setFocus] = useState(plan?.focus ?? '')
   const [notes, setNotes] = useState((plan?.notes ?? []).join('\n'))
@@ -80,10 +75,8 @@ function PlanEditor({ plan, onSave, onClose }) {
 }
 
 /**
- * The briefing is a document rather than a dashboard: the nine sections running
- * down one column in order, with the desk's standing state held beside them.
- * Nothing here is a tile, because none of it is a figure to be scanned - it is
- * written to be read once, at the open.
+ * The briefing reads as a document: nine sections in one column, read once at the open, with
+ * the desk's state beside them.
  */
 export default function BriefingView() {
   const { dayState, todayPlan, savePlan } = useJournal()
@@ -112,9 +105,7 @@ export default function BriefingView() {
           />
         </div>
 
-        {/* The desk's standing state, held beside the read rather than stacked
-            above it, so what the rule book allows today stays on screen while
-            the sections are worked through. */}
+        {/* Today's rule status stays beside the briefing while the sections are read. */}
         <aside className="space-y-5 xl:sticky xl:top-0">
           <DayStateBanner />
 

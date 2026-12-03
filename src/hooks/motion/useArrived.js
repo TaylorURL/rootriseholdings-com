@@ -1,20 +1,9 @@
 import { useEffect, useState } from 'react'
 
 /**
- * When the page is past its own arrival.
- *
- * Every public route is written out at build time, so the first screen owes the
- * bundle nothing: the reader has the page before a line of it has run. What the
- * page still owes is everything its live surfaces ask for the moment they are
- * adopted - a read of every instrument the desk prices, the rows those reads
- * build, and the chart engine that draws them. All of it starts inside
- * hydration, which is the one stretch where the main thread is already spoken
- * for, and on a phone the page a reader is looking at stops answering while it
- * runs.
- *
- * Held until the load event and the idle callback after it, the same work lands
- * on a thread with nothing else on it. Nothing about what any of it draws
- * changes; only when the browser is asked to start.
+ * Pages are prerendered, so the reader sees the page before any script runs. The heavy live
+ * work (quote reads, rows, the chart engine) waits until after load and an idle moment, so it
+ * does not freeze the page during hydration on a phone.
  */
 
 /** How long the idle callback is given before the work is taken anyway. */
@@ -59,11 +48,8 @@ function afterArrival(start) {
 }
 
 /**
- * Whether the page is past its own arrival.
- *
- * False on the first render on both sides, so a surface that waits on it writes
- * the same markup into the document as the browser's first commit renders and
- * hydration has nothing to reconcile.
+ * True once the page has loaded and gone idle. False on the first render on both server and
+ * browser, so hydration sees the same markup.
  */
 export function useArrived() {
   const [arrived, setArrived] = useState(false)

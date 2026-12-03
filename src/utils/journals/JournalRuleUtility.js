@@ -3,10 +3,9 @@ import { ctDateKey } from '../time/DeskTimeUtility.js'
 import { meetsMinimumRR } from '../../models/journals/Trade.js'
 
 /**
- * The rule book as a gate. `computeDayState` reduces the journal to what the
- * rules need to know about today; `evaluateTradeGate` turns that plus a draft
- * into a block, departure or warning verdict. Pages render from these instead of
- * re-deriving rule math, so every surface agrees on whether the desk is open.
+ * The rules as a gate. `computeDayState` sums up today for the rules; `evaluateTradeGate`
+ * turns that and a draft into blocks, broken rules or warnings. Every page uses these, so all
+ * screens agree on whether trading is open.
  */
 
 /** Realized R below this counts as a loss; above the mirror value, a win. */
@@ -85,20 +84,10 @@ export function computeDayState({ trades, equity, now = new Date() }) {
 }
 
 /**
- * The pre-trade gate, in three strengths.
- *
- * Blocks stop the entry outright. Departures let it through once the trader
- * says out loud that this one leaves the rule book, and the trade carries that
- * mark afterwards. Warnings only flag.
- *
- * Where a rule sits decides what the journal ends up holding. A desk does not
- * only take the setups its rules describe, and a journal that refuses the rest
- * does not become a stricter desk - it becomes a journal of the trades that
- * happened to fit, which is the one thing a journal must not be. So the
- * reward-to-risk minimum is a departure: the number is still shown against the
- * rule, the entry is still marked, and the record stays true. The lockouts and
- * the risk cap block, because those are the account's limits rather than the
- * setup's quality, and a trade past them costs money the rules exist to keep.
+ * The pre-trade gate. Blocks stop the entry. A broken rule lets it through once the trader
+ * acknowledges it, and the trade keeps that mark. Warnings only flag.
+ * The reward-to-risk minimum is a broken rule, not a block, so the journal records every
+ * trade taken. Lockouts and the risk cap block, since they are the account's money limits.
  *
  * @param {object} args
  * @param {object} args.draft - the trade draft, including any acknowledged

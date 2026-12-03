@@ -4,13 +4,8 @@ import { Skeleton, SkeletonRegion } from '../ui/Skeleton'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * Defers mounting a recharts chart until it scrolls into view, so the chart's
- * draw-in animation fires on reveal rather than silently off-screen.
- *
- * The wrapper holds the chart's box from first paint and the placeholder fills
- * it rather than carrying a height of its own, so a chart sized to fill its
- * column is stood in for at that size and nothing moves when it lands. The
- * placeholder is square-cornered because a chart surface is.
+ * Mounts a recharts chart only once it scrolls into view, so its draw-in animation is seen.
+ * The box holds the chart's size from first paint, so nothing moves when the chart lands.
  *
  * @param {object} props
  * @param {number} props.height - the least height the box holds, whether or not the chart has

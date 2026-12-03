@@ -9,10 +9,8 @@ import { NO_VALUE } from '../formatting/FormatUtility.js'
 import { ctMinutesOfDay, formatCt, sessionForMoment } from '../time/DeskTimeUtility.js'
 
 /**
- * The nine-section briefing, assembled from live resources. Section text is
- * either computed (structure reads, DXY, sentiment), fetched (calendar), or
- * the desk's own inputs (day plan, rules) — a section with no real data says
- * so instead of filling the space.
+ * Builds the nine-section briefing from live data. A section with no real data says so
+ * instead of filling the space.
  */
 const BRIEFING_EDITIONS = [
   { id: 'morning', label: 'Morning Open', timeLabel: '06:00 CT', icon: 'sunrise' },
@@ -48,13 +46,8 @@ function formatLevel(value, symbol) {
   })
 }
 
-/**
- * Narrates one structure read.
- *
- * The dollar index is read alongside the traded instruments but is not one of
- * them, so the label and precision fall back to the symbol itself where the
- * registry has no entry.
- */
+// Writes up one structure read. The dollar index is read but not traded, so with no registry
+// entry it uses its own symbol for the label and precision.
 function narratedSection(symbol, reads) {
   const read = reads?.[symbol]
   if (!read) return null

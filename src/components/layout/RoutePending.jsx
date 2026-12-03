@@ -1,13 +1,7 @@
 import { Skeleton, SkeletonRegion } from '../ui/Skeleton'
 
-/**
- * The placeholder a route shows while its own code arrives. One composition for
- * every route, so a page in flight always reserves the same shape: the heading,
- * its subtitle, then the first band of content under them.
- *
- * The fade carries a delay, so a chunk that lands inside the window a reader
- * would not notice shows nothing at all rather than a flash of grey boxes.
- */
+// The loading placeholder every route shows while its code downloads. It fades in after a
+// delay, so a fast load shows nothing instead of a flash of grey boxes.
 export default function RoutePending() {
   return (
     <SkeletonRegion label="Loading the page" className="pending-in space-y-6">

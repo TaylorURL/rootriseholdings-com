@@ -1,8 +1,5 @@
-/**
- * The questions the desk is actually asked, answered from the same facts the
- * rest of the page states. The answers are the source of the FAQPage markup in
- * the document, so the two cannot drift.
- */
+// The questions people actually ask. These also feed the page's FAQPage structured data, so
+// the two always match.
 export const FAQ = [
   {
     question: 'What is Root & Rise?',

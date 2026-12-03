@@ -10,22 +10,17 @@ import { cn } from '../../../utils/styles/ClassNameUtility'
 import { useAuth } from '../../../context/auth/AuthContext'
 import { EASE_NAV } from '../../../utils/motion/MarketingMotionUtility'
 
-/* Which plate each panel draws. One per panel, held here rather than beside
-   the destinations, because a plate is imagery for a block and a plate keyed on
-   a row is a row marker. */
+/* The picture each panel shows. Kept per panel, not per link, because a picture on a row
+   would read as a row marker. */
 const PANEL_ART = { method: 'structure', platform: 'ticket' }
 
-/* A pointer crossing a trigger on its way somewhere else should not open a
-   panel, and a pointer travelling from a trigger down into the panel it opened
-   should not close it. The two delays are what buy that travel time. */
+/* Delays so a pointer passing over a trigger does not open its panel, and one moving down
+   into an open panel does not close it. */
 const OPEN_DELAY_MS = 90
 const CLOSE_DELAY_MS = 180
 
-/**
- * Whether the page has moved off the top, read from a sentinel rather than a
- * scroll listener: the observer fires twice per page rather than on every
- * frame, and it costs the main thread nothing in between.
- */
+// Whether the page has scrolled off the top, from an observer on a marker element, which
+// fires twice per page instead of on every scroll frame.
 function useAtTop() {
   const [atTop, setAtTop] = useState(true)
   const sentinelRef = useRef(null)
@@ -104,8 +99,7 @@ export default function MarketingNav() {
   const scheduleOpen = useCallback(
     (key) => {
       clearTimer()
-      // Travelling between triggers with a panel already down skips the delay:
-      // the panel is open, so the wait it exists to buy has been spent.
+      // Moving between triggers with a panel already open skips the delay.
       if (openKey) {
         setOpenKey(key)
         return
@@ -127,14 +121,13 @@ export default function MarketingNav() {
 
   useEffect(() => clearTimer, [clearTimer])
 
-  // A route change is an answer to whatever the bar was asking.
+  // A route change closes any open menu.
   useEffect(() => {
     setOpenKey(null)
     setDrawerOpen(false)
   }, [pathname, hash])
 
-  // Escape closes whichever surface is down and hands focus back to the control
-  // that opened it, so the keyboard does not end up at the top of the document.
+  // Escape closes the open menu and returns focus to the control that opened it.
   useEffect(() => {
     if (!openKey && !drawerOpen) return
     const onKeyDown = (event) => {
@@ -183,13 +176,11 @@ export default function MarketingNav() {
     <>
       <span ref={sentinelRef} aria-hidden="true" className="absolute top-0 h-px w-px" />
 
-      {/* The bar sits over a dark masthead while the page is at the top, so it
-          borrows that ground rather than sampling what is behind it; once it
-          surfaces it takes the reader's own setting. */}
+      {/* At the top of the page the bar sits on the dark masthead, so it uses a dark ground;
+          after scrolling it follows the reader's theme. */}
       <header data-ground={surfaced ? undefined : 'dark'} className="fixed inset-x-0 top-0 z-nav">
-        {/* The strip above the bar. A desk that does not take outside money has
-            to say so where it cannot be missed, and it does not belong among
-            the destinations. */}
+        {/* The strip above the bar: the "no outside money" notice must be easy to see, and it
+            is not a menu item. */}
         <div className="border-b border-[color:var(--ds-border)] bg-[color:var(--ds-bg-elevated)] text-text-faint">
           <div className="nav-pad flex h-[var(--ds-rail-height)] items-center justify-center">
             <p className="truncate text-xs tabular-nums">{COMPLIANCE.short}</p>
@@ -206,10 +197,8 @@ export default function MarketingNav() {
               <BrandMark />
             </Link>
 
-            {/* Each item runs the full height of the bar, so the pointer is
-                still on the trigger it opened until it reaches the panel
-                hanging below, rather than crossing a strip of bar that belongs
-                to neither and closes it. */}
+            {/* Each item fills the bar's height, so the pointer stays on its trigger until it
+                reaches the panel, instead of crossing a gap that closes it. */}
             <ul className="hidden flex-1 items-stretch justify-center gap-1 self-stretch lg:flex">
               {NAV_GROUPS.map((group, index) =>
                 group.items ? (
@@ -279,10 +268,8 @@ export default function MarketingNav() {
             </div>
           </div>
 
-          {/* The panel hangs off the same shell as the bar, so the two read as
-              one surface and no seam runs between them. It is opaque: it covers
-              a page of type with a page of type, and anything showing through
-              puts the two on top of each other while a reader is choosing. */}
+          {/* The panel joins the bar with no seam, and is opaque so the page text never shows
+              through while someone is choosing. */}
           <div
             className="hidden lg:block"
             onPointerEnter={clearTimer}
@@ -335,9 +322,8 @@ export default function MarketingNav() {
         ) : null}
       </AnimatePresence>
 
-      {/* The drawer is measured against the viewport the browser is actually
-          showing, scrolls inside itself when it outgrows that, and keeps its
-          overscroll so the page behind it stays put. */}
+      {/* The drawer is sized to the visible viewport, scrolls inside itself, and stops scroll
+          from reaching the page behind it. */}
       <AnimatePresence>
         {drawerOpen ? (
           <motion.div

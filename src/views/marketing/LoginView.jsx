@@ -48,11 +48,7 @@ const COPY = {
   },
 }
 
-/**
- * Sign-in and sign-up for the terminal, against the project's identity
- * provider. One form serves both: the fields are identical, so the mode changes
- * the copy and which call it makes rather than the layout under it.
- */
+// Sign-in and sign-up share one form; the mode changes only the text and which call it makes.
 export default function LoginView() {
   const { signIn, signUp, isAuthenticated } = useAuth()
   const navigate = useNavigate()
@@ -159,8 +155,7 @@ export default function LoginView() {
           }
         />
 
-        {/* The provider's refusal, in the desk's own words, above the control
-            that would repeat it. */}
+        {/* The sign-in error, in plain words, above the button. */}
         {formError && (
           <p
             role="alert"

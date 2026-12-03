@@ -23,12 +23,8 @@ function ToneBadge({ tone }) {
 }
 
 /**
- * One section, closed or open.
- *
- * The row is ruled rather than boxed: nine bordered cards stacked inside a
- * bordered panel draw twenty-seven edges for nine readings. Closed, it carries
- * the opening of its own body in the space between the title and the tone, so
- * the list can be scanned without opening anything.
+ * One briefing section, closed or open. Rows are separated by rules, not boxes. A closed row
+ * shows the start of its text between the title and the tone, so the list can be scanned.
  */
 function BriefingSection({ section, expanded, onToggle, onEditPlan }) {
   return (
@@ -50,15 +46,9 @@ function BriefingSection({ section, expanded, onToggle, onEditPlan }) {
         <span className="min-w-0 flex-1 leading-tight lg:w-[13rem] lg:flex-none">
           <span className="block truncate text-[13px] font-medium text-text">{section.title}</span>
           <span className="block truncate text-xs text-text-faint">{section.subtitle}</span>
-          {/* Under the three-column width the reading has nowhere to sit beside
-              the title, and nine rows of headings with the words hidden is a
-              list nobody can scan. It moves under the title instead. */}
-          {/* Taken out of the flow rather than made transparent. Above the
-              three-column width this sits under the title in a column, so an
-              invisible copy of the line still holds its own height and an
-              opened section carries a blank gap under its heading. The reading
-              beside the title keeps its opacity, because that one is in a row
-              and removing it would let the title column widen underneath. */}
+          {/* Below three columns there is no room beside the title, so the text moves under it. */}
+          {/* Removed from the layout, not just hidden, so a hidden copy cannot leave a blank gap
+              under an open section's heading. */}
           <span
             className={cn(
               'mt-0.5 block truncate text-xs text-text-muted lg:hidden',
@@ -120,14 +110,8 @@ function BriefingSection({ section, expanded, onToggle, onEditPlan }) {
   )
 }
 
-/**
- * The pending twin of a closed BriefingSection.
- *
- * Same rule, same row padding, same badge box. The two bars stand in for the
- * title and subtitle line boxes and are sized to match them: 16px and 14px with
- * the stack's 6px between, so the row measures what the real row measures and
- * the list below it does not move when the edition lands.
- */
+// The loading version of a closed section, sized to match it (16 px and 14 px bars, 6 px gap),
+// so the list does not move when the briefing arrives.
 function BriefingSectionSkeleton() {
   return (
     <li className="border-b border-border last:border-b-0">
@@ -145,12 +129,8 @@ function BriefingSectionSkeleton() {
 }
 
 /**
- * The composed briefing (see BriefingUtility), or its pending state
- * while the first edition is being fetched.
- *
- * Both states render from this one component and share the panel, the take, and
- * the section list, so the frame is identical and only the contents of each box
- * swap when the data lands.
+ * The briefing (see BriefingUtility), or its loading state. Both share one frame, so only the
+ * contents change when the data arrives.
  *
  * @param {object} props
  * @param {object} [props.briefing] - composed briefing; omit while loading
@@ -168,9 +148,7 @@ export default function DailyBriefing({
   onRefresh,
   onEditPlan,
 }) {
-  // Every section starts closed, which is the shape the pending state can hold
-  // exactly: nine placeholder rows for nine rows of content. Expand All opens
-  // the whole read in one press for anyone who wants it top to bottom.
+  // Every section starts closed, matching the loading state's nine rows; Expand All opens them.
   const [expanded, setExpanded] = useState(() => new Set())
 
   const sectionCount = variant === 'compact' ? 4 : 9
@@ -228,10 +206,8 @@ export default function DailyBriefing({
           <Clock className="h-3 w-3" aria-hidden="true" />
           Next: {briefing.nextEditionLabel}
         </span>
-        {/* Below the sm breakpoint the header has room for icons only, so the
-            labels drop out and the accessible name carries the action. The two
-            controls travel as one group, so a narrow header wraps the pair
-            onto the next line together rather than stranding one of them. */}
+        {/* Below sm the buttons show icons only (the accessible name carries the label), and
+            the pair wraps together. */}
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
@@ -266,17 +242,14 @@ export default function DailyBriefing({
       </header>
 
       <div className="content-enter border-b border-border px-4 py-4">
-        {/* Fixed at one line so the take below it starts in the same place
-            whether the header carries a timestamp or not. The timestamp is
-            supplementary and drops out where there is no room for it. */}
+        {/* One line tall, so the summary starts in the same place with or without a timestamp. */}
         <div className="flex h-4 items-center justify-between gap-3">
           <RuleLabel>30-Second Take</RuleLabel>
           <span className="hidden whitespace-nowrap text-xs tabular-nums text-text-faint sm:inline">
             Generated {briefing.generatedAtLabel}
           </span>
         </div>
-        {/* Two lines are held whether the take runs to one or two, so the list
-            below starts at the same place in either edition. */}
+        {/* Two lines tall, so the list starts in the same place for a one- or two-line summary. */}
         <p className="mt-2 min-h-[46px] max-w-[78ch] text-[13px] leading-relaxed text-text">
           {briefing.executiveSummary}
         </p>

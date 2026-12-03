@@ -5,11 +5,7 @@ import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCurrency } from '../../utils/formatting/FormatUtility'
 import { useJournal } from '../../context/journals/JournalContext'
 
-/**
- * One gate, as a label and the figure that decides it. The figure is set in
- * tabular figures at reading size and the label under the rule treatment, so
- * the number outweighs the word naming it rather than the other way round.
- */
+// One rule check: its label and the number that decides it, with the number larger.
 function Gate({ label, value, title, tone }) {
   return (
     <span className="inline-flex items-baseline gap-1.5" title={title}>
@@ -20,16 +16,8 @@ function Gate({ label, value, title, tone }) {
 }
 
 /**
- * Live rule-book status.
- *
- * It answers a yes-or-no question - may the desk trade today - so on an open
- * day it takes one line to do it: the state, then the running budgets that
- * would close it. A locked day keeps the full banner with the exact reasons,
- * because that one is a wall rather than a reading.
- *
- * The equity line carries what a unit of risk is worth as a title rather than
- * as an expression on the line. It is arithmetic a reader is told once, and
- * spelling it out on every screen is what makes a status bar read as a formula.
+ * Whether the desk may trade today. An open day takes one line: the state and the budgets left.
+ * A locked day shows the full banner with the exact reasons.
  */
 export default function DayStateBanner() {
   const { dayState, equity } = useJournal()
@@ -87,13 +75,8 @@ export default function DayStateBanner() {
         title={`Consecutive losses, of the ${RISK_RULES.maxConsecutiveLosses} that close the day`}
         tone={dayState.consecutiveLosses >= 1 ? 'text-warning' : undefined}
       />
-      {/* What one R is worth in money is the figure every other number on this
-          banner is denominated in, and it is the one a reader has to have to
-          size an order. It is set on the line rather than in a `title`: a hover
-          is not a place to keep a fact, because a phone has no hover, and a
-          phone is where this is read. The percentage and the money are taken
-          from the same rule, so the sentence cannot go on saying one per cent
-          after the rule book says something else. */}
+      {/* What 1R is worth in dollars, shown on the line (phones have no hover) and taken from
+          the same rule as the percentage, so the two always agree. */}
       {equity != null && (
         <span className="ml-auto inline-flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
           <span className={RULE_LABEL}>Equity</span>

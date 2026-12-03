@@ -24,14 +24,8 @@ import {
 } from '../../utils/formatting/FormatUtility'
 
 /**
- * The demo book: the published record, priced as a fifty-thousand-dollar
- * account.
- *
- * Every number on this page is arithmetic over `public.signals`, which the
- * browser cannot write and this page cannot filter. That is the whole claim the
- * page makes, and the note at the foot says it in the words a reader would use,
- * because a track record nobody can check is a marketing asset rather than
- * evidence.
+ * The demo book: the published record shown as a $50,000 account. Every number is math over
+ * `public.signals`, which the browser cannot write and this page cannot filter.
  */
 
 const price = (value, symbol) => formatInstrumentPrice(value, symbol, decimalsForInstrument(symbol))
@@ -50,15 +44,8 @@ function Ledger({ title, action, empty, children }) {
   )
 }
 
-/**
- * What the page says before the record has anything in it.
- *
- * An empty book and a broken desk look identical from here, and the reader in
- * front of an empty screen is exactly the one who needs them told apart - so
- * the heartbeat is read out rather than left implied. A sweep that ran a minute
- * ago and published nothing is a desk that looked and found nothing worth
- * calling; no sweep at all is a desk that is not running.
- */
+// The empty state reads out the last sweep, so "the desk found nothing" and "the desk is not
+// running" look different.
 function NoTradesYet({ sweep }) {
   const swept = sweep?.ranAt ? formatCt(sweep.ranAt, { hour: '2-digit', minute: '2-digit' }) : null
 

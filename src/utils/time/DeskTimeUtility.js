@@ -59,11 +59,9 @@ export function sessionForMoment(value) {
 }
 
 /**
- * Renders a moment in the desk's time zone.
+ * Formats a moment in Central Time. Intl refuses `dateStyle` or `timeStyle` mixed with single
+ * fields, so either style replaces the default fields instead of adding to them.
  *
- * Intl rejects a format that mixes `dateStyle` or `timeStyle` with individual
- * field options, so a caller asking for either style gets it on its own rather
- * than layered over the default fields.
  *
  * @param {Date | string | number} value
  * @param {object} [options] - Intl.DateTimeFormat options merged over the default

@@ -1,11 +1,8 @@
 import { describeSideConstraint } from '../../constants/instruments/InstrumentConstants.js'
 import { OTE_ZONE } from './SMCStructureUtility.js'
 
-/**
- * Renders a structure read as briefing prose. Every sentence is a restatement
- * of a computed value — nothing here invents levels, catalysts, or forecasts,
- * so the text can never disagree with the numbers beside it.
- */
+// Turns a structure read into briefing text. Every sentence restates a computed value, so the
+// text never disagrees with the numbers beside it.
 
 /** @param {number} value @param {number} decimals */
 function px(value, decimals) {

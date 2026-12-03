@@ -2,10 +2,8 @@ import { dailyPnl } from './JournalStatsUtility.js'
 import { ctDateKey } from '../time/DeskTimeUtility.js'
 
 /**
- * Prop-firm evaluation math. A firm config plus the journal's closed trades
- * yields drawdown floors, target progress, and the consistency check. All of
- * it derives from realized P&L — open positions do not move a firm's official
- * balance until they close.
+ * Prop-firm challenge math: drawdown floors, target progress and the consistency check, from a
+ * firm's settings and the closed trades. Only realized profit counts, as with the firms.
  *
  * @typedef {object} PropFirmConfig
  * @property {string} id
@@ -30,8 +28,7 @@ import { ctDateKey } from '../time/DeskTimeUtility.js'
  * @returns {object} evaluation snapshot
  */
 export function evaluatePropFirm(firm, trades, now = new Date()) {
-  // A firm added mid-journal must not inherit every trade before it: the day
-  // keys and the start are both CT dates, so the comparison is on the text.
+  // A firm added later ignores earlier trades. Both values are CT date strings, so text compare works.
   const days = dailyPnl(trades).filter((day) => !firm.startedAt || day.date >= firm.startedAt)
 
   let balance = firm.startingBalance
@@ -62,9 +59,7 @@ export function evaluatePropFirm(firm, trades, now = new Date()) {
   const targetProgressPct =
     firm.profitTarget > 0 ? Math.max(0, (profitMade / firm.profitTarget) * 100) : 0
 
-  // The daily limit is the rule that fails an evaluation fastest, so it is
-  // read two ways: how much of today's allowance is spent, and whether any
-  // day on the record already spent all of it.
+  // The daily limit fails a challenge fastest, so show both today's use and whether any day hit it.
   const dailyLossLimit = firm.dailyLossLimit ?? null
   const todayPnl = days.find((day) => day.date === ctDateKey(now))?.pnl ?? 0
   const dailyLossUsed = Math.max(0, -todayPnl)

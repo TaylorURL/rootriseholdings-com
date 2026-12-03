@@ -1,11 +1,7 @@
 /**
- * The durations, easings, stagger rhythm and reveal variants every surface
- * animates on.
- *
- * Variants animate transform and opacity alone, with the occasional filter, so
- * the compositor carries them rather than layout. The easings are the same
- * curves as the `--ds-ease-*` tokens in tokens.css, so a transition reads the
- * same whether CSS or JS is driving it.
+ * Shared durations, easings and reveal variants. They animate only transform, opacity and
+ * the odd filter, so no layout work is needed. Easings match the `--ds-ease-*` tokens in
+ * tokens.css, so CSS and JS motion look the same.
  */
 
 /* The bar's own curve, steeper into its settle than the page's, so a panel

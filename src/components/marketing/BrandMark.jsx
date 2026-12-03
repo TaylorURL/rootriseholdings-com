@@ -7,11 +7,8 @@ const SIZES = {
   lg: { box: 'h-10 w-10 rounded-control', word: 'text-[17px]' },
 }
 
-/**
- * The mark is the thing the desk reads: a rising sequence of higher lows with
- * the break above the last high marked. Drawn rather than lettered, so it holds
- * at a favicon's size where an ampersand closes up.
- */
+// The mark: rising higher lows with the break above the last high. Drawn, not lettered, so it
+// stays legible at favicon size.
 function Glyph() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-[62%] w-[62%]">
@@ -33,11 +30,8 @@ function Glyph() {
   )
 }
 
-/**
- * The lockup: the mark, and the wordmark beside it where there is room for one.
- * The tile carries the accent fill and the glyph is knocked out of it, so the
- * pair reads the same on every ground the site has.
- */
+// The logo and, where there's room, the wordmark. The glyph is cut out of the accent tile so it
+// reads the same on every background.
 export default function BrandMark({ size = 'md', showWordmark = true, className }) {
   const step = SIZES[size] ?? SIZES.md
 

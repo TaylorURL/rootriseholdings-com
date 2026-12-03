@@ -1,12 +1,7 @@
 /**
- * What the document head says on each route, and which of them are served as
- * their own file.
- *
- * The values live apart from the hook that applies them because the build reads
- * them too: a crawler that does not run the bundle sees only what the document
- * arrived with, so each public route is written out at build time with its own
- * title, description, canonical and share card already in the head. The hook
- * keeps them right as a reader moves between routes without a reload.
+ * The page head (title, description, canonical, share card) for each route, and which routes
+ * are prerendered. The build reads this too, so crawlers that skip scripts see the right head;
+ * the hook keeps it right when moving between routes.
  */
 const ORIGIN = 'https://www.rootriseholdings.com'
 
@@ -80,11 +75,8 @@ const ROUTE_META = {
   },
 }
 
-/**
- * The routes that render a breadcrumb trail, and the trail each one renders.
- * The structured data is written for these alone, so it always describes a path
- * the reader can see.
- */
+// Routes that show a breadcrumb trail. Structured data is written only for these, so it always
+// matches what the reader sees.
 export const BREADCRUMB_TRAILS = {
   '/privacy': [
     { name: 'Root & Rise', path: '/' },
@@ -96,11 +88,8 @@ export const BREADCRUMB_TRAILS = {
   ],
 }
 
-/**
- * The element the trail is written into. The build writes it and the hook finds
- * it by this id and rewrites it, so a route that arrives with a trail never
- * gains a second one on hydration.
- */
+// The breadcrumb script's id. The build writes it and the hook rewrites it in place, so
+// hydration never adds a second one.
 export const BREADCRUMB_SCRIPT_ID = 'route-breadcrumb-jsonld'
 
 /** The public routes written out as their own document at build time. */

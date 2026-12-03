@@ -26,10 +26,7 @@ import {
   NO_VALUE,
 } from '../../utils/formatting/FormatUtility'
 
-/**
- * The four places a session goes from here. Each is named on the control
- * itself, so a reader does not have to learn what an icon means.
- */
+// The four main next steps, each labelled in words, not just an icon.
 const SHORTCUTS = [
   { to: '/app/briefing', label: 'Briefing', icon: Newspaper },
   { to: '/app/markets', label: 'Markets', icon: TrendingUp },
@@ -102,9 +99,8 @@ export default function DashboardView() {
         </nav>
       </div>
 
-      {/* The headline figures, read left to right in the order a trader asks
-          them: what the account is worth, how today is going, what is at
-          risk, and whether the method is paying. */}
+      {/* Headline figures in the order a trader asks: account value, today, risk, and whether the
+          method is paying. */}
       <FigureRow min="11rem">
         <Figure
           size="lg"
@@ -163,8 +159,7 @@ export default function DashboardView() {
       </FigureRow>
 
       <div className="grid gap-5 xl:grid-cols-3">
-        {/* The curve carries the page, with the day's rule book beside it so
-            the shape of the account and the room left today are read together. */}
+        {/* The equity curve with today's rules beside it. */}
         <Card
           title="Equity Curve"
           subtitle="Account balance in USD, realized, by CT day"
@@ -183,8 +178,7 @@ export default function DashboardView() {
         <DayStatusPanel />
       </div>
 
-      {/* Whether there is a call, on what, and at what price is the only thing
-          on this page that is time critical, so it follows the headline. */}
+      {/* The current call is the only time-critical thing here, so it comes right after the headline. */}
       <StandingCalls
         signals={standing}
         sweep={deskSweep}

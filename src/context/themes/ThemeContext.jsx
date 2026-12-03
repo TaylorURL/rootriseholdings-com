@@ -10,22 +10,15 @@ import {
 } from 'react'
 
 /**
- * Global theme system. Persists the choice to localStorage and falls back to the
- * OS `prefers-color-scheme` on first load. The resolved theme drives the
- * `data-theme` attribute on every `.ds-root` shell (marketing, app, auth) plus
- * the document root, so token CSS variables resolve consistently everywhere.
+ * The site theme. Saved to localStorage, falling back to the OS color-scheme setting on first
+ * load. Sets `data-theme` on every `.ds-root` shell and on the page root.
  */
 const STORAGE_KEY = 'rr.theme'
 const THEMES = ['dark', 'light', 'gray']
 
 const ThemeContext = createContext(null)
 
-/**
- * The document is written out at build time, where there is no reader and so no
- * theme to read. `useLayoutEffect` would have nothing to run against and warns;
- * after hydration it is the hook that matters, because it applies the resolved
- * theme before the browser paints rather than after.
- */
+// No layout effect on the server (it would warn); in the browser it applies the theme before paint.
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /** Resolve the initial theme: stored choice → OS preference → dark default. */
@@ -46,27 +39,19 @@ function readInitialTheme() {
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(readInitialTheme)
-  // The prerendered document cannot know which theme a reader keeps, so the
-  // shells carry no tone of their own until the app is running and one has been
-  // resolved. Until then the tokens come from the document element, which the
-  // inline resolver in index.html sets before the first paint.
+  // A prerendered page cannot know the reader's theme, so shells carry none until the app
+  // runs. Until then the tokens come from the page root, set by the inline script in index.html.
   const [resolved, setResolved] = useState(false)
 
-  // A layout effect runs inside the commit that adopts the written-out markup,
-  // while the route's Suspense boundaries below are still being hydrated. An
-  // urgent update reaching a boundary in that state leaves React no way to
-  // reconcile it against the document, so it discards the server markup and
-  // rebuilds the subtree on the client - the page a reader is already looking at,
-  // thrown away and drawn again. A transition lets those boundaries finish first.
+  // A transition, so this update cannot hit boundaries still hydrating, which would make React
+  // throw away the server HTML and redraw it.
   useIsomorphicLayoutEffect(() => {
     startTransition(() => setResolved(true))
   }, [])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
-    // The browser paints its own chrome from this, so it reads the resolved
-    // page ground rather than a colour typed into the document. Three themes
-    // and one literal would leave two of them wrong.
+    // The browser colors its own toolbar from this, so read the current theme's background.
     const ground = getComputedStyle(document.documentElement).getPropertyValue('--ds-bg').trim()
     if (ground)
       document.head.querySelector('meta[name="theme-color"]')?.setAttribute('content', ground)

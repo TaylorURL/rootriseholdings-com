@@ -3,13 +3,8 @@ import { useAuth } from '../../context/auth/AuthContext'
 import { Skeleton, SkeletonRegion } from '../ui/Skeleton'
 
 /**
- * Route guard for the terminal at /app. Signed-out visitors go to the sign-in
- * page carrying the destination they asked for, so signing in returns them to
- * it rather than to the dashboard.
- *
- * The first render happens before the stored session has been read back, and
- * redirecting during that window would sign out anyone who reloaded a page. The
- * guard holds the frame until the provider has answered.
+ * Guards /app. Signed-out visitors go to sign-in carrying where they were headed, so they return
+ * there. It waits for the saved session to load first, or a reload would look signed out.
  */
 export default function RequireAuth() {
   const { isAuthenticated, loading } = useAuth()

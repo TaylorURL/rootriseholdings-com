@@ -7,13 +7,8 @@ import { formatCurrency } from '../../utils/formatting/FormatUtility'
 import { useJournal } from '../../context/journals/JournalContext'
 
 /**
- * One budget as a labelled meter.
- *
- * The bar fills toward the limit, so a reader sees how close the day is to
- * closing before reading a number. It turns amber past half and red at the
- * limit - the same thresholds the rule book acts on - and the figure beside it
- * says the used amount against the whole, never a bare percentage of a
- * percentage.
+ * One budget as a meter: amber past half and red at the limit, the same thresholds the rules
+ * act on. The figure shows used against the whole, never a percentage of a percentage.
  */
 function Meter({ label, used, limit, format, title }) {
   const share = limit > 0 ? Math.min(1, Math.max(0, used / limit)) : 0
@@ -52,11 +47,8 @@ const pct = (value) => `${value.toFixed(2)}%`
 const count = (value) => String(value)
 
 /**
- * The day's rule book as a panel: whether the desk may trade, and how close
- * each budget is to closing it.
- *
- * A locked day lists the exact reasons in place of the meters, because a wall
- * is read differently from a reading.
+ * Whether the desk may trade today and how close each budget is to its limit. A locked day
+ * lists the reasons in place of the meters.
  */
 export default function DayStatusPanel({ className }) {
   const { dayState, equity } = useJournal()

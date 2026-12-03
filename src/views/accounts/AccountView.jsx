@@ -29,15 +29,9 @@ import { useInstrumentQuotes } from '../../hooks/markets/useInstrumentQuotes.js'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * Labelled field wrapper. The label is bound with htmlFor rather than by
- * wrapping, so the association survives whatever control the caller passes.
- *
- * The slot under the control holds its height whether it carries an error, a
- * hint or nothing, so a form never jumps as it is validated. A field with an
- * error renders the message beside its cause with role=alert, and hands the
- * control the aria attributes that announce it - the caller spreads them onto
- * whatever it renders. `name` marks the control so a failed submit can move
- * focus to the first invalid field.
+ * A labelled field. The space under the control keeps its height for an error, a hint or
+ * nothing, so the form never jumps. Errors use role=alert, and the caller spreads the given
+ * aria attributes onto its control. `name` lets a failed submit focus the first bad field.
  *
  * @param {object} props
  * @param {string} props.label
@@ -98,11 +92,8 @@ function focusFirstInvalid(form) {
 
 const INPUT_CLASS = 'field tabular-nums'
 
-/**
- * A number is typed into a text field. A number field answers the scroll
- * wheel while it has focus, and a page scrolled with a balance still focused
- * moves the balance without a keystroke.
- */
+// Numbers go in a text field: a number field changes its value when the page is scrolled
+// while it has focus.
 const NUMERIC = { type: 'text', inputMode: 'decimal', autoComplete: 'off', spellCheck: false }
 
 const PRIMARY_BUTTON =
@@ -126,8 +117,7 @@ function EquityCard() {
     [trades]
   )
 
-  // A reader sent here to set the equity lands on the field rather than at
-  // the top of a page they then have to read to find it.
+  // Someone sent here to set the equity lands on that field.
   useEffect(() => {
     if (hash !== '#equity') return undefined
     const timer = setTimeout(() => inputRef.current?.focus(), 60)
@@ -208,13 +198,8 @@ function EquityCard() {
 
 const POINT_VALUE_ERROR = 'Enter a dollars-per-point figure above zero, or clear the field.'
 
-/**
- * Dollars per point, per instrument.
- *
- * The book runs to dozens of instruments and the desk sizes on four of them,
- * so the form opens on the primaries and anything already set, and the rest
- * of the registry is a press away rather than a screen of empty boxes.
- */
+// Dollars per point, per instrument. Opens on the primaries and anything already set; the
+// rest are one press away.
 function PointValuesCard() {
   const { settings, updateSettings } = useJournal()
   const [values, setValues] = useState(() =>
@@ -731,13 +716,7 @@ function PropFirmsCard() {
   )
 }
 
-/**
- * The feeds, as one line and a list behind it.
- *
- * What a reader needs at a glance is whether the book is priced and by whom.
- * The per-instrument list is diagnostics, opened when a price looks wrong,
- * and kept behind a press so the account page is not a column of badges.
- */
+// The feeds: one summary line, with the per-instrument list behind a press.
 function DataCard() {
   const { quotes, at, loading } = useInstrumentQuotes()
   const [open, setOpen] = useState(false)
@@ -827,15 +806,7 @@ function DataCard() {
   )
 }
 
-/**
- * The journal as a file, and a file as the journal.
- *
- * The record follows the account now, so a new machine signs in and finds its
- * own journal waiting. A download is still the copy that answers to nobody -
- * the one a reader keeps whatever happens to this desk - and a restore is that
- * copy read back, confirmed before it replaces anything, because a restore is
- * the one action here that cannot be undone.
- */
+// Download the journal as a file, or restore one. A restore asks first, since it cannot be undone.
 function BackupCard() {
   const { journal, trades, replaceJournal } = useJournal()
   const [pending, setPending] = useState(null)
@@ -963,13 +934,7 @@ const SECTIONS = [
   { id: 'session', label: 'Session' },
 ]
 
-/**
- * Settings, read as a contents page against its sections.
- *
- * The index holds the left column and stays put while the sections run down the
- * right, so a page this long can be crossed without scrolling back to find out
- * what is on it.
- */
+// Settings: the section index stays in the left column while the sections scroll on the right.
 export default function AccountView() {
   const { email, signOut } = useAuth()
 

@@ -1,16 +1,7 @@
 /**
- * What the structure read is worth, as two opposing numbers.
- *
- * A structure read says where price is. It does not say whether the read is
- * one to act on, and most of them are not: a break can be real and still sit
- * against the higher timeframe, on a weak candle, after a pullback that went
- * too far. The continuation score adds up what argues for the trend holding
- * and the reversal risk adds up what argues against it, so a setup can be
- * refused for the sum of several small faults rather than only for one
- * disqualifying one.
- *
- * Both are matched to Structure V6's own scoring, which is the reference the
- * desk's chart annotations come from.
+ * Scores a structure read with two opposing numbers: continuation (reasons the trend holds)
+ * and reversal risk (reasons it fails), so several small faults can add up to a refusal.
+ * Matches Structure V6's scoring, which the chart marks come from.
  */
 
 /** The floor a call must clear on the continuation score. */
@@ -20,11 +11,8 @@ export const MIN_CONTINUATION_SCORE = 70
 export const MAX_REVERSAL_RISK = 30
 
 /**
- * How the execution timeframe's bias sits against the two above it.
- *
- * Three timeframes agreeing is the only reading that carries no counter-trend
- * argument at all; two agreeing with none against is the weakest one a call is
- * still allowed on.
+ * How the execution timeframe's bias lines up with the two above it. All three agreeing is
+ * strongest; two agreeing with none against is the weakest still allowed.
  *
  * @param {string[]} biases - execution bias first, then the higher timeframes
  * @returns {'Full Bull'|'Full Bear'|'Partial Bull'|'Partial Bear'|'Mixed'}

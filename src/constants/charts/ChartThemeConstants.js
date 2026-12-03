@@ -1,13 +1,7 @@
 /**
- * Every chart on both the marketing site and the terminal pulls from here, so a
- * change to axis, grid or gradient treatment lands everywhere at once.
- *
- * The rules every chart keeps, so a reader learns them once:
- * - green is a gain and red is a loss, everywhere, and nothing else is drawn in
- *   either; the accent never stands for "up"
- * - the axes carry units, and the ticks are quiet but legible
- * - a zero or a starting line is ruled and labelled, never inferred
- * - a tooltip names every figure it shows
+ * Shared settings for every chart on the site. Rules every chart keeps: green is a gain and
+ * red a loss (nothing else uses either), axes show units, a zero or starting line is drawn and
+ * labelled, and a tooltip names every figure.
  */
 
 const AXIS_COLOR = 'var(--ds-text-faint)'
@@ -63,11 +57,8 @@ export function formatUsdTick(value, { signed = false } = {}) {
 }
 
 /**
- * Axis ticks on round numbers.
- *
- * An axis that reads $100k, $104k, $108k, $115k makes a reader do arithmetic
- * before they can compare two points, so the range is widened to the nearest
- * step of 1, 2, 2.5 or 5 at a power of ten and ticked evenly across it.
+ * Axis ticks on round numbers: the range is widened to a step of 1, 2, 2.5 or 5 times a power
+ * of ten, so points are easy to compare.
  *
  * @param {number} min
  * @param {number} max

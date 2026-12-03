@@ -3,16 +3,8 @@ import { ChevronDown } from 'lucide-react'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * The native select, dressed as a field.
- *
- * It carries the same label, the same box and the same message slot as the
- * text field, so a form mixing the two reads as one form rather than two kinds
- * of control. The slot under the box holds its height whether it carries a
- * hint, an error or nothing, so a row of fields never jumps as it validates.
- *
- * Options may carry a `group`; when any do, the list is drawn under optgroup
- * headings in the order the groups first appear, which is what makes a long
- * registry scannable inside a native menu.
+ * The native select, styled like the text field (same label, box and message slot). The slot
+ * keeps its height, so fields don't jump. Options with a `group` are shown under optgroup headings.
  *
  * @param {object} props
  * @param {string} props.label - accessible label (visually hidden when hideLabel)

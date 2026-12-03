@@ -11,11 +11,8 @@ import {
 import { sessionForMoment } from '../../utils/time/DeskTimeUtility.js'
 
 /**
- * Trade model. The journal is R-based: each trade stores the dollar risk the
- * stop represents, and realized P&L is derived as realizedR × riskAmount. That
- * keeps the math broker-agnostic — no per-instrument contract sizes — while
- * every number the rules care about (risk %, R multiples, daily loss) stays
- * exact.
+ * A journal trade. Each trade stores the dollar risk of its stop, and profit is realizedR ×
+ * riskAmount, so no per-broker contract sizes are needed and risk %, R and daily loss stay exact.
  */
 export const TRADE_GRADES = ['A+', 'A', 'B']
 
@@ -54,8 +51,8 @@ export function deriveTradeNumbers(draft, equity) {
 }
 
 /**
- * Field-level validation for a trade draft. Rule-book gating (daily limits,
- * caps) lives in rules.js — this only answers whether the numbers make sense.
+ * Checks that a trade draft's numbers make sense. Daily limits and caps are checked in
+ * JournalRuleUtility.
  *
  * @param {object} draft
  * @returns {Record<string, string>} field → message, empty when valid
@@ -124,8 +121,7 @@ export function createTrade(draft, { equity, now = new Date() }) {
     session: draft.session || sessionForMoment(now) || 'Off-Session',
     timeframe: draft.timeframe || INSTRUMENT_META[draft.symbol]?.primaryTimeframe || null,
     note: draft.note?.trim() || null,
-    // Which rules this entry knowingly left. An empty list is a trade inside
-    // the book; the marks are what let the stats separate the two.
+    // Rules this entry knowingly broke; empty means inside the rules. The stats split on it.
     departures: Array.isArray(draft.acknowledged) ? [...draft.acknowledged] : [],
     status: TRADE_STATUS.open,
     openedAt: now.toISOString(),
@@ -161,10 +157,8 @@ export function closeTrade(trade, { exitPrice, now = new Date() }) {
 }
 
 /**
- * Suggested position size for the drafted risk. Depends on the per-point
- * dollar value of one unit, which is broker-specific, so it comes from the
- * user's instrument settings rather than static metadata. Returns null when it
- * cannot be computed honestly.
+ * Suggested position size for the drafted risk, using the dollars-per-point value from the
+ * instrument settings (it differs by broker). Null when it cannot be worked out.
  *
  * @param {object} draft
  * @param {number} equity

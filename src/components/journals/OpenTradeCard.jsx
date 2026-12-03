@@ -18,10 +18,8 @@ const SMALL_BUTTON =
   'press focus-ring rounded-control border border-border bg-surface-2 px-2.5 py-1.5 text-xs font-medium text-text-muted transition-colors hover:border-border-hover hover:text-text'
 
 /**
- * One open journal position. Closing happens inline: type the exit, or take
- * the target or the stop in one press since those are how most trades end,
- * see the realized R and dollars it would book, then confirm. The preview
- * uses the same math that will be stored.
+ * One open trade, closed in place: type the exit or take the target or stop in one press, see
+ * the R and dollars it would book (the same math that gets saved), then confirm.
  *
  * @param {object} props
  * @param {object} props.trade
@@ -132,9 +130,7 @@ export default function OpenTradeCard({ trade, onDeleted }) {
         <span className="ml-auto tabular-nums text-text-faint">{formatCt(trade.openedAt)} CT</span>
       </div>
 
-      {/* The same five readings the call card draws, in the same words and the
-          same order. A trade moving from the record to the book should not
-          change vocabulary on the way. */}
+      {/* The same five readings as the call card, in the same words and order. */}
       <FigureRow min="6rem">
         <Figure label="Entry" value={price(trade.entry)} />
         <Figure label="Stop" value={price(trade.stop)} tone="text-danger" />

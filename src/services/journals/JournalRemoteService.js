@@ -1,16 +1,8 @@
 /**
- * The journal as the account holds it.
- *
- * One row per user in `public.journals`, carrying the same versioned document
- * JournalStoreService writes to local storage. Keeping the two in the same shape is the
- * point: the browser copy stays a cache that works offline and on a signed-out
- * page, the account copy is the record, and moving between them is a copy
- * rather than a translation.
- *
- * Nothing here throws. A journal that cannot be reached is a journal the reader
- * goes on using locally, and a desk that refused to open because a network was
- * down would be worse than one that is a few minutes behind. Every function
- * reports what happened instead, so the caller can say so.
+ * The journal on the account: one row per user in `public.journals`, holding the same document
+ * JournalStoreService keeps locally, so moving between them is a plain copy. Nothing here
+ * throws: an unreachable account leaves the reader on the local copy, and each function
+ * reports what happened.
  */
 
 const TABLE = 'journals'
@@ -19,10 +11,8 @@ const TABLE = 'journals'
 const MISSING_TABLE = new Set(['42P01', 'PGRST205'])
 
 /**
- * The journal on this account, or null where there is not one yet.
- *
- * `maybeSingle` rather than `single`, because no row is the expected answer on
- * a first sign-in and not an error worth reporting as one.
+ * The journal on this account, or null if there is none yet. Uses `maybeSingle` because no
+ * row is normal on a first sign-in.
  *
  * @param {object} supabase
  * @param {string} userId
@@ -76,14 +66,9 @@ export async function fetchJournal(supabase, userId) {
 }
 
 /**
- * Writes the journal to the account, creating the row on the first write.
- *
- * `upsert` on the primary key rather than a read followed by an insert or an
- * update: two tabs saving in the same moment would both read no row and both
- * insert, and the second would fail on the key rather than doing what it meant.
- *
- * `updated_at` is deliberately not sent. The column is stamped by a trigger, so
- * a browser with a wrong clock cannot make a stale record look current.
+ * Writes the journal to the account. `upsert` on the key, so two tabs saving at once do not
+ * both try to insert. `updated_at` is set by a database trigger, so a wrong browser clock
+ * cannot make an old record look new.
  *
  * @param {object} supabase
  * @param {string} userId

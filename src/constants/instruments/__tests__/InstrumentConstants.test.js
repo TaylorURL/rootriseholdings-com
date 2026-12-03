@@ -57,12 +57,8 @@ test('the playbook instruments are the four the site leads with', () => {
   }
 })
 
-/**
- * The swept set is deliberately wider than the primaries and deliberately
- * narrower than the book. Wider because the desk trades the FX majors and used
- * to publish nothing on them; narrower because every entry costs three feed
- * reads on every pass. Both halves are asserted so neither drifts unnoticed.
- */
+// The swept set includes the FX majors but not the whole list, since each instrument costs
+// three feed reads per pass. Both limits are checked.
 test('a call can be published on the primaries and the FX majors', () => {
   assert.deepEqual(
     SWEPT_INSTRUMENTS.map((entry) => entry.symbol),

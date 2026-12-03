@@ -10,23 +10,15 @@ import { ctDateKey } from '../../utils/time/DeskTimeUtility.js'
 import { composeBriefing, editionForMoment } from '../../utils/briefings/BriefingUtility.js'
 
 /**
- * Fetch-and-compose hook behind the briefing page. Fetched resources cache in
- * browser storage per edition and day, so reopening the page renders the last
- * read instantly while a background refresh replaces it; the rules and
- * day-plan sections always recompose from live journal state and are never
- * cached.
+ * Fetches and builds the briefing. Fetched data is cached per edition and day, so reopening
+ * shows the last read at once while it refreshes. The rules and day-plan sections always use
+ * live journal data and are never cached.
  */
 const CACHE_KEY = 'rr.briefing.cache.v1'
 const REFRESH_AFTER_MS = 10 * 60 * 1000
 
-/**
- * One instrument's structure read: the execution timeframe it is traded on, and
- * the higher timeframe its bias is taken from.
- *
- * Both timeframes read on the instrument's own preset, which is the same one
- * the signal engine uses. A second threshold table here would put the written
- * read and the published call on different swings.
- */
+// One instrument's read on its execution and bias timeframes, using the same preset as the
+// signal engine, so the briefing and published calls see the same swings.
 async function readFor({ symbol, providerSymbol, executionTimeframe, htfTimeframe, signal }) {
   const execution = await fetchCandles({ providerSymbol, timeframe: executionTimeframe, signal })
   if (!execution.ok) return null
@@ -81,7 +73,7 @@ function saveCache(record) {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(record))
   } catch {
-    // Cache is a convenience; composing from fresh fetches still works.
+    // The cache is optional; building from fresh data still works.
   }
 }
 
@@ -102,9 +94,7 @@ export function useBriefing({ dayState, plan }) {
   const editionId = editionForMoment(now).current.id
   const cacheValid = record && record.dateKey === dateKey && record.editionId === editionId
 
-  // Pending from the first paint when there is nothing valid to show, so the
-  // placeholder is the first thing rendered rather than an empty briefing that
-  // is replaced a frame later.
+  // Loading from the first paint when nothing valid is cached, so an empty briefing never flashes.
   const [loading, setLoading] = useState(() => !cacheValid)
 
   const refresh = useCallback(() => {
@@ -141,9 +131,7 @@ export function useBriefing({ dayState, plan }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateKey, editionId])
 
-  // A record from an earlier day or edition is never composed: its calendar,
-  // DXY, and structure reads describe a session that has ended, and the empty
-  // set renders as "no data" rather than as yesterday's numbers.
+  // Never build from an earlier day or edition: that data describes a session that has ended.
   const briefing = useMemo(() => {
     const resources = cacheValid ? record.resources : { calendar: null, dxy: null, reads: {} }
     return composeBriefing({

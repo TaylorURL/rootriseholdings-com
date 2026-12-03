@@ -35,8 +35,8 @@ export default function ContactView() {
     event.preventDefault()
     if (status === 'sending') return
     if (!validate()) {
-      // The message sits beside its field; focus goes there too, so a reader
-      // who pressed Send at the foot of the form is taken to what stopped it.
+      // Focus moves to the error message too, so someone who pressed Send at the bottom
+      // is taken to what stopped it.
       const form = event.currentTarget
       requestAnimationFrame(() => form.querySelector('[aria-invalid="true"]')?.focus())
       return

@@ -2,15 +2,9 @@ import { startTransition, useEffect, useState } from 'react'
 import { INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
 
 /**
- * Live quotes for the desk's instruments.
- *
- * One shared poll serves every subscriber: components read from a single stream
- * rather than each opening its own, so the number of upstream requests is set by
- * the instrument count and not by how many charts happen to be on screen.
- *
- * A quote is either a real price or absent. An instrument the feed cannot serve
- * reports `null` and the surfaces above render that as unavailable, because a
- * number that stands in for a price is worse on a trading desk than no number.
+ * Live quotes for the desk's instruments. One shared poll serves every subscriber, so the
+ * request count depends on the instruments, not the number of charts on screen. A missing
+ * price is `null`, never a stand-in number.
  *
  * @typedef {object} Quote
  * @property {string} symbol - the desk's own instrument symbol
@@ -26,13 +20,7 @@ import { INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
  * @property {object[]} intraday - 5-minute bars for the current session
  */
 
-/**
- * How often the shared poll re-reads the feed.
- *
- * The origin holds a quote at the edge for a minute, so a faster poll asks the
- * same stored copy the same question twice and spends an upstream allowance
- * the desk needs for the instruments it has not read yet.
- */
+// The edge caches a quote for a minute, so polling faster just re-reads the same copy.
 const POLL_MS = 60_000
 
 const listeners = new Set()
@@ -68,22 +56,13 @@ async function readQuote(fetchQuote, meta) {
 }
 
 /**
- * Reads every instrument once and publishes the result as one snapshot, so the
- * interface never shows half a refresh.
- *
- * The registry goes on the wire together. Every read is answered by this site's
- * own origin over one multiplexed connection, and the edge holds each answer
- * for as long as the instrument's timeframe prints, so the width of the burst
- * is not what spends the upstream allowance. Reading it in bounded groups would
- * hold the one snapshot back by the sum of the groups rather than by the
- * slowest read, and leave every chart on a placeholder for that whole stretch.
+ * Reads every instrument at once and publishes one snapshot, so the screen never shows half
+ * a refresh. All requests go out together: the edge cache, not the burst size, limits upstream use.
  */
 async function poll() {
   if (inFlight) return inFlight
   inFlight = (async () => {
-    // The feed client travels with the first read rather than with the module
-    // that declares the stream, so a page that never opens the stream never
-    // fetches it.
+    // Loaded on the first read, so a page that never opens the stream never downloads it.
     const { fetchQuote } = await import('../../services/markets/ChartFeedService.js')
     const settled = await Promise.all(INSTRUMENTS.map((meta) => readQuote(fetchQuote, meta)))
     const quotes = settled.filter(Boolean)
@@ -115,15 +94,9 @@ function stop() {
 }
 
 /**
- * Subscribes to the shared quote stream. The poll runs while at least one
- * component is listening and stops when the last one leaves.
- *
- * A surface that is not ready for the stream holds it off with `enabled`. The
- * marketing pages are written out at build time and use it to keep the first
- * read of the whole registry out of hydration, where thirty-odd requests and
- * the render they land on share a main thread with the page arriving on it. The
- * desk mounts into an empty document and subscribes straight away, as it always
- * has.
+ * Subscribes to the shared quote stream. The poll runs while at least one component listens.
+ * `enabled: false` holds it off; prerendered marketing pages use that to keep 30-odd requests
+ * out of hydration.
  *
  * @param {object} [options]
  * @param {boolean} [options.enabled=true] - whether to open the stream yet

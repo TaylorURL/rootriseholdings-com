@@ -4,12 +4,8 @@ import PageMasthead from '../../components/marketing/layout/PageMasthead'
 import { PRODUCT, COMPLIANCE } from '../../constants/brand/BrandConstants'
 import { BREADCRUMB_TRAILS } from '../../hooks/routes/useRouteMeta.js'
 
-/**
- * The privacy and terms pages, rendered from one shape inside the marketing
- * shell so both carry the site's nav and footer. Each section states what the
- * platform actually does with data and accounts, so a change to how the app
- * stores or reports anything has to be answered here as well.
- */
+// The privacy and terms text. It says what the app really does with data and accounts, so a
+// change to how the app stores or reports anything must be reflected here.
 const PAGES = {
   privacy: {
     title: 'Privacy',
@@ -104,11 +100,7 @@ function Breadcrumb({ trail }) {
 const INLINE_LINK =
   'focus-ring rounded-sm font-medium text-accent underline decoration-from-font underline-offset-2 transition-colors duration-200 ease-out [@media(hover:hover)]:hover:text-accent-bright'
 
-/**
- * Both legal routes render from one shape: the navy masthead the bar rides
- * over, then the sections as a numbered ruled index, set to the reading measure
- * rather than the page rail.
- */
+// Both legal pages share one layout: the navy masthead, then the sections as a numbered list.
 function LegalPage({ kind }) {
   const page = PAGES[kind]
   const trail = BREADCRUMB_TRAILS[`/${kind}`] ?? []

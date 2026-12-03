@@ -13,10 +13,7 @@ const RULE_CHIPS = [
   { label: 'A+ / Day', value: `${RISK_RULES.maxAPlusSetupsPerDay}` },
 ]
 
-/**
- * The masthead. Always the navy slab, whatever the reader's setting, because
- * the bar rides transparent over it and needs one ground it can count on.
- */
+// The top of the home page. Always navy, whatever the theme, because the nav floats over it.
 export default function Hero() {
   return (
     <section

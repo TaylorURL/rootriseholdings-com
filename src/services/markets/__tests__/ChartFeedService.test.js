@@ -11,11 +11,8 @@ import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../../../utils/time
 import { sessionForCtMinutes } from '../../../constants/risk/RiskRuleConstants.js'
 import { editionForMoment } from '../../../utils/briefings/BriefingUtility.js'
 
-/**
- * A chart response in the shape the feed returns it: OHLCV arrays aligned to the
- * timestamp array, with nulls where a bar did not print. The third bar here is
- * the case that matters - a timestamp with no prices behind it.
- */
+// A chart response as the feed returns it: price arrays lined up with the timestamps, with
+// nulls where no bar printed. The third bar is that case.
 const CHART = {
   timestamp: [1_700_000_000, 1_700_003_600, 1_700_007_200, 1_700_010_800, 1_700_014_400],
   indicators: {

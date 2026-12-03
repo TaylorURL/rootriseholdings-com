@@ -37,12 +37,8 @@ function signal(overrides = {}) {
   }
 }
 
-/**
- * The host writes the record and the browser reads it, so the two mappings have
- * to agree on every field. A round trip is the cheapest way to say that: what
- * comes back has to be what went in, with the id the table assigns and the
- * announcement it has not had yet.
- */
+// The server writes rows and the browser reads them, so both mappings must agree. A round trip
+// checks that: what comes back matches what went in, plus the id and an empty announcement.
 test('a signal survives the round trip through a row', () => {
   const original = signal()
   const row = { id: 'a6f1e2c4-0000-4000-8000-000000000001', ...toRow(original) }
@@ -61,12 +57,7 @@ test('the row leaves the id to the table', () => {
   assert.equal('id' in toRow(signal()), false)
 })
 
-/**
- * Publishing a call and telling somebody about it are separate events, and an
- * insert that wrote both would mark every call as announced before anything
- * had been sent - which is exactly the silent non-delivery the announcement
- * queue exists to end.
- */
+// Saving a call and announcing it are separate, so an insert must not mark it as announced.
 test('a call is written down without being marked as told', () => {
   assert.equal('notified_at' in toRow(signal()), false)
   assert.equal(fromRow({ ...toRow(signal()), notified_at: null }).notifiedAt, null)
@@ -98,12 +89,8 @@ test('a preference written by this device is read back', () => {
   assert.deepEqual(loadPreferences(storage), { notifications: true })
 })
 
-/**
- * The old shape kept the whole record in this key. A reader upgrading into the
- * host-swept record should keep their alert setting and lose nothing else that
- * matters - the signals in there are the browser's own stale copy of a record
- * the table now holds.
- */
+// The old format kept the whole record here. An upgrade keeps the alert setting and drops the
+// browser's stale copy of the signals.
 test('a version 1 ledger contributes its preference and not its signals', () => {
   const storage = memoryStorage({
     'rr.signals.v1': JSON.stringify({

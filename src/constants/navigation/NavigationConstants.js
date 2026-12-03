@@ -9,11 +9,7 @@ import {
   Wallet,
 } from 'lucide-react'
 
-/**
- * Primary navigation, in the order a session uses it: read the day, work it,
- * then account for it. A flat list of seven leaves that order to be inferred
- * from the icons.
- */
+// The main menu, grouped in the order a session uses it: read the day, work it, then review it.
 export const NAV_GROUPS = [
   {
     heading: 'Read',

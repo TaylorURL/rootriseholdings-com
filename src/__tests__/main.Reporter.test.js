@@ -6,21 +6,9 @@ import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
 
 /**
- * What the page's own error reporter does with a throw the browser refused to
- * describe.
- *
- * A script from another origin that was not fetched in CORS mode is muted when
- * it throws: the message becomes "Script error.", the file is blanked, the line
- * and column zeroed, the error object withheld. There is nothing in it to act
- * on and there never will be, so it is held for a live console rather than
- * filed as a fault against this site.
- *
- * Both directions are asked, and the second matters more. `muted` decides what
- * never reaches the collector, so one that widened onto the site's own errors
- * would be the reporter going quiet on real faults - and nothing announces a
- * filter that has started swallowing too much. The question is put to the
- * reporter itself rather than to the source, so a rule that stops firing fails
- * here whatever the file looks like.
+ * The page's error reporter and "Script error." throws, which a browser strips of all detail
+ * when a script from another site fails. Those are held back, not filed. Both directions are
+ * tested, because a filter that grows to swallow real errors would fail silently.
  */
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -29,23 +17,16 @@ const PAGE = readFileSync(path.join(ROOT, 'index.html'), 'utf8')
 const inline = [...PAGE.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1])
 const reporter = inline.find((source) => source.includes('/report'))
 
-/**
- * Stands the reporter up on its own and hands back what it posted and what it
- * held. Nothing here offers a `Worker`, so reports fall through to
- * `sendBeacon`, which is the one transport a test can read.
- */
+// Runs the reporter alone and returns what it posted and held. There is no `Worker` here, so
+// reports go through `sendBeacon`, which a test can read.
 function collector(scriptTags) {
   const posted = []
   const listeners = {}
-  // The recovery a stylesheet gets is spread over seconds, so the clock is
-  // driven by hand here. Nothing runs until `tick` is asked for it, which is
-  // what lets a test say when the file came back and when it never did.
+  // The stylesheet retry is spread over seconds, so the test drives the clock by hand.
   const pending = []
   const sheets = []
   const reloads = []
-  // Every try the asking makes is an image of its own rather than a write to
-  // the element on the page, so this is where a try is read and where it is
-  // told what came back.
+  // Each retry is its own image, not a change to the element on the page.
   const probes = []
   const clock = { now: 0 }
   const sandbox = {
@@ -89,8 +70,7 @@ function collector(scriptTags) {
           },
         }
       },
-      // What the page has fetched from elsewhere, which is what the reporter
-      // reads to say where a muted throw could have come from.
+      // The scripts the page loads from other sites, which the reporter checks.
       getElementsByTagName: () => scriptTags || [],
     },
     console: { error() {}, warn() {}, trace() {}, assert() {}, log() {} },
@@ -116,18 +96,13 @@ function collector(scriptTags) {
   )
   return {
     posted,
-    /**
-     * Hands the page's own `error` listener an event, which is the only way to
-     * ask what it does with one. Reading the source instead is how a filter
-     * gets to be documented, correct and never reached.
-     */
+    /** Sends the page's own `error` listener an event, the only real way to test it. */
     throws(event) {
       for (const handler of listeners.error || []) handler({ preventDefault() {}, ...event })
     },
     /**
-     * The same question on the other handler. A rejection is where an
-     * extension's own messaging failure lands, and it is the path that has no
-     * filename and often no stack, so it has to be driven separately.
+     * The same for rejections, where an extension's messaging failure lands, often with no
+     * filename or stack.
      */
     rejects(reason) {
       for (const handler of listeners.unhandledrejection || [])
@@ -207,8 +182,7 @@ test('a muted throw nothing on the page explains says exactly that', () => {
   const opaque = collector(PAGE_SCRIPTS)
   opaque.throws(MUTED)
   const entry = opaque.held().find((held) => held.kind === 'opaque') || {}
-  // Every script this page fetches carries the attribute, so the honest answer
-  // here is that none of them accounts for the throw.
+  // Every script on this page has the attribute, so none of them explains the throw.
   assert.match(
     entry.message || '',
     /No script on the page accounts for it/,
@@ -237,8 +211,7 @@ test('a tag reaching the page without the attribute is named', () => {
 
 test('a rejection naming an extension API is held rather than filed', () => {
   const injected = collector(PAGE_SCRIPTS)
-  // Exactly as Safari on iOS hands it over: the extension's own words, and no
-  // stack behind them for the scheme test to read.
+  // As Safari on iOS reports it: the extension's message and no stack.
   injected.rejects({ message: 'Invalid call to runtime.sendMessage(). Tab not found.' })
   assert.equal(
     injected.posted.length,
@@ -276,8 +249,7 @@ test('the site’s own rejections are still filed', () => {
       stack: 'at https://www.rootriseholdings.com/assets/i-abcd.js:1:1',
     },
     { message: 'e.session is undefined' },
-    // Near the rule without being it: the site's own code sending a message
-    // through a channel of its own would read like this, and it is the site's.
+    // Close to the rule but not a match: this would be the site's own error.
     { message: 'channel.sendMessage is not a function' },
   ]) {
     const real = collector(PAGE_SCRIPTS)
@@ -309,11 +281,7 @@ test('an error naming its own file is still filed', () => {
   )
 })
 
-/**
- * An `<img>` the browser could not fetch, as the page's own handler receives
- * one: the element itself, carrying whatever attributes a previous pass left
- * on it.
- */
+// A failed `<img>` as the page's handler receives it, with any attributes an earlier pass set.
 function image(src) {
   const attributes = {}
   const loaded = []
@@ -351,9 +319,7 @@ test('a picture that failed is asked for again', () => {
 test('the tries are spread out rather than spent at once', () => {
   const page = collector(PAGE_SCRIPTS)
   const plate = image(PLATE)
-  // Every try comes back refused the way the first did, which is what an
-  // outage lasting longer than the instant the browser raised the first
-  // failure in looks like.
+  // Every retry is refused like the first, as in an outage that outlasts the first failure.
   page.throws({ target: plate })
   page.tick(0)
   page.refuse(1)
@@ -385,17 +351,9 @@ test('a retry asks for the file rather than for the last retry', () => {
 })
 
 /**
- * The thing a try must never do, which is destroy the try in front of it.
- *
- * Asking on the element the reader is looking at writes its `src`, and that
- * cancels whatever request is outstanding on it: the browser drops the one in
- * flight, and a response for an address the element has moved on from is
- * discarded when it arrives. On the slow connection the spacing exists for
- * that is every try but the last, so the picture that was arriving each time
- * never landed and the page filed a loss it had caused itself - against a file
- * that answered every single time it was asked. The two tests below are that
- * run, and they are the difference between a try of its own and a write to the
- * page.
+ * A retry must never cancel the one before it. Changing the visible element's `src` drops its
+ * in-flight request, so on a slow connection each retry killed the last and the page reported
+ * a loss it caused itself. The two tests below cover that.
  */
 
 test('a try does not abandon the try in front of it', () => {
@@ -403,14 +361,11 @@ test('a try does not abandon the try in front of it', () => {
   const plate = image(PLATE)
   page.throws({ target: plate })
   page.tick(0)
-  // Nothing comes back on the first try inside its own window, so the asking
-  // moves on and makes a second one.
+  // The first try doesn't answer in time, so a second one goes out.
   page.tick(2500)
   page.tick(1200)
   assert.match(page.ask(2) || '', /\?retry=2$/, 'the second try never came')
-  // And now the first try comes back with the picture on it. It was still
-  // outstanding, because making the second try is not allowed to have thrown
-  // it away.
+  // Now the first try arrives. It was still in flight, because the second didn't cancel it.
   page.deliver(1)
   page.tick(10000)
   assert.equal(
@@ -428,8 +383,7 @@ test('a try does not abandon the try in front of it', () => {
 test('a picture a moved-past try brings back at the end files nothing', () => {
   const page = collector(PAGE_SCRIPTS)
   const plate = image(PLATE)
-  // The run this fault filed on: one lost request, and then a connection slow
-  // enough that no try answers inside its own window.
+  // One lost request, then a connection too slow for any try to answer in time.
   page.throws({ target: plate })
   page.tick(0)
   page.tick(2500)
@@ -438,8 +392,7 @@ test('a picture a moved-past try brings back at the end files nothing', () => {
   page.tick(1400)
   assert.match(page.ask(3) || '', /\?retry=3$/, 'the third try never came')
   page.tick(2500)
-  // The first try finally lands, which is what a five-second file on a stalled
-  // connection does.
+  // The first try finally lands, as a slow file on a stalled connection does.
   page.deliver(1)
   page.tick(10000)
   assert.equal(
@@ -602,21 +555,14 @@ test('an image from another origin is still filed', () => {
 })
 
 /**
- * The clock behind the asking, which is the part that decides whether asking
- * three times is worth anything.
- *
- * Spacing the tries out is only half of it. A try that is slow to come back
- * refused eats the room the next try was supposed to go out in, so a budget
- * measured from the first failure and never told what is outstanding ends the
- * asking in the middle of it: the third try is never issued, and the report is
- * filed about a request that was still in flight. Both of those are below.
+ * The retry timing. A try that is slow to be refused uses up the next try's time, so a budget
+ * counted from the first failure ends early and reports a request still in flight.
  */
 
 test('a try slow to come back refused still leaves room for the ones behind it', () => {
   const page = collector(PAGE_SCRIPTS)
   const plate = image(PLATE)
-  // Two seconds to be refused, which is a connection stalling rather than a
-  // file that has gone - and it is the case the spacing exists for.
+  // Two seconds to be refused: a stalled connection, not a missing file.
   page.throws({ target: plate })
   page.tick(0)
   page.tick(2000)
@@ -657,8 +603,7 @@ test('a try that neither answers nor fails is moved past rather than ending the 
   page.throws({ target: plate })
   page.tick(0)
   assert.match(page.ask(1) || '', /\?retry=1$/, 'the first try never came')
-  // Nothing comes back at all - no picture and no refusal. There is no event
-  // to hang the next step on, so the step has to come off a clock of its own.
+  // No answer at all, so the next step has to come off a timer.
   page.tick(2500)
   page.tick(1200)
   assert.match(
@@ -682,8 +627,7 @@ test('a try that neither answers nor fails is moved past rather than ending the 
 test('a plate holding a picture when the asking ends is not filed', () => {
   const page = collector(PAGE_SCRIPTS)
   const plate = image(PLATE)
-  // The element's own word for a picture it has decoded and is drawing. A
-  // reader looking at the plate has met no fault, whatever the requests did.
+  // The image has loaded and is showing, so the reader saw no fault.
   plate.complete = true
   plate.naturalWidth = 400
   page.throws({ target: plate })

@@ -1,30 +1,11 @@
 /**
- * OANDA's v20 candle API as the desk's keyed market feed.
- *
- * The public chart feed is delayed and prices the metals off their COMEX
- * futures, because it carries no spot XAU/USD or XAG/USD series at all. OANDA
- * carries the desk's whole FX book and both metals as the same CFDs a prop
- * platform quotes, in real time, and a practice-account token reads it for
- * free. So api/market serves OANDA whenever the site holds a token and falls
- * back to the public feed when it does not, and every answer arrives in the one
- * chart shape the surfaces already read.
- *
- * This module is the pure half of that: which instruments OANDA carries, how a
- * chart query translates into candle parameters, and how a candle response
- * folds into the chart shape. The function holds the token and does the
- * fetching.
+ * The pure half of the OANDA feed: which instruments OANDA carries, how a chart query becomes
+ * candle settings, and how candles become the chart shape. api/market holds the token and
+ * does the fetching. OANDA is real time and prices metals as spot, unlike the public feed.
  */
 
-/**
- * OANDA's name for each registry ticker whose own name says nothing about it.
- *
- * The metals and the indices are futures and index tickers on the public feed
- * and spot CFDs here, and dollar-yen carries the public feed's older one-leg
- * name, so each is listed. The dollar index is absent because OANDA lists no
- * instrument for it, and crypto is absent because OANDA carries none, so both
- * stay on the public feed. Every other pair follows the six-letter convention
- * below rather than an entry here.
- */
+// OANDA names for tickers that do not follow the six-letter rule below. The dollar index and
+// crypto are missing because OANDA lists neither; they stay on the public feed.
 const OANDA_INSTRUMENTS = {
   'GC=F': 'XAU_USD',
   'SI=F': 'XAG_USD',
@@ -35,12 +16,7 @@ const OANDA_INSTRUMENTS = {
   'JPY=X': 'USD_JPY',
 }
 
-/**
- * The public feed names a spot FX pair by its six letters and a suffix, and
- * OANDA names the same pair by its two legs, so one is read off the other -
- * EURJPY=X is EUR_JPY. Only a ticker of exactly that shape translates, which
- * leaves crypto and index tickers to the map above.
- */
+// EURJPY=X on the public feed is EUR_JPY on OANDA. Only this shape translates.
 const FX_TICKER = /^([A-Z]{3})([A-Z]{3})=X$/
 
 const GRANULARITY = { '5m': 'M5', '15m': 'M15', '1h': 'H1', '1d': 'D' }
@@ -58,11 +34,8 @@ export function oandaInstrumentFor(symbol) {
 }
 
 /**
- * Translates a chart query into candle parameters.
- *
- * The count is sized from calendar days at the granularity's bar rate, which
- * overshoots the nominal range because CFDs print no weekend bars - the series
- * reaches further back rather than coming up short.
+ * Turns a chart query into candle settings. The count is sized from calendar days, so it
+ * overshoots (CFDs print no weekend bars) and the series is never short.
  *
  * @param {object} query
  * @param {string} query.interval - chart interval, e.g. 5m or 1h
@@ -85,15 +58,9 @@ function toPrice(text) {
 }
 
 /**
- * Folds a candle response into the chart shape every surface reads.
- *
- * Candles are stamped at their open in unix seconds (the function asks for
- * that format) with mid prices as strings; a candle missing any side is
- * dropped rather than patched, mirroring how the client treats a bar that did
- * not print. The last daily candle is the session so far - its extremes are
- * the day's range - and the close before it is the prior close the session's
- * change is measured against, rolled at OANDA's five-o'clock New York day, the
- * same roll the prop platforms mark.
+ * Puts OANDA candles into the chart shape. Candles missing a price are dropped. The last daily
+ * candle gives the day's range and the one before it the prior close, on OANDA's 5 p.m.
+ * New York day, the same one prop platforms use.
  *
  * @param {object} args
  * @param {string} args.instrument - OANDA's instrument name, e.g. XAU_USD

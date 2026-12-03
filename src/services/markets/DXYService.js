@@ -1,10 +1,7 @@
 import { fetchQuote } from './ChartFeedService.js'
 
-/**
- * The US Dollar Index as ICE publishes it, read straight off the feed rather
- * than reconstructed from its six FX legs. The published index is the number
- * the desk's charts and every other desk quote, so it is the one to read.
- */
+// The US Dollar Index as ICE publishes it, not rebuilt from its six currency pairs, because the
+// published number is the one every other desk quotes.
 
 /** ICE's own ticker for the index. */
 export const DXY_SYMBOL = 'DX-Y.NYB'

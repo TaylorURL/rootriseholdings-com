@@ -37,8 +37,7 @@ test('an empty record opens on the starting capital and books nothing', () => {
   assert.equal(book.stats.netPnl, 0)
   assert.equal(book.stats.winRate, null)
   assert.equal(book.stats.maxDrawdown, 0)
-  // The curve still carries its opening point, so a chart has a line to draw
-  // from rather than starting at the first trade.
+  // The curve keeps its opening point, so the chart has a starting line.
   assert.deepEqual(book.curve, [{ date: 'Open', equity: DEMO_BOOK.startingEquity }])
 })
 

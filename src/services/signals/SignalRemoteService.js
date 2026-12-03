@@ -1,22 +1,9 @@
 import { loadSupabase } from '../supabase/SupabaseService.js'
 import { fromRow } from '../../utils/signals/SignalRowUtility.js'
 
-/**
- * Reading the published record.
- *
- * The browser no longer produces the record - the host's sweep does - so this
- * is a read and nothing else. What a reader sees is what the table holds,
- * which is what every other reader sees, which is the whole reason the sweep
- * moved off the tab.
- */
+// Reads the published record. The server's sweep writes it, so every reader sees the same table.
 
-/**
- * How much of the record a surface loads.
- *
- * The history is the product and it is meant to be long, but a page does not
- * need all of it to draw a scoreboard and a list. This is a page size, not a
- * cap on what is kept: the table keeps everything.
- */
+// A page size, not a limit on what is kept: the table keeps everything.
 const PAGE_SIZE = 500
 
 /**
@@ -43,18 +30,8 @@ export async function fetchSignals({ signal } = {}) {
 }
 
 /**
- * The last pass the desk ran, or nothing when the log cannot be read.
- *
- * A record with no calls in it is two entirely different facts wearing the same
- * face - the desk read the market and called nothing, or the desk did not read
- * the market - and a reader deciding whether to trust an empty screen is
- * exactly the person who needs them told apart. This is what the surfaces
- * condition that sentence on.
- *
- * A failure here is not worth saying out loud. The heartbeat is context for the
- * record rather than part of it, so a surface that cannot read one says nothing
- * about the sweep instead of putting a second error in front of a reader who
- * already has the record itself.
+ * The last sweep pass, or null when the log cannot be read. Screens use it to say whether an
+ * empty record means "called nothing" or "did not read the market". A failed read stays quiet.
  *
  * @param {object} [options]
  * @param {AbortSignal} [options.signal]

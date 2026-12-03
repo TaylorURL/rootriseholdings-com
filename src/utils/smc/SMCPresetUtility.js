@@ -1,13 +1,7 @@
 /**
- * Per-instrument tuning for the structure read.
- *
- * A swing on gold and a swing on EURUSD are not the same distance in ATRs, and
- * a breakout body that counts as strong on an index is ordinary on a major. The
- * indicator carries one preset per instrument family for exactly that reason,
- * and a read taken on the wrong preset calls swings the chart does not show.
- *
- * Matched to Structure V6's preset block. `Custom` is what an instrument
- * outside the six families reads on.
+ * Per-instrument settings for the structure read: swing size and breakout strength differ by
+ * instrument family. Matches Structure V6's presets; `Custom` covers anything outside the six
+ * families.
  */
 
 const CUSTOM = {

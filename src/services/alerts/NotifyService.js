@@ -1,16 +1,6 @@
 /**
- * Alert delivery.
- *
- * A setup that fires while the reader is driving is a setup they never see, so
- * a call has to be able to leave the tab it was found in. The browser's own
- * notification channel is what does that: it reaches the desktop and the phone
- * home screen, it costs nothing, and it needs no account anywhere - which
- * matters, because a mail provider would put a signup between the desk and its
- * own alerts.
- *
- * Permission is asked for on a click and never on load. A page that demands
- * notification rights before it has shown anything gets refused once and
- * permanently, and there is no second ask.
+ * Browser notifications for new calls: they reach the desktop and phone home screen with no
+ * account. Permission is asked on a click, never on load, because a refused ask cannot be repeated.
  */
 
 /** Where the tab is when a notification is worth sending at all. */
@@ -40,10 +30,9 @@ export async function requestNotificationAccess() {
 }
 
 /**
- * Sends one notification, if the reader has allowed them.
+ * Sends one notification, if allowed. The tag is the signal's id, so a re-render or a second tab
+ * cannot stack copies of the same call.
  *
- * The tag is the signal's own id, so a re-render or a second tab cannot stack
- * duplicates of the same call on the lock screen.
  *
  * @param {object} args
  * @param {string} args.title

@@ -1,18 +1,7 @@
 /**
- * The bridge between the design tokens and the chart engine.
- *
- * Every colour on this site is a CSS custom property, which is what lets one
- * token change repaint three themes at once. The chart engine draws to a canvas
- * and takes concrete colours, so it cannot read a variable - it has to be told
- * `#2ebd85`, not `var(--ds-positive)`. Resolving them here keeps that
- * translation in one place rather than hard-coding a palette next to the chart
- * and letting it drift away from the rest of the page the first time a token
- * moves.
- *
- * The values are read off a live element rather than off `:root`, because the
- * shells carry their own `data-theme` and a chart inside one resolves against
- * that shell rather than against the document. Reading the document would paint
- * every chart in the app in whatever theme the marketing pages were using.
+ * Turns the site's CSS color tokens into the plain colors the canvas chart needs (it cannot
+ * read CSS variables). Reads them from an element inside the chart's shell, not `:root`,
+ * because each shell can set its own `data-theme`.
  */
 
 /** Tokens a chart needs, and what to fall back to when one cannot be read. */
@@ -45,15 +34,8 @@ export function resolveTokens(element) {
 }
 
 /**
- * The chart engine's own options, built from the tokens.
- *
- * Two decisions here are about touch rather than colour, and they are the ones
- * that make the difference on a phone. `handleScroll.vertTouchDrag` is off so a
- * finger dragged up the page scrolls the page: left on, the chart swallows the
- * gesture and the reader is stuck on it, which is the single most common way a
- * chart makes a page feel broken on mobile. Horizontal drag and pinch stay on,
- * because panning and zooming the series is the whole point of putting a chart
- * in front of somebody.
+ * The chart's options, built from the tokens. Vertical touch drag is off, so a finger
+ * scrolls the page instead of getting stuck on the chart; horizontal drag and pinch stay on.
  *
  * @param {Record<string,string>} tokens - from {@link resolveTokens}
  * @param {object} [options]
@@ -72,13 +54,8 @@ export function chartOptions(
       textColor: tokens['--ds-text-faint'],
       fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, system-ui, sans-serif',
       fontSize: 12,
-      // The engine draws a TradingView mark on the pane by default. Its licence
-      // asks for the attribution notice and a link to tradingview.com somewhere
-      // a reader can reach, and offers the mark as one way of doing that; the
-      // credit in the footer and on the account screen is the other, and it is
-      // the one that does not put another company's logo on the desk's own
-      // charts. Turning this off without carrying that credit would breach the
-      // licence, so the two belong together and neither moves alone.
+      // The TradingView license needs credit and a link where a reader can see it. The footer
+      // and account screen give that credit, so the logo can stay off; keep both together.
       attributionLogo: false,
     },
     grid: {

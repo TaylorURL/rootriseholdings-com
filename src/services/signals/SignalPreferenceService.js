@@ -1,13 +1,5 @@
-/**
- * What this browser remembers about the record.
- *
- * Which is now only the reader's own alert preference. The record itself moved
- * to the host, because a history kept in local storage said something
- * different on every device and vanished when the browser was cleared - and a
- * record that cannot be reproduced is not evidence anyone should pay for.
- * A notification toggle is the opposite: it is genuinely about this device,
- * and it belongs here.
- */
+// This browser's alert setting. The signal record lives on the server, so every device
+// sees the same history; only the notification toggle belongs to the device.
 const STORAGE_KEY = 'rr.signals.v1'
 const VERSION = 2
 
@@ -33,8 +25,7 @@ export function loadPreferences(storage = defaultStorage()) {
     const raw = storage.getItem(STORAGE_KEY)
     if (!raw) return defaultPreferences()
     const parsed = JSON.parse(raw)
-    // Version 1 stored the whole ledger here. Its preferences are still worth
-    // carrying across; its signals are not, and are left behind deliberately.
+    // Older saves also held signals here; only the preferences are kept.
     return { ...defaultPreferences(), ...(parsed?.preferences ?? {}) }
   } catch {
     return defaultPreferences()
@@ -50,6 +41,6 @@ export function savePreferences(preferences, storage = defaultStorage()) {
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify({ version: VERSION, preferences }))
   } catch {
-    // Quota or private-mode failure — the in-memory copy still drives the UI.
+    // Storage full or private mode: the in-memory copy still drives the screen.
   }
 }

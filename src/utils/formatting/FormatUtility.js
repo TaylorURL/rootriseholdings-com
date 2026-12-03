@@ -39,14 +39,8 @@ function pairDecimals(pair) {
 export const NO_VALUE = '–'
 
 /**
- * A price at the precision its instrument trades in.
- *
- * The precision comes off the registry's tick size, so an instrument added
- * there prints at its own precision without a second list to keep in step. A
- * symbol the registry does not carry falls back to the FX convention.
- *
- * An instrument the feed does not price reads as unavailable rather than as a
- * number, because a stand-in figure on a trading surface is worse than a blank.
+ * A price at its instrument's precision, taken from the registry's tick size (unknown symbols
+ * use the FX rule). An unpriced instrument shows as unavailable, never a stand-in number.
  *
  * @param {number|null|undefined} value
  * @param {string} symbol - e.g. 'XAUUSD', 'NAS100', 'USDJPY'

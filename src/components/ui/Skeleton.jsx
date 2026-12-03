@@ -2,14 +2,9 @@ import { forwardRef } from 'react'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * The one loading placeholder primitive. Every deferred surface builds its
- * pending state from these rather than inventing a shape, so a placeholder and
- * the content that replaces it stay the same size, radius, and position.
- *
- * Placeholders are decorative: each is aria-hidden and the container that owns
- * them carries the status role, so a screen reader hears "loading" once instead
- * of reading a wall of empty boxes. The shimmer animates opacity only and is
- * dropped under prefers-reduced-motion by the global guard in index.css.
+ * The loading placeholder every screen builds from, so a placeholder matches the size and
+ * position of what replaces it. Each is aria-hidden; the wrapping region carries the status
+ * role, so a screen reader hears "loading" once. index.css stops the shimmer for reduced motion.
  */
 
 /**
@@ -48,12 +43,8 @@ export function SkeletonText({ lines = 3, className }) {
 }
 
 /**
- * Wraps a pending region so assistive tech is told the state once.
- *
- * The element is forwarded because a placeholder is the only thing standing in
- * the content's place, so a caller that has to watch where the content will go -
- * whether it is near enough the viewport to be worth fetching, say - has nothing
- * else to observe.
+ * Wraps a loading region so screen readers hear its state once. The ref is passed through so a
+ * caller can watch where the content will appear (for example, near the viewport).
  *
  * @param {object} props
  * @param {string} props.label - what is loading, e.g. "Loading the briefing"

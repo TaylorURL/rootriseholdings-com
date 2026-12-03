@@ -2,23 +2,13 @@ import { cn } from '../../utils/styles/ClassNameUtility'
 import Reveal from '../motion/Reveal'
 import Eyebrow from './Eyebrow'
 
-/**
- * The page rail. One width and one gutter ramp, held in CSS so a section that
- * wants the rail cannot quietly set its own.
- */
+// The page column. Width and side padding live in CSS, so a section cannot set its own.
 export function Container({ children, className }) {
   return <div className={cn('container-rail', className)}>{children}</div>
 }
 
-/**
- * What a slab declares itself to be.
- *
- * `page` takes whatever the reader's setting paints and is the default, so a
- * section only names a ground when it means to break the page's own. `band` is
- * the contrasting slab that gives the stack its rhythm, and it stands down on a
- * dark page because banding an already-dark ground reads as stripes rather than
- * as structure. `dark` and `paper` pin their ground whatever the setting.
- */
+// The background a section asks for. `page` follows the reader's theme (the default). `band`
+// is the contrast stripe, turned off on a dark page. `dark` and `paper` ignore the theme.
 const GROUND_ATTR = {
   page: undefined,
   band: 'band',
@@ -26,11 +16,8 @@ const GROUND_ATTR = {
   paper: 'paper',
 }
 
-/**
- * A full-bleed ruled slab: hairline at the top, blueprint grid beneath the
- * content, and the ground it declares. Sections stack edge to edge with no
- * margin between them - the rule and the change of ground are the separation.
- */
+// A full-width section: a hairline on top, a grid behind the content, and its background.
+// Sections touch with no gap; the line and background change separate them.
 export function Section({
   id,
   children,
@@ -62,11 +49,7 @@ export function Section({
   )
 }
 
-/**
- * The ruled header a section opens with: an optional label, the heading, and
- * whatever the section wants to say beside it, sitting on one hairline that
- * separates the head from the body.
- */
+// A section's header: optional label, heading and side text, above one hairline.
 export function SectionHeading({ eyebrow, title, description, meta, id, className }) {
   return (
     <Reveal>

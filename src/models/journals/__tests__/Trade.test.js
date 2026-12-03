@@ -313,12 +313,8 @@ test('a backup round-trips through text and a foreign file is refused', () => {
   assert.equal(parseJournal('{"version":1}'), null, 'a record with no trades is not a journal')
 })
 
-/**
- * The pre-sync backup is the safety net under the merge: one untouched copy of
- * what this browser held, taken before the account's record is allowed to
- * replace anything. It is written once, because a second write would replace
- * the pre-merge copy with one the sync had already touched.
- */
+// The pre-sync backup is one untouched copy of the browser's journal from before the merge.
+// It's written once, because a second write would save the already-merged copy.
 test('the pre-sync backup is written once and holds what the browser had first', () => {
   const backing = new Map()
   const storage = {

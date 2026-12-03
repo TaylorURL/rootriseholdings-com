@@ -19,8 +19,7 @@ export function ChartTooltipShell({ children, className }) {
 }
 
 /**
- * One named figure in a tooltip: the name left, the value right, so a column
- * of them reads as a small table rather than a run of bare numbers.
+ * One named figure in a tooltip: name on the left, value on the right, so rows read as a table.
  *
  * @param {object} props
  * @param {React.ReactNode} props.label

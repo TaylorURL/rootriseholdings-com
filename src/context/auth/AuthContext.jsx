@@ -15,16 +15,9 @@ import {
 } from '../../services/supabase/SupabaseService'
 
 /**
- * Account state for the terminal, backed by Supabase auth.
- *
- * Sign-in and sign-up both go to the identity provider and both return a real
- * session, which the client persists and refreshes on its own. Consumers read
- * `session`, `user` and `isAuthenticated`, so nothing above this module knows
- * which provider is behind it.
- *
- * Nothing here sends mail. Sign-up uses email and password only - no magic
- * link, no confirmation step, no recovery flow - so the account is usable the
- * moment it is created.
+ * Sign-in state for the terminal, backed by Supabase auth. Sign-up is email and password only
+ * (no confirmation mail), so an account works as soon as it is made. Components read
+ * `session`, `user` and `isAuthenticated` and never touch the provider.
  */
 const AuthContext = createContext(null)
 
@@ -38,12 +31,8 @@ const MESSAGES = {
   no_session: 'The account was created but could not be signed in. Try signing in with it.',
 }
 
-/**
- * The provider names a failure two ways: sign-up errors carry a code, while
- * sign-in errors carry only the sentence. Both are matched so a reader gets the
- * desk's wording either way, and an unrecognised failure still says something
- * true rather than nothing.
- */
+// Sign-up errors carry a code and sign-in errors only a sentence, so both are matched;
+// anything unknown still gets a true message.
 const MESSAGE_BY_PROVIDER_TEXT = {
   'invalid login credentials': MESSAGES.invalid_credentials,
   'user already registered': MESSAGES.user_already_exists,
@@ -61,11 +50,7 @@ function toMessage(error) {
 /** How long a call to the provider is given before it is reported unreachable. */
 const CALL_TIMEOUT_MS = 15_000
 
-/**
- * Bounds a provider call. A network that swallows the request rather than
- * refusing it would otherwise leave the form submitting with nothing to show,
- * which reads as the site being broken rather than the connection.
- */
+// Without a time limit, a network that swallows the request leaves the form spinning forever.
 async function withTimeout(promise) {
   let timer
   const timeout = new Promise((resolve) => {
@@ -86,14 +71,7 @@ async function withTimeout(promise) {
   }
 }
 
-/**
- * The signed-in identity, read from claims the client has verified.
- *
- * What the browser has in storage is user input: a token can be edited there
- * and the stored copy still parses. Verifying the claims is what makes the
- * answer mean something, so every decision below is taken on this rather than
- * on the stored session.
- */
+// The signed-in user from verified claims. A stored token can be edited, so decisions use this.
 async function readIdentity(supabase) {
   const { data, error } = await supabase.auth.getClaims()
   if (error || !data?.claims) return null
@@ -105,30 +83,22 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
   const { pathname } = useLocation()
 
-  // The terminal and the sign-in page decide what they show on the answer, so
-  // they ask the provider for it whatever storage says. A public page spends it
-  // on one button's label, and a browser holding no session has already
-  // answered that.
+  // The terminal and the sign-in page verify with the provider; public pages trust storage,
+  // since they only use it for one button label.
   const mustVerify = pathname === '/login' || pathname.startsWith('/app')
 
   useEffect(() => {
     let active = true
     let unsubscribe = null
 
-    // The provider's client is asked for rather than imported, so the two
-    // hundred kilobytes it weighs are never in the entry every reader has to run
-    // before the page can be adopted, and on a public page a reader who has
-    // never signed in does not fetch it at all.
+    // Loaded on demand, so its 200 KB stay out of the entry bundle, and a visitor who never
+    // signed in on a public page never downloads it.
     const attach = async () => {
       const supabase = await loadSupabase()
       if (!active || unsubscribe) return
 
-      // On a warm session the claim read resolves inside the same commit that is
-      // hydrating the tree. An urgent update reaching a Suspense boundary that is
-      // still adopting the server markup leaves React no way to reconcile it, so
-      // the boundary is torn out and rebuilt on the client -- the page a reader is
-      // already looking at, thrown away and drawn again. A transition lets the
-      // hydration finish first, the same way ThemeContext defers its resolved flag.
+      // Wrapped in a transition so a warm session's update cannot hit a boundary still hydrating,
+      // which would throw away the server markup (ThemeContext does the same).
       const settle = () =>
         readIdentity(supabase).then((next) => {
           if (!active) return
@@ -140,9 +110,7 @@ export function AuthProvider({ children }) {
 
       settle()
 
-      // Covers the whole lifecycle in one place: a token refreshing in the
-      // background, a sign-out in another tab, and the sign-in this tab just did.
-      // Each one re-reads the claims rather than trusting the event's payload.
+      // Token refresh, sign-out in another tab, or sign-in here: each re-reads the claims.
       const { data: subscription } = supabase.auth.onAuthStateChange(() => {
         settle()
       })
@@ -152,9 +120,7 @@ export function AuthProvider({ children }) {
     if (mustVerify || hasStoredSession()) attach()
     else startTransition(() => setLoading(false))
 
-    // A sign-in in another tab writes the session to storage. Picking that up is
-    // what the provider's own listener did for a page that had loaded it, and it
-    // is what this does for a page that had no reason to.
+    // Picks up a sign-in made in another tab.
     const onStorage = (event) => {
       if (isSessionKey(event.key)) attach()
     }
@@ -175,12 +141,8 @@ export function AuthProvider({ children }) {
   }, [])
 
   /**
-   * Creates the account and signs it in.
-   *
-   * The provider returns a session with the new user, so there is no step
-   * between creating an account and using it. A response carrying a user but
-   * no session means the account exists and only the sign-in fell through, so
-   * it is reported as something to retry rather than as a failed sign-up.
+   * Creates the account and signs it in. A user with no session means only the sign-in failed,
+   * so it is reported as "try again", not as a failed sign-up.
    */
   const signUp = useCallback(async (email, password) => {
     const supabase = await loadSupabase()

@@ -1,10 +1,7 @@
 /**
- * Risk rules — the desk's trading constraints.
- *
- * The journal holds them at entry (lib/journal/rules.js) and every surface
- * renders against the same constants, so a rule change here changes both the
- * gate and the copy. The account limits block outright; the setup-quality
- * minimum is a departure the ticket carries.
+ * The desk's risk rules. JournalRuleUtility enforces them at entry and every screen shows these
+ * same numbers, so a change here changes both. Account limits block a trade outright; the setup
+ * minimum is recorded as a broken rule on the ticket.
  */
 export const RISK_RULES = {
   maxRiskPerTradePct: 1.0,
@@ -66,23 +63,15 @@ export const SETUP_TYPES = [
   },
 ]
 
-/**
- * Each setup code against the words it stands for.
- *
- * BOS, CHoCH and OTE are the desk's own shorthand, and a surface that has room
- * for three letters and no more still has room to say what they mean on hover.
- * Derived here rather than retyped, so a setup added above is spelled out
- * everywhere it appears.
- */
+// Each setup code with its full name, so screens can spell out BOS, CHoCH and OTE on hover.
 export const SETUP_NAMES = Object.fromEntries(
   SETUP_TYPES.map((entry) => [entry.id, entry.longLabel])
 )
 
 /**
- * Trading sessions referenced across journal/briefing surfaces (ICT-style).
- * Minute windows are Central Time; Asia wraps past midnight. Listed in
- * precedence order for {@link sessionForCtMinutes} — London wins its 02:00 –
- * 03:00 overlap with Asia because the desk trades that hour as the London open.
+ * Trading sessions, in Central Time minutes; Asia wraps past midnight. Order matters for
+ * {@link sessionForCtMinutes}: London wins the 02:00-03:00 overlap, since the desk trades it
+ * as the London open.
  */
 export const SESSIONS = [
   {
@@ -139,11 +128,7 @@ export function computeRewardToRisk({ entry, stop, target, side }) {
   return reward / risk
 }
 
-/**
- * R-multiple realised on a closed trade — i.e. how many "R" units of risk the
- * exit cleared. +2.0R means twice the planned risk was made; -1.0R means a full
- * stop-out.
- */
+// R earned on a closed trade: +2.0R is twice the planned risk made; -1.0R is a full stop-out.
 export function computeRealisedR({ entry, stop, exit, side }) {
   const isLong = side === 'BUY'
   const risk = isLong ? entry - stop : stop - entry
@@ -153,12 +138,7 @@ export function computeRealisedR({ entry, stop, exit, side }) {
 }
 
 /**
- * Expectancy expressed in R per trade.
- *
- *   expectancy = (winRate * avgWin_R) − (lossRate * avgLoss_R)
- *
- * `avgLoss_R` is taken as a positive magnitude so the subtraction reads
- * naturally. A positive expectancy means each trade is, on average, additive.
+ * Average R per trade: (winRate × avgWin_R) − (lossRate × avgLoss_R), with avgLoss_R positive.
  *
  * @param {{realisedR:number}[]} closedTrades
  */
