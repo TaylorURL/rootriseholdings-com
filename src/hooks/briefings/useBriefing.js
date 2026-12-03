@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PRIMARY_INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
 import { fetchTodayCalendar } from '../../services/markets/CalendarService.js'
-import { DXY_SYMBOL, fetchDxy } from '../../lib/marketData/dxy.js'
+import { DXY_SYMBOL, fetchDxy } from '../../services/markets/DXYService.js'
 import { fetchCandles } from '../../services/markets/CandleService.js'
 import { analyzeStructure } from '../../lib/smc/structure.js'
 import { presetFor } from '../../lib/smc/presets.js'

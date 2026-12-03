@@ -1,4 +1,4 @@
-import { fetchQuote } from '../../services/markets/ChartFeedService.js'
+import { fetchQuote } from './ChartFeedService.js'
 
 /**
  * The US Dollar Index as ICE publishes it, read straight off the feed rather
