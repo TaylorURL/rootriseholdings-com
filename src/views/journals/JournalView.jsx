@@ -1,27 +1,27 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Layers, Trash2, Undo2, Wallet, X } from 'lucide-react'
-import PageHeader from '../components/ui/PageHeader'
-import Card from '../components/ui/Card'
-import Table from '../components/ui/Table'
-import { SideBadge } from '../components/ui/Badge'
-import { PANEL_TITLE } from '../components/ui/Figures'
-import Select from '../components/ui/Select'
-import DayStateBanner from '../components/journal/DayStateBanner'
-import TradeForm from '../components/journal/TradeForm'
-import OpenTradeCard from '../components/journal/OpenTradeCard'
-import { useJournal } from '../context/journals/JournalContext'
-import { INSTRUMENTS, INSTRUMENT_META } from '../constants/instruments/InstrumentConstants'
-import { SETUP_TYPES, SETUP_NAMES, SESSIONS } from '../constants/risk/RiskRuleConstants'
-import { closedTrades, summarize } from '../utils/journals/JournalStatsUtility.js'
-import { cn } from '../utils/styles/ClassNameUtility'
-import { formatCt } from '../utils/time/DeskTimeUtility.js'
+import PageHeader from '../../components/ui/PageHeader'
+import Card from '../../components/ui/Card'
+import Table from '../../components/ui/Table'
+import { SideBadge } from '../../components/ui/Badge'
+import { PANEL_TITLE } from '../../components/ui/Figures'
+import Select from '../../components/ui/Select'
+import DayStateBanner from '../../components/journal/DayStateBanner'
+import TradeForm from '../../components/journal/TradeForm'
+import OpenTradeCard from '../../components/journal/OpenTradeCard'
+import { useJournal } from '../../context/journals/JournalContext'
+import { INSTRUMENTS, INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants'
+import { SETUP_TYPES, SETUP_NAMES, SESSIONS } from '../../constants/risk/RiskRuleConstants'
+import { closedTrades, summarize } from '../../utils/journals/JournalStatsUtility.js'
+import { cn } from '../../utils/styles/ClassNameUtility'
+import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 import {
   formatCurrency,
   formatInstrumentPrice,
   formatR,
   signedColor,
-} from '../utils/formatting/FormatUtility'
+} from '../../utils/formatting/FormatUtility'
 
 /** Rows the closed-trade table adds per press of Show More. */
 const PAGE_STEP = 50

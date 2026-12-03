@@ -28,7 +28,7 @@ export const AppShell = lazyRoute(() => import('../../components/layout/AppShell
 
 export const DashboardPage = lazyRoute(() => import('../../views/dashboard/DashboardView'))
 export const BriefingPage = lazyRoute(() => import('../../views/briefings/BriefingView'))
-export const JournalPage = lazyRoute(() => import('../../pages/JournalPage'))
+export const JournalPage = lazyRoute(() => import('../../views/journals/JournalView'))
 export const MarketsPage = lazyRoute(() => import('../../pages/MarketsPage'))
 export const SignalsPage = lazyRoute(() => import('../../pages/SignalsPage'))
 export const DemoAccountPage = lazyRoute(() => import('../../views/journals/DemoAccountView'))
