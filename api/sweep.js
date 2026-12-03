@@ -41,7 +41,7 @@ import {
   readStanding,
   readUnannounced,
   signalClient,
-} from './lib/signalStore.js'
+} from '../lib/services/signals/SignalStoreService.js'
 import { recordSweepRun } from './lib/sweepRuns.js'
 import { announce, verifyNotifyCredential } from '../lib/services/notifications/AnnounceService.js'
 
