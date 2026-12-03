@@ -1,7 +1,7 @@
 import { SWEPT_INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
 import { fetchCandles } from '../../services/markets/CandleService.js'
 import { FEED_REASONS } from '../../services/markets/ChartFeedService.js'
-import { analyzeStructure } from '../../lib/smc/structure.js'
+import { analyzeStructure } from '../smc/SMCStructureUtility.js'
 import { presetFor } from '../smc/SMCPresetUtility.js'
 import { alignmentOf } from '../smc/SMCScoreUtility.js'
 import { deriveTradeCall } from '../smc/SMCSignalUtility.js'

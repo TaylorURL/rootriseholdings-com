@@ -1,7 +1,7 @@
 import test, { beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { clearSpotCache, rebaseToSpot } from '../lib/services/quotes/SpotMetalService.js'
-import { analyzeStructure } from '../src/lib/smc/structure.js'
+import { analyzeStructure } from '../src/utils/smc/SMCStructureUtility.js'
 import { toCandles } from '../src/services/markets/ChartFeedService.js'
 
 /** A futures payload whose last close sits 65 above the spot print. */

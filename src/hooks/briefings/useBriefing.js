@@ -3,7 +3,7 @@ import { PRIMARY_INSTRUMENTS } from '../../constants/instruments/InstrumentConst
 import { fetchTodayCalendar } from '../../services/markets/CalendarService.js'
 import { DXY_SYMBOL, fetchDxy } from '../../services/markets/DXYService.js'
 import { fetchCandles } from '../../services/markets/CandleService.js'
-import { analyzeStructure } from '../../lib/smc/structure.js'
+import { analyzeStructure } from '../../utils/smc/SMCStructureUtility.js'
 import { presetFor } from '../../utils/smc/SMCPresetUtility.js'
 import { useInstrumentQuotes } from '../markets/useInstrumentQuotes.js'
 import { ctDateKey } from '../../lib/time.js'
