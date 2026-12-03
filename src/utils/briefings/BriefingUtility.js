@@ -6,7 +6,7 @@ import {
 } from '../../constants/instruments/InstrumentConstants.js'
 import { narrateInstrument } from '../smc/SMCNarrationUtility.js'
 import { NO_VALUE } from '../formatting/FormatUtility.js'
-import { ctMinutesOfDay, formatCt, sessionForMoment } from '../../lib/time.js'
+import { ctMinutesOfDay, formatCt, sessionForMoment } from '../time/DeskTimeUtility.js'
 
 /**
  * The nine-section briefing, assembled from live resources. Section text is

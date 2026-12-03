@@ -54,7 +54,7 @@ import {
 } from '../utils/journals/JournalStatsUtility.js'
 import { evaluatePropFirm } from '../utils/journals/PropFirmUtility.js'
 import { cn } from '../utils/styles/ClassNameUtility'
-import { formatCt } from '../lib/time.js'
+import { formatCt } from '../utils/time/DeskTimeUtility.js'
 import { formatCurrency, formatR, signedColor, NO_VALUE } from '../utils/formatting/FormatUtility'
 
 function DailyTooltip({ active, payload }) {

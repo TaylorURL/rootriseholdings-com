@@ -8,7 +8,7 @@ import {
 } from '../../constants/instruments/InstrumentConstants'
 import { SETUP_NAMES } from '../../constants/risk/RiskRuleConstants'
 import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility'
-import { formatCt } from '../../lib/time'
+import { formatCt } from '../../utils/time/DeskTimeUtility'
 
 /**
  * A structure read stated as an order ticket.

@@ -16,7 +16,7 @@ import { SETTLED } from '../models/signals/Signal.js'
 import { INSTRUMENT_META } from '../constants/instruments/InstrumentConstants'
 import { SETUP_NAMES } from '../constants/risk/RiskRuleConstants'
 import { closedTrades, equityCurve, summarize } from '../utils/journals/JournalStatsUtility.js'
-import { DESK_TIME_ZONE, formatCt, sessionForMoment } from '../lib/time.js'
+import { DESK_TIME_ZONE, formatCt, sessionForMoment } from '../utils/time/DeskTimeUtility.js'
 import { cn } from '../utils/styles/ClassNameUtility'
 import {
   formatCurrency,

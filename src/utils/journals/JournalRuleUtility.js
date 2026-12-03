@@ -1,5 +1,5 @@
 import { RISK_RULES } from '../../constants/risk/RiskRuleConstants.js'
-import { ctDateKey } from '../../lib/time.js'
+import { ctDateKey } from '../time/DeskTimeUtility.js'
 import { meetsMinimumRR } from '../../models/journals/Trade.js'
 
 /**

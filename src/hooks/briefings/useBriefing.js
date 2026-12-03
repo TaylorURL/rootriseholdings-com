@@ -6,7 +6,7 @@ import { fetchCandles } from '../../services/markets/CandleService.js'
 import { analyzeStructure } from '../../utils/smc/SMCStructureUtility.js'
 import { presetFor } from '../../utils/smc/SMCPresetUtility.js'
 import { useInstrumentQuotes } from '../markets/useInstrumentQuotes.js'
-import { ctDateKey } from '../../lib/time.js'
+import { ctDateKey } from '../../utils/time/DeskTimeUtility.js'
 import { composeBriefing, editionForMoment } from '../../utils/briefings/BriefingUtility.js'
 
 /**

@@ -4,7 +4,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { chartOptions, resolveTokens } from '../../utils/charts/LWCThemeUtility'
 import { followChartWidth } from '../../utils/charts/ChartWidthUtility'
 import { cn } from '../../utils/styles/ClassNameUtility'
-import { formatCt } from '../../lib/time.js'
+import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 
 /**
  * The desk's price chart, drawn by a charting engine rather than by hand.

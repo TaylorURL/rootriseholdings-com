@@ -15,7 +15,7 @@ import { INSTRUMENTS, INSTRUMENT_META } from '../constants/instruments/Instrumen
 import { SETUP_TYPES, SETUP_NAMES, SESSIONS } from '../constants/risk/RiskRuleConstants'
 import { closedTrades, summarize } from '../utils/journals/JournalStatsUtility.js'
 import { cn } from '../utils/styles/ClassNameUtility'
-import { formatCt } from '../lib/time.js'
+import { formatCt } from '../utils/time/DeskTimeUtility.js'
 import {
   formatCurrency,
   formatInstrumentPrice,

@@ -1,7 +1,7 @@
 import TradeCallCard from './TradeCallCard'
 import { PANEL_TITLE } from '../ui/Figures'
 import { cn } from '../../utils/styles/ClassNameUtility'
-import { formatCt } from '../../lib/time'
+import { formatCt } from '../../utils/time/DeskTimeUtility'
 
 /**
  * What the desk is calling right now.

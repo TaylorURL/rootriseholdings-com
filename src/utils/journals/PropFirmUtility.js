@@ -1,5 +1,5 @@
 import { dailyPnl } from './JournalStatsUtility.js'
-import { ctDateKey } from '../../lib/time.js'
+import { ctDateKey } from '../time/DeskTimeUtility.js'
 
 /**
  * Prop-firm evaluation math. A firm config plus the journal's closed trades

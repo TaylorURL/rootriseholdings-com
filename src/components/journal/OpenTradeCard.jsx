@@ -6,7 +6,7 @@ import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants
 import { computeRealisedR } from '../../constants/risk/RiskRuleConstants'
 import { useJournal } from '../../context/JournalContext'
 import { cn } from '../../utils/styles/ClassNameUtility'
-import { formatCt } from '../../lib/time.js'
+import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 import {
   formatCurrency,
   formatInstrumentPrice,

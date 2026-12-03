@@ -7,7 +7,7 @@ import {
   toChartPayload,
 } from '../src/utils/markets/OANDAUtility.js'
 import { normalizeCalendar } from '../src/services/markets/CalendarService.js'
-import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../src/lib/time.js'
+import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../src/utils/time/DeskTimeUtility.js'
 import { sessionForCtMinutes } from '../src/constants/risk/RiskRuleConstants.js'
 import { editionForMoment } from '../src/utils/briefings/BriefingUtility.js'
 

@@ -16,7 +16,7 @@ import {
   deriveTradeNumbers,
 } from '../models/journals/Trade.js'
 import { computeDayState, evaluateTradeGate } from '../utils/journals/JournalRuleUtility.js'
-import { ctDateKey } from '../lib/time.js'
+import { ctDateKey } from '../utils/time/DeskTimeUtility.js'
 
 /**
  * Journal state for the whole app: trades, account settings, day plans, and

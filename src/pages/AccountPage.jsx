@@ -24,7 +24,7 @@ import { INSTRUMENTS, TRADED_INSTRUMENTS } from '../constants/instruments/Instru
 import { closedTrades } from '../utils/journals/JournalStatsUtility.js'
 import { parseJournal, serializeJournal } from '../services/journals/JournalStoreService.js'
 import { formatCurrency } from '../utils/formatting/FormatUtility'
-import { ctDateKey, formatCt } from '../lib/time.js'
+import { ctDateKey, formatCt } from '../utils/time/DeskTimeUtility.js'
 import { useInstrumentQuotes } from '../hooks/markets/useInstrumentQuotes.js'
 import { cn } from '../utils/styles/ClassNameUtility'
 

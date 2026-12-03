@@ -13,7 +13,7 @@ import {
   decimalsForInstrument,
 } from '../constants/instruments/InstrumentConstants'
 import { SETUP_NAMES } from '../constants/risk/RiskRuleConstants'
-import { formatCt } from '../lib/time.js'
+import { formatCt } from '../utils/time/DeskTimeUtility.js'
 import { cn } from '../utils/styles/ClassNameUtility'
 import {
   formatCurrency,

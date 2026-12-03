@@ -9,7 +9,7 @@ import {
   LEGAL_LINKS,
   PRODUCT,
 } from '../../../constants/brand/BrandConstants'
-import { ctParts } from '../../../lib/time'
+import { ctParts } from '../../../utils/time/DeskTimeUtility'
 import Reveal from '../../motion/Reveal'
 
 const LINK_CLASS =

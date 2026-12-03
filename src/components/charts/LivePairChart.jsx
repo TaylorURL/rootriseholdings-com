@@ -7,7 +7,7 @@ import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility'
 import { useTheme } from '../../context/ThemeContext'
 import { chartOptions, resolveTokens } from '../../utils/charts/LWCThemeUtility'
 import { followChartWidth } from '../../utils/charts/ChartWidthUtility'
-import { formatCt } from '../../lib/time.js'
+import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 
 /**
  * An instrument's current session, with its price above it.

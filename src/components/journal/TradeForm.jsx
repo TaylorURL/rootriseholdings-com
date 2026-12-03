@@ -17,7 +17,7 @@ import {
   suggestedSize,
 } from '../../models/journals/Trade.js'
 import { evaluateTradeGate } from '../../utils/journals/JournalRuleUtility.js'
-import { sessionForMoment } from '../../lib/time.js'
+import { sessionForMoment } from '../../utils/time/DeskTimeUtility.js'
 import { useJournal } from '../../context/JournalContext'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import {
