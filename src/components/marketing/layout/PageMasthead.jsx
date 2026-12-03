@@ -1,13 +1,10 @@
 import { Container } from '../Section'
 import Eyebrow from '../Eyebrow'
 import Reveal from '../../motion/Reveal'
-import { cn } from '../../../lib/cn'
+import { cn } from '../../../utils/styles/ClassNameUtility'
 
-/**
- * What every interior page opens with. It is the navy slab the bar rides
- * transparent over, so the bar has one ground it can count on at the top of
- * any route rather than having to sample whatever is behind it.
- */
+// The navy top band of every inner page. The nav floats over it, so the nav always has the
+// same background behind it.
 export default function PageMasthead({ eyebrow, title, description, breadcrumb, className }) {
   return (
     <section

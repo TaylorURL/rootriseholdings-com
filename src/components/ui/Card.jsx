@@ -1,17 +1,9 @@
 import { PANEL_TITLE } from './Figures'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * The panel everything in the terminal sits in.
- *
- * The edge is a ring in the shadow rather than a border, so a row of panels of
- * unequal height reads as objects on the page instead of as a broken table, and
- * the edge and the elevation move together.
- *
- * The head is neither banded nor ruled. The panel is already an object - a
- * tone off the page, a hairline, ten-pixel corners - so its title is set at a
- * size that names it, with a quiet line under it saying what the panel
- * measures and in what unit, and the body follows on the same ground.
+ * The edge is a ring in the shadow, not a border, so panels of different heights still look like
+ * separate objects.
  *
  * @param {object} props
  * @param {React.ReactNode} [props.title] - heading, or a node when a surface needs its own

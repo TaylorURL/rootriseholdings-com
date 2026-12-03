@@ -1,16 +1,7 @@
-/* Every colour, radius, duration, easing and shadow the site paints with, as
-   custom properties.
+/* Names are roles, not paints: `data-theme` sets the page and `data-ground` sets each slab, both
+   writing the same names, so a card inside a navy band inverts without knowing it moved. */
 
-   The names are roles rather than paints. Three page settings declare a full
-   set of them, and so does every ground - the slabs a page is cut into - so a
-   rule reads `--ds-text` and never a literal, and a card dropped inside a navy
-   band inverts without knowing it moved. That is the whole mechanism behind
-   the band rhythm: `data-theme` decides the page, `data-ground` decides the
-   slab, and both write the same names. */
-
-/* Geist and Geist Mono, self-hosted as variable fonts from public/fonts so no
-   render blocks on a third-party host. Latin and latin-ext subsets cover the
-   site's copy; anything outside them falls to the system stack. */
+/* Self-hosted so no render waits on a third-party host; latin and latin-ext cover the copy. */
 @font-face {
   font-family: 'Geist';
   font-style: normal;
@@ -54,19 +45,12 @@
     U+A720-A7FF;
 }
 
-/* Metric-matched fallbacks. Geist measures 581/1000 em against Arial's 543 and
-   Geist Mono 600/1000 against Courier New's 600, so the local face is scaled to
-   occupy the same width and given Geist's own ascent and descent. Text laid out
-   in the fallback therefore holds the exact lines the web font will hold, and
-   the swap moves nothing. */
+/* Local faces scaled to Geist's width, ascent and descent, so text holds the same lines and the
+   swap to the web font moves nothing. */
 @font-face {
   font-family: 'Geist Fallback';
   font-display: swap;
-  /* Arial's metrics, from whichever face on the machine carries them:
-     Liberation Sans and Arimo are metric-compatible with it, and one of the
-     three is present on Windows, macOS, Android and desktop Linux. A fallback
-     that resolves nowhere is no fallback, and the text reflows when the web
-     font lands. */
+  /* Liberation Sans and Arimo match Arial's metrics; one of them is on every desktop and phone OS. */
   src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Helvetica');
   size-adjust: 106.82%;
   ascent-override: 94.08%;
@@ -76,8 +60,7 @@
 @font-face {
   font-family: 'Geist Mono Fallback';
   font-display: swap;
-  /* Courier New's metrics, by the same reasoning: Liberation Mono and
-     Nimbus Mono PS are metric-compatible with it. */
+  /* Liberation Mono and Nimbus Mono PS match Courier New's metrics. */
   src: local('Courier New'), local('Liberation Mono'), local('Nimbus Mono PS');
   size-adjust: 100%;
   ascent-override: 100.5%;
@@ -86,20 +69,14 @@
 }
 
 :root {
-  /* The system face first, reached rather than shipped: a Mac or an iPhone
-     renders SF Pro, and everything else falls to Geist, which is served from
-     this origin and sets to the same proportions. */
+  /* SF Pro on Apple devices costs no download; elsewhere Geist sets to the same proportions. */
   --ds-font-sans:
     -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Geist', 'Geist Fallback',
     system-ui, sans-serif;
   --ds-font-mono:
     ui-monospace, 'SF Mono', 'SFMono-Regular', 'Geist Mono', 'Geist Mono Fallback', monospace;
 
-  /* The radius steps. A control is tighter than the panel it sits in and a
-     panel is tighter than the frame around it, so nesting reads as depth
-     rather than as unrelated curves: 6 for a control, 8 for a tile, 10 for a
-     panel, 14 for a feature. Anything softer and a trading screen reads as a
-     toy. */
+  /* Each level is tighter than the frame around it, so nesting reads as depth. */
   --ds-radius-xs: 3px;
   --ds-radius-sm: 4px;
   --ds-radius-md: 6px;
@@ -107,7 +84,6 @@
   --ds-radius-xl: 10px;
   --ds-radius-2xl: 14px;
   --ds-radius-full: 9999px;
-  /* The same steps under the names the components reach for. */
   --ds-r-tiny: var(--ds-radius-sm);
   --ds-r-control: var(--ds-radius-md);
   --ds-r-tile: var(--ds-radius-lg);
@@ -127,20 +103,16 @@
   --ds-nav-duration-slow: 300ms;
   /* Non-zero, so a transitionend listener still fires when motion is off. */
   --ds-motion-off: 0.01ms;
-  /* Ergonomic aliases - short names for inline arbitrary-value Tailwind use. */
+  /* Short names for Tailwind arbitrary values. */
   --ease-out: var(--ds-ease-out);
   --ease-in-out: var(--ds-ease-in-out);
   --ease-drawer: var(--ds-ease-drawer);
   --ease-nav: var(--ds-ease-nav);
 
-  /* Opaque stencil for mask-image. A mask reads alpha, not colour, so this is
-     "fully opaque here" rather than a paint - it lives in the token block so
-     no rule has to spell a raw literal. */
+  /* A mask reads alpha, not colour: this means "fully opaque", not a paint. */
   --ds-mask-opaque: #000;
 
-  /* Measures. Anything that offsets against the bar - a sticky element below
-     it, scroll-padding for an anchor jump, the hero's top inset - reads these
-     rather than repeating the number. */
+  /* Anything that offsets against the bar reads these rather than repeating the number. */
   --ds-header-height: 56px;
   --ds-rail-height: 28px;
   --ds-nav-height: 64px;
@@ -148,9 +120,7 @@
   --ds-control-height: 40px;
   --ds-field-height: 40px;
 
-  /* Column widths: the page rail, the measure a paragraph is set to, the
-     narrower one a legal page runs at, and the wider rail the terminal's
-     tables need. */
+  /* Reading is a paragraph's measure; prose is the narrower one legal pages use. */
   --ds-width-page: 1280px;
   --ds-width-reading: 760px;
   --ds-width-prose: 680px;
@@ -159,10 +129,8 @@
   --ds-z-raised: 10;
   --ds-z-sticky: 20;
   --ds-z-float: 40;
-  /* The scrim dims the page under an open panel, so it sits below the bar that
-     opened it. Above it, the scrim covers its own trigger: the pointer lands on
-     the scrim, the bar reads that as having been left, and the panel closes and
-     reopens on a loop. */
+  /* Below the bar: a scrim above it covers its own trigger, and the panel closes and reopens on
+     a loop. */
   --ds-z-scrim: 45;
   --ds-z-nav: 50;
   --ds-z-panel: 56;
@@ -171,50 +139,41 @@
   --ds-z-modal: 90;
   --ds-z-skip: 100;
 
-  /* The four data inks, fixed across every setting because a series keeps its
-     colour when the page changes tone. Violet is the accent; the other three
-     tell series apart. Gain and loss are never drawn in these - they take the
-     status pair, so green always means up and red always means down. */
+  /* Fixed in every setting so a series keeps its colour. Gain and loss use the status pair, never
+     these, so green always means up. */
   --ds-violet: #6252f5;
   --ds-blue: #3b82f6;
   --ds-teal: #14b8a6;
   --ds-amber: #f59e0b;
   --ds-on-ink: #ffffff;
 
-  /* Accent glow scale. Kept faint: a professional surface is lifted by tone
-     and a hairline, and light is reserved for the one live indicator. */
+  /* Kept faint: glow is reserved for the one live indicator. */
   --ds-glow-dot: 0 0 6px var(--ds-accent-glow);
   --ds-glow-lift-sm: 0 2px 10px -4px var(--ds-accent-glow);
   --ds-glow-lift: 0 4px 16px -6px var(--ds-accent-glow);
   --ds-glow-lift-strong: 0 6px 22px -6px var(--ds-glow-strong);
 }
 
-/* The three page settings. Each declares the full role set, because a partial
-   override leaves a name resolving against whichever block last set it, and
-   that is how a light page ends up carrying one dark border. */
+/* Each setting declares the full role set: a partial override leaves a name resolving against
+   whichever block last set it. */
 
 [data-theme='dark'] {
-  /* Graphite in four steps: the page, the chrome around it, and the panels set
-     on it. Every step is a few points lighter than the one below, so depth reads
-     from tone before any line is drawn. */
+  /* Each step a few points lighter than the one below, so depth reads from tone alone. */
   --ds-bg: #0e0f13;
   --ds-bg-elevated: #121318;
   --ds-surface: #16171d;
   --ds-surface-2: #1d1e25;
   --ds-surface-3: #26272f;
-  --ds-inset: #121318;
   --ds-border: rgba(255, 255, 255, 0.08);
   --ds-border-strong: rgba(255, 255, 255, 0.14);
   --ds-border-input: rgba(255, 255, 255, 0.14);
   --ds-border-hover: rgba(255, 255, 255, 0.24);
   --ds-text: #ededf0;
   --ds-text-muted: #a8a9b3;
-  /* Faint is the quietest text that still has to be read: captions, timestamps,
-     column labels. Set from the contrast it clears on surface-3, the deepest
-     ground it lands on, rather than on the page. */
+  /* The quietest text that must still be read; its contrast is set on surface-3, the deepest
+     ground it lands on. */
   --ds-text-faint: #8f909b;
-  /* Ghost carries no meaning - a watermark behind a figure. Never a string that
-     has to be read. */
+  /* A watermark only: never a string that has to be read. */
   --ds-text-ghost: rgba(255, 255, 255, 0.1);
 
   --ds-accent: #a499ff;
@@ -244,7 +203,6 @@
   --ds-field-inset: 0 0 #0000;
 
   --ds-rule: rgba(255, 255, 255, 0.04);
-  --ds-rule-fine: rgba(255, 255, 255, 0.025);
 
   /* A panel is a hairline and a shadow too soft to notice until it is gone. */
   --ds-edge: 0 0 0 1px var(--ds-border);
@@ -258,29 +216,22 @@
   --ds-shadow-card-hover: var(--ds-raise-hi);
 
   --ds-glow-strong: rgba(98, 82, 245, 0.45);
-  --ds-mesh:
-    radial-gradient(40% 50% at 20% 0%, rgba(98, 82, 245, 0.14) 0%, transparent 64%),
-    radial-gradient(40% 44% at 86% 18%, rgba(59, 130, 246, 0.08) 0%, transparent 64%);
   --ds-seam: linear-gradient(90deg, transparent 0%, var(--ds-accent-soft) 50%, transparent 100%);
   --ds-accent-face: #6252f5;
   --ds-accent-face-hover: #5446e6;
-  /* The plates carry one fixed ink set, so the face under them is fixed too
-     and travels with the image rather than with the band it lands on. */
+  /* Plates carry one fixed ink set, so their face stays fixed whatever band they land on. */
   --ds-plate-face: #0e0f13;
   --ds-mark-invert: 1;
   color-scheme: dark;
 }
 
 [data-theme='light'] {
-  /* A cool off-white page with white panels and near-black ink. The page sits a
-     shade below the panels, which is what lets a white surface read as raised
-     before a shadow has done any work. */
+  /* The page sits a shade below the white panels, so a panel reads as raised before any shadow. */
   --ds-bg: #f6f7f9;
   --ds-bg-elevated: #ffffff;
   --ds-surface: #ffffff;
   --ds-surface-2: #f1f2f5;
   --ds-surface-3: #e8e9ee;
-  --ds-inset: #f6f7f9;
   --ds-border: rgba(15, 17, 23, 0.09);
   --ds-border-strong: rgba(15, 17, 23, 0.16);
   --ds-border-input: rgba(15, 17, 23, 0.18);
@@ -290,8 +241,8 @@
   --ds-text-faint: #5d6170;
   --ds-text-ghost: rgba(15, 17, 23, 0.08);
 
-  /* The legible violet on white. Text, icons and focus rings take this; the
-     fill keeps the brighter violet with white on it. */
+  /* Darker violet so text, icons and focus rings stay legible on white; the fill keeps the
+     brighter one. */
   --ds-accent: #5a4bdc;
   --ds-accent-bright: #4638c4;
   --ds-accent-glow: rgba(98, 82, 245, 0.24);
@@ -301,8 +252,7 @@
   --ds-accent-fill-hover: #5446e6;
   --ds-on-accent: #ffffff;
 
-  /* Each status colour is dark enough to read as text on its own soft fill,
-     which is where it is most often used: a badge, a pill, an inline figure. */
+  /* Each status colour is dark enough to read as text on its own soft fill. */
   --ds-positive: #0c7049;
   --ds-positive-soft: rgba(12, 112, 73, 0.1);
   --ds-warning: #8a5a00;
@@ -321,7 +271,6 @@
   --ds-field-inset: 0 0 #0000;
 
   --ds-rule: rgba(15, 17, 23, 0.05);
-  --ds-rule-fine: rgba(15, 17, 23, 0.03);
 
   --ds-edge: 0 0 0 1px var(--ds-border);
   --ds-raise: 0 0 0 1px var(--ds-border), 0 1px 2px rgba(15, 17, 23, 0.04);
@@ -334,9 +283,6 @@
   --ds-shadow-card-hover: var(--ds-raise-hi);
 
   --ds-glow-strong: rgba(98, 82, 245, 0.3);
-  --ds-mesh:
-    radial-gradient(40% 50% at 20% 0%, rgba(98, 82, 245, 0.08) 0%, transparent 64%),
-    radial-gradient(40% 44% at 86% 18%, rgba(59, 130, 246, 0.05) 0%, transparent 64%);
   --ds-seam: linear-gradient(90deg, transparent 0%, var(--ds-accent-soft) 50%, transparent 100%);
   --ds-accent-face: #6252f5;
   --ds-accent-face-hover: #5446e6;
@@ -345,16 +291,13 @@
   color-scheme: light;
 }
 
-/* Gray sits between the other two: a slate sheet with light's ink carried
-   over. The quiet inks are darker than light's because they still have to
-   clear 4.5:1 on surface-3, a deeper ground here than in light. */
+/* The quiet inks are darker than light's: they must still clear 4.5:1 on this deeper surface-3. */
 [data-theme='gray'] {
   --ds-bg: #e9eaee;
   --ds-bg-elevated: #f4f5f7;
   --ds-surface: #f4f5f7;
   --ds-surface-2: #e4e6ea;
   --ds-surface-3: #d8dbe1;
-  --ds-inset: #e9eaee;
   --ds-border: rgba(15, 17, 23, 0.11);
   --ds-border-strong: rgba(15, 17, 23, 0.19);
   --ds-border-input: rgba(15, 17, 23, 0.22);
@@ -391,7 +334,6 @@
   --ds-field-inset: 0 0 #0000;
 
   --ds-rule: rgba(15, 17, 23, 0.06);
-  --ds-rule-fine: rgba(15, 17, 23, 0.035);
 
   --ds-edge: 0 0 0 1px var(--ds-border);
   --ds-raise: 0 0 0 1px var(--ds-border), 0 1px 2px rgba(15, 17, 23, 0.05);
@@ -404,9 +346,6 @@
   --ds-shadow-card-hover: var(--ds-raise-hi);
 
   --ds-glow-strong: rgba(98, 82, 245, 0.28);
-  --ds-mesh:
-    radial-gradient(40% 50% at 20% 0%, rgba(98, 82, 245, 0.08) 0%, transparent 64%),
-    radial-gradient(40% 44% at 86% 18%, rgba(59, 130, 246, 0.05) 0%, transparent 64%);
   --ds-seam: linear-gradient(90deg, transparent 0%, var(--ds-accent-soft) 50%, transparent 100%);
   --ds-accent-face: #6252f5;
   --ds-accent-face-hover: #5446e6;
@@ -415,18 +354,8 @@
   color-scheme: light;
 }
 
-/* The grounds.
-
-   A page is a stack of full-bleed slabs, and a slab declares what it is rather
-   than inheriting it. `dark` is the graphite slab whatever the page setting;
-   `paper` is the light sheet on the same terms. `band` is the one that reads
-   the page: on a light page it is the contrasting graphite slab that gives the
-   rhythm its stripe, and on a dark page it stands down, because a band holding
-   its contrast every second section against an already-dark ground reads as
-   banding rather than as structure.
-
-   :not([data-theme='dark']) rather than [data-theme='light'], so a band is a
-   slab in the moment before the resolver has stamped a setting as well. */
+/* `band` is graphite on a light page and stands down on a dark one. :not(dark), not [light], so a
+   band is already a slab before a theme is set. */
 [data-ground='dark'],
 :root:not([data-theme='dark']) [data-ground='band'] {
   --ds-bg: #0e0f13;
@@ -434,7 +363,6 @@
   --ds-surface: #16171d;
   --ds-surface-2: #1d1e25;
   --ds-surface-3: #26272f;
-  --ds-inset: #121318;
   --ds-border: rgba(255, 255, 255, 0.08);
   --ds-border-strong: rgba(255, 255, 255, 0.14);
   --ds-border-input: rgba(255, 255, 255, 0.14);
@@ -471,7 +399,6 @@
   --ds-field-inset: 0 0 #0000;
 
   --ds-rule: rgba(255, 255, 255, 0.04);
-  --ds-rule-fine: rgba(255, 255, 255, 0.025);
 
   --ds-edge: 0 0 0 1px var(--ds-border);
   --ds-raise: 0 0 0 1px var(--ds-border), 0 1px 2px rgba(0, 0, 0, 0.24);
@@ -484,22 +411,17 @@
   --ds-shadow-card-hover: var(--ds-raise-hi);
 
   --ds-glow-strong: rgba(98, 82, 245, 0.45);
-  --ds-mesh:
-    radial-gradient(40% 50% at 20% 0%, rgba(98, 82, 245, 0.16) 0%, transparent 64%),
-    radial-gradient(40% 44% at 86% 18%, rgba(59, 130, 246, 0.08) 0%, transparent 64%);
   --ds-mark-invert: 1;
   color-scheme: dark;
 }
 
-/* Pins the paper sheet whatever the page setting - the surfaces standing for a
-   finished document rather than for a section of this one. */
+/* Stays white whatever the page setting: it stands for a finished document. */
 [data-ground='paper'] {
   --ds-bg: #ffffff;
   --ds-bg-elevated: #ffffff;
   --ds-surface: #f6f7f9;
   --ds-surface-2: #f1f2f5;
   --ds-surface-3: #e8e9ee;
-  --ds-inset: #f6f7f9;
   --ds-border: rgba(15, 17, 23, 0.09);
   --ds-border-strong: rgba(15, 17, 23, 0.16);
   --ds-border-input: rgba(15, 17, 23, 0.18);
@@ -515,7 +437,6 @@
   --ds-neutral: #5d6170;
   --ds-neutral-soft: rgba(15, 17, 23, 0.05);
   --ds-rule: rgba(15, 17, 23, 0.05);
-  --ds-rule-fine: rgba(15, 17, 23, 0.03);
   --ds-field-bg: #ffffff;
   --ds-field-inset: 0 0 #0000;
   --ds-mark-invert: 0;

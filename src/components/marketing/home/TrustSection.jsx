@@ -1,24 +1,13 @@
 import { Section } from '../Section'
 import Eyebrow from '../Eyebrow'
 import Reveal from '../../motion/Reveal'
-import { COMPLIANCE } from '../../../lib/copy/brand'
-import { TRUST_PILLARS } from '../../../lib/copy/content'
+import { COMPLIANCE } from '../../../constants/brand/BrandConstants'
+import { TRUST_PILLARS } from '../../../constants/marketing/MarketingContentConstants'
 import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
 
 /**
- * Where the desk stands.
- *
- * The statement holds the left column and the three things it rests on run down
- * the right as ruled rows, so the band is read across rather than down and the
- * pillars are supporting text rather than three more headings. Set as boxed
- * cards under a centred headline they read as a feature grid, which is the one
- * thing this section is not.
- *
- * Each pillar is one ruled row, and that row is the staggered item itself
- * rather than a grid nested inside one. A description list may hold a div
- * between itself and its terms, and only one: a term two divs down is no
- * longer a term of any list, which is what a reader on a screen reader is
- * handed and what the accessibility audit reports.
+ * Each row is the staggered item itself: a term nested two divs deep in a description list is no
+ * longer a term.
  */
 export default function TrustSection({ ground = 'band' }) {
   return (

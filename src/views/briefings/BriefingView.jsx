@@ -1,0 +1,150 @@
+import { useId, useState } from 'react'
+import { PencilLine, X } from 'lucide-react'
+import PageHeader from '../../components/ui/PageHeader'
+import DailyBriefing from '../../components/briefings/DailyBriefing'
+import { RuleLabel } from '../../components/ui/Figures'
+import DayStateBanner from '../../components/journals/DayStateBanner'
+import { useJournal } from '../../context/journals/JournalContext'
+import { useBriefing } from '../../hooks/briefings/useBriefing.js'
+
+// The plan editor opens above the briefing, because the sections are read against the plan.
+function PlanEditor({ plan, onSave, onClose }) {
+  const [focus, setFocus] = useState(plan?.focus ?? '')
+  const [notes, setNotes] = useState((plan?.notes ?? []).join('\n'))
+  const focusId = useId()
+  const notesId = useId()
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    onSave({
+      focus: focus.trim(),
+      notes: notes
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean),
+    })
+    onClose()
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="panel-static p-4" aria-label="Day plan">
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <RuleLabel as="h2">Day Plan</RuleLabel>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close the plan editor"
+          className="press focus-ring rounded-control p-1.5 text-text-muted transition-colors duration-200 ease-out [@media(hover:hover)]:hover:text-text"
+        >
+          <X className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className="space-y-4">
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={focusId} className="text-[13px] font-medium text-text">
+            Focus
+          </label>
+          <input
+            id={focusId}
+            value={focus}
+            onChange={(event) => setFocus(event.target.value)}
+            placeholder="Which setups are on the hunt list today"
+            autoFocus
+            className="field"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={notesId} className="text-[13px] font-medium text-text">
+            Notes, one per line
+          </label>
+          <textarea
+            id={notesId}
+            value={notes}
+            onChange={(event) => setNotes(event.target.value)}
+            rows={4}
+            className="field ds-scroll h-auto resize-y py-2.5"
+          />
+        </div>
+        <button type="submit" className="btn btn-primary press focus-ring h-10 min-h-0">
+          Save Plan
+        </button>
+      </div>
+    </form>
+  )
+}
+
+/**
+ * The briefing reads as a document: nine sections in one column, read once at the open, with
+ * the desk's state beside them.
+ */
+export default function BriefingView() {
+  const { dayState, todayPlan, savePlan } = useJournal()
+  const { briefing, loading, refreshing, refresh } = useBriefing({ dayState, plan: todayPlan })
+  const [editingPlan, setEditingPlan] = useState(false)
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Briefing"
+        subtitle="Nine sections, composed from live feeds at the morning and New York afternoon opens."
+      />
+
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="min-w-0 space-y-5">
+          {editingPlan ? (
+            <PlanEditor plan={todayPlan} onSave={savePlan} onClose={() => setEditingPlan(false)} />
+          ) : null}
+
+          <DailyBriefing
+            briefing={briefing}
+            loading={loading}
+            refreshing={refreshing}
+            onRefresh={refresh}
+            onEditPlan={() => setEditingPlan(true)}
+          />
+        </div>
+
+        {/* Today's rule status stays beside the briefing while the sections are read. */}
+        <aside className="space-y-5 xl:sticky xl:top-0">
+          <DayStateBanner />
+
+          <section className="panel-static overflow-hidden">
+            <header className="flex items-center gap-3 px-5 pb-2 pt-5">
+              <RuleLabel as="h2">Day Plan</RuleLabel>
+              <div className="min-w-2 flex-1" />
+              <button
+                type="button"
+                onClick={() => setEditingPlan(true)}
+                className="press focus-ring inline-flex items-center gap-1.5 rounded-control bg-surface-2 px-2.5 py-1.5 text-xs font-medium text-text-muted shadow-[var(--ds-edge)] transition-colors duration-200 ease-out [@media(hover:hover)]:hover:text-text"
+              >
+                <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
+                Edit
+              </button>
+            </header>
+            <div className="px-4 py-3.5">
+              {todayPlan?.focus ? (
+                <p className="text-[13px] leading-relaxed text-text">{todayPlan.focus}</p>
+              ) : (
+                <p className="text-[13px] text-text-faint">No focus set for today.</p>
+              )}
+              {todayPlan?.notes?.length ? (
+                <ul className="mt-3 space-y-1.5 border-t border-border pt-3">
+                  {todayPlan.notes.map((note) => (
+                    <li key={note} className="flex items-start gap-2 text-[13px] text-text-muted">
+                      <span
+                        className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[var(--ds-accent-fill)]"
+                        aria-hidden="true"
+                      />
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  )
+}

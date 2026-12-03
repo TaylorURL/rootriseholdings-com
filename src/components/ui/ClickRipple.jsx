@@ -1,12 +1,7 @@
 import { useEffect } from 'react'
 
-/**
- * The page's answer to a click, at the cursor. Press feedback on a control
- * answers for the control; this ring answers for the click itself, wherever it
- * lands. One fixed layer above everything, never taking a pointer event, with
- * each ring removing itself when its animation ends. Reduced-motion readers
- * get nothing, which is the point of asking.
- */
+// A ring at the cursor on every click. One fixed layer that ignores pointer events; each ring
+// removes itself when done. Off for reduced motion.
 export default function ClickRipple() {
   useEffect(() => {
     const layer = document.createElement('div')

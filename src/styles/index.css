@@ -1,9 +1,3 @@
-/* pre-emit critique: P5 H4 E4 S5 R5 V4 */
-/* macrostructure: ruled-band-stack */
-/* nav: n11-mega-menu */
-/* panel: mm2-two-column-split */
-/* footer: ft5-statement */
-
 @import './tokens.css';
 
 @tailwind base;
@@ -28,10 +22,8 @@
     scroll-padding-top: calc(var(--ds-chrome-height) + 1rem);
   }
 
-  /* Decorative overflow - hero glows, the signal field, the ghost type wall -
-     must not be able to open a horizontal scrollbar. `clip` rather than
-     `hidden`, which would make the element a scroll container and break
-     position: sticky inside it. */
+  /* Decorative overflow must not open a horizontal scrollbar. `clip`, not `hidden`: `hidden`
+     makes a scroll container and breaks position: sticky inside it. */
   html,
   body {
     overflow-x: clip;
@@ -47,8 +39,6 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* A heading breaks where the measure says, not where the viewport happens to
-     run out; a paragraph avoids leaving one word on the last line. */
   h1,
   h2,
   h3,
@@ -110,9 +100,8 @@
     background-color: var(--ds-field-bg);
   }
 
-  /* Chromium paints autofilled fields pale yellow from its own stylesheet,
-     which no background rule can reach. An inset shadow the size of the field
-     covers it, and the 5000s delay keeps it covered rather than fading back. */
+  /* Chromium paints autofill yellow where no background rule reaches: the inset shadow covers it
+     and the 5000s delay keeps it from fading back. */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
@@ -161,11 +150,8 @@
   }
 }
 
-/* The type scale. Every step declares size, leading, tracking and weight in one
-   place, because a headline that inherits three of the four from somewhere else
-   is a headline nobody can move. Leading compresses and tracking tightens as
-   the size climbs: at display size the default spacing of a paragraph reads as
-   a gap. */
+/* Each type step sets size, leading, tracking and weight together, so a heading moved anywhere
+   inherits none of them. */
 @layer components {
   .t-display {
     font-size: clamp(2.4rem, 5vw, 3.75rem);
@@ -226,9 +212,6 @@
     font-weight: 400;
   }
 
-  /* The line over a heading. Set the way a panel's label is set: the
-     body face at a small size, in sentence weight, one step quieter than the
-     heading it introduces. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -243,7 +226,7 @@
     color: var(--ds-accent);
   }
 
-  /* The page rail. Three widths, one gutter ramp, and nothing sets its own. */
+  /* Three widths and one gutter ramp; nothing sets its own. */
   .container-rail {
     margin-inline: auto;
     width: 100%;
@@ -280,12 +263,8 @@
     }
   }
 
-  /* Cards.
-
-     A border draws a cell, and four cells of unequal height read as a broken
-     table. A ring plus two soft shadows draws an object that sits on the page.
-     Both live in box-shadow, so the edge and the elevation move together and
-     neither costs a layout pass. */
+  /* A ring in box-shadow, not a border: cards of unequal height with borders read as a broken
+     table, and edge and elevation move together without a layout pass. */
   .card-lift {
     border-radius: var(--ds-r-card);
     background-color: var(--ds-surface);
@@ -309,11 +288,6 @@
     box-shadow: var(--ds-raise);
   }
 
-  .edge-ring {
-    border-radius: var(--ds-r-card);
-    box-shadow: var(--ds-edge);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .card-lift:hover,
     .panel:hover {
@@ -321,8 +295,7 @@
     }
   }
 
-  /* Buttons. Three tiers, told apart by how loud the ground under the label is
-     rather than by three different shapes. */
+  /* Button tiers differ by how loud the ground under the label is, never by shape. */
   .btn {
     display: inline-flex;
     min-height: 36px;
@@ -355,8 +328,6 @@
     opacity: 0.55;
   }
 
-  /* The two button grounds: a solid violet fill, and a hairline outline that
-     takes whatever tone it sits on. */
   .btn-primary {
     background-color: var(--ds-accent-fill);
     color: var(--ds-on-accent);
@@ -372,8 +343,7 @@
     color: var(--ds-text-muted);
   }
 
-  /* The violet fill on its own, for a compact control that sets its own size and
-     padding rather than taking the full button shape. */
+  /* The violet fill alone, for a compact control that sets its own size and padding. */
   .btn-accent {
     background-color: var(--ds-accent-fill);
     color: var(--ds-on-accent);
@@ -406,8 +376,8 @@
     }
   }
 
-  /* Chips: the small pressable tag, and the two static tints it shares a shape
-     with so a filter and a label never read as the same control. */
+  /* The static chip shares the shape but not the press styles, so a label never reads as a
+     filter. */
   .chip {
     display: inline-flex;
     min-height: 44px;
@@ -453,14 +423,7 @@
     box-shadow: 0 0 0 1px var(--ds-border-strong);
   }
 
-  .chip-accent {
-    background-color: var(--ds-accent-soft);
-    color: var(--ds-accent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ds-accent) 24%, transparent);
-  }
-
-  /* Fields. The focus state is a ring the field grows, not a colour it swaps,
-     so the control does not appear to change size when it takes focus. */
+  /* Focus grows a ring in box-shadow, so the field does not change size when it takes focus. */
   .field {
     width: 100%;
     height: var(--ds-field-height);
@@ -504,9 +467,8 @@
     }
   }
 
-  /* The ruled mesh. Cells are pulled a pixel up and left so each one's own top
-     and left border lands on its neighbour's, which draws a continuous table
-     rather than a grid of doubled lines - and the shell clips the overhang. */
+  /* Cells pull a pixel up and left so neighbouring borders overlap into single lines; the shell
+     clips the overhang. */
   .mesh-shell {
     overflow: hidden;
     border-radius: var(--ds-r-card);
@@ -523,11 +485,7 @@
     border-left: 1px solid var(--ds-border);
   }
 
-  /* The bar.
-
-     Two states and a transition between them: transparent while the page is at
-     the top, and a surfaced sheet with a hairline once it has moved. Both are
-     one element, so nothing reflows when the state flips. */
+  /* Transparent at the top, surfaced once scrolled: one element, so nothing reflows on the flip. */
   .nav-shell {
     width: 100%;
     border-bottom: 1px solid transparent;
@@ -605,9 +563,7 @@
     }
   }
 
-  /* The panel the bar opens is a surface, never a filter: it covers a page of
-     type with a page of type, and anything showing through puts the two on top
-     of each other at the moment a reader is choosing. */
+  /* Opaque, never blurred: the menu covers a page of type, and show-through would overlap the two. */
   .menu-sheet {
     background-color: var(--ds-bg-elevated);
     border-bottom: 1px solid var(--ds-border);
@@ -654,22 +610,11 @@
 }
 
 @layer utilities {
-  /* The blueprint grid. A hairline crosshatch laid under a section at 96px, and
-     under a panel at 48px, which is the texture that reads as drawn rather than
-     poured. Never takes a pointer event. */
   .grid-blueprint {
     background-image:
       linear-gradient(90deg, var(--ds-rule) 1px, transparent 1px),
       linear-gradient(var(--ds-rule) 1px, transparent 1px);
     background-size: 96px 96px;
-    pointer-events: none;
-  }
-
-  .grid-blueprint-fine {
-    background-image:
-      linear-gradient(90deg, var(--ds-rule-fine) 1px, transparent 1px),
-      linear-gradient(var(--ds-rule-fine) 1px, transparent 1px);
-    background-size: 48px 48px;
     pointer-events: none;
   }
 
@@ -717,10 +662,6 @@
     background: var(--ds-accent-face);
   }
 
-  .inset-face {
-    background: var(--ds-inset);
-  }
-
   .plate-face {
     background: var(--ds-plate-face);
   }
@@ -732,11 +673,6 @@
 
   .accent-glow-strong {
     background: radial-gradient(ellipse at center, var(--ds-glow-strong), transparent 70%);
-    pointer-events: none;
-  }
-
-  .bg-mesh {
-    background-image: var(--ds-mesh);
     pointer-events: none;
   }
 
@@ -830,17 +766,6 @@
     animation: ticker-scroll 48s linear infinite;
   }
 
-  /* Big quiet type used as texture. Never carries a string that has to be read;
-     the sentence it stands for is given to a screen reader separately. */
-  .type-ghost {
-    color: var(--ds-text-ghost);
-    font-size: clamp(2.4rem, 8.5vw, 6.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    font-weight: 600;
-    user-select: none;
-  }
-
   /* A section below the fold is not laid out until it is near the viewport; the
      reserved height keeps the scrollbar honest while it is skipped. */
   .section-defer {
@@ -848,10 +773,8 @@
     contain-intrinsic-size: auto 720px;
   }
 
-  /* The pulse says a surface is waiting, which is said in a cycle or two; past
-     that it is a box changing on screen for as long as the wait lasts, and the
-     hero's chart slot is a quarter of the first screen. It runs twice and
-     settles on the resting surface, which is where the cycle already ends. */
+  /* Pulses twice and rests: an endless pulse is a quarter of the first screen flickering for the
+     whole wait. */
   .skeleton {
     border-radius: var(--ds-r-tiny);
     animation: skeleton-pulse 1.6s ease-in-out 2;
@@ -866,19 +789,8 @@
     animation: content-enter 240ms var(--ds-ease-out) 300ms both;
   }
 
-  /* The masthead's lines rise in on the stylesheet rather than on a script, so
-     the first screen is readable as soon as the document is, and the rhythm is
-     the same one the scroll reveals below it keep. The settled state is what
-     the rule declares and the entry is animated away from it, so a reader who
-     has asked for less motion is left with the text rather than without it.
-
-     The rise opens just off transparent rather than at it. A browser records no
-     paint for a fully transparent element, and the opacity ramp that follows
-     runs on the compositor without drawing again, so a masthead starting at
-     zero is absent from what the page reports having painted until some later
-     draw happens to cover it - which on this page is the chart landing in the
-     card beside it, seconds after the words are on screen. Two percent is below
-     what an eye resolves and is still a paint. */
+  /* Rises in CSS, not script, so the first screen reads at once. Opacity stays 1: a transparent
+     start records no paint, and the masthead goes missing from the page's paint timing. */
   .hero-rise {
     opacity: 1;
     animation: hero-rise 500ms var(--ds-ease-out) both;
@@ -965,11 +877,6 @@
   .safe-b {
     padding-bottom: max(0px, env(safe-area-inset-bottom));
   }
-
-  .safe-x {
-    padding-left: max(0px, env(safe-area-inset-left));
-    padding-right: max(0px, env(safe-area-inset-right));
-  }
 }
 
 /* Keyframes sit outside every layer: a layer orders element rules, and an
@@ -1029,10 +936,8 @@
   }
 }
 
-/* Motion off. The looping decoration stops outright; everything else is clamped
-   rather than removed, because a blanket transition-duration of zero would take
-   the focus ring and the bar's own tone fade with it, and those report state
-   rather than decorate it. */
+/* Looping decoration stops; the rest is clamped, not zeroed, because the focus ring and the bar's
+   tone fade report state. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --ds-nav-duration: var(--ds-motion-off);

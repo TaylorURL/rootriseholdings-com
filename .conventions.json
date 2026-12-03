@@ -1,0 +1,10 @@
+{
+  "src": ["src", "lib", "api"],
+  "entry": ["src/main.jsx", "src/EntryServer.jsx", "src/App.jsx"],
+  "acronyms": ["SEO", "FAQ", "CTA", "SMC", "FX", "DXY", "OANDA", "LWC"],
+  "names": ["Trenton", "Trent", "Taylor"],
+  "keep": ["api"],
+  "keepWhy": {
+    "api": "Vercel serves each file under api/ at the URL its path spells. vercel.json calls /api/sweep from its cron and rewrites /data/calendar and /data/market to /api/calendar and /api/market. Only the four endpoint files stay here; their helpers live in lib/."
+  }
+}

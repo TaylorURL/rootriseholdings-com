@@ -1,11 +1,8 @@
 import { Moon, Sun, SunMoon } from 'lucide-react'
-import { useTheme } from '../../context/ThemeContext'
-import { cn } from '../../lib/cn'
+import { useTheme } from '../../context/themes/ThemeContext'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
-/**
- * The icon names the theme the next press lands on, so the control reads as
- * where it goes rather than where it is.
- */
+// The icon shows the theme the next press switches to.
 const NEXT = {
   dark: { icon: Sun, label: 'Switch to the light theme' },
   light: { icon: SunMoon, label: 'Switch to the gray theme' },
@@ -13,9 +10,8 @@ const NEXT = {
 }
 
 /**
- * Icon button that steps through the dark, light, and gray themes. Reads and
- * writes the global theme context, so the choice persists and applies across
- * every surface.
+ * Steps through the dark, light and gray themes, saved in the theme context.
+ *
  *
  * @param {object} props
  * @param {string} [props.className] - extra classes on the button

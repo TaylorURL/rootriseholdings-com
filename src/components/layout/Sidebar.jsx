@@ -1,12 +1,12 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { ArrowLeft, LogOut, Plus } from 'lucide-react'
-import { cn } from '../../lib/cn'
-import { NAV_GROUPS } from './navigation'
-import { useAuth } from '../../context/AuthContext'
-import { useJournal } from '../../context/JournalContext'
+import { cn } from '../../utils/styles/ClassNameUtility'
+import { NAV_GROUPS } from '../../constants/navigation/NavigationConstants'
+import { useAuth } from '../../context/auth/AuthContext'
+import { useJournal } from '../../context/journals/JournalContext'
 import BrandMark from '../marketing/BrandMark'
-import { COMPLIANCE } from '../../lib/copy/brand'
-import { RISK_RULES } from '../../data/riskRules'
+import { COMPLIANCE } from '../../constants/brand/BrandConstants'
+import { RISK_RULES } from '../../constants/risk/RiskRuleConstants'
 
 const ROW =
   'press focus-ring relative flex h-8 items-center gap-2.5 rounded-control px-2.5 text-[13px] font-medium transition-colors duration-150 ease-out'
@@ -15,15 +15,8 @@ const QUIET =
   'text-text-muted [@media(hover:hover)]:hover:bg-[var(--ds-neutral-soft)] [@media(hover:hover)]:hover:text-text'
 
 /**
- * The rail: a flat column ruled off the page.
- *
- * Destinations are grouped in the order a session uses them. The active one
- * takes a soft violet tint and a violet icon rather than a solid fill: eight
- * rows where one is a slab of colour reads as a row of buttons, and competes
- * with the one filled control the rail itself has.
- *
- * Under the destinations sits the desk's own figures - the two that decide
- * whether the day is still open - and the way into the journal.
+ * The active row gets a soft tint, not a solid fill, so it doesn't compete with the rail's one
+ * filled button.
  *
  * @param {object} props
  * @param {() => void} [props.onNavigate] - called after a nav action (closes the mobile drawer)

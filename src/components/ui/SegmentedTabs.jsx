@@ -1,13 +1,8 @@
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * A row of exclusive choices drawn as one control.
- *
- * Two jobs share the shape. A filter over a list is a set of tabs, and a
- * choice inside a form is a radio group: the same buttons, but what assistive
- * tech is told differs, and a form control announced as a tab strip is a
- * control a screen reader user cannot fill in. `kind` decides which contract
- * the row honours.
+ * A row of exclusive choices as one control. `kind` picks what screen readers are told: tabs
+ * for a list filter, a radio group for a form choice (a tab strip cannot be filled in).
  *
  * @param {object} props
  * @param {string[]} props.options

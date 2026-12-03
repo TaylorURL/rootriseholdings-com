@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { formatCurrency } from '../../lib/format'
+import { formatCurrency } from '../../utils/formatting/FormatUtility'
 import { ChartTooltipShell, TooltipRow } from './ChartTooltip'
 import {
   AXIS_TICK,
@@ -24,21 +24,11 @@ import {
   formatDayTick,
   formatUsdTick,
   niceTicks,
-} from './chartTheme'
+} from '../../constants/charts/ChartThemeConstants'
 
 /**
- * The equity curve.
- *
- * A balance line means one thing to the person reading it - am I up or down on
- * where I started - so the line takes the colour the balance has earned
- * against its starting point, the start is ruled across the plot and labelled,
- * and the latest balance is marked at the end of the line. The dollar axis is
- * always drawn, because a curve without a scale is a shape rather than a
- * reading.
- *
- * The tooltip carries the same comparison in words, because a reader hovering a
- * point in the middle of a long curve cannot see the first point to subtract it
- * from.
+ * The line is colored by whether the balance is above or below the start. The tooltip states the
+ * change from the start, since the first point may be off screen.
  *
  * @param {object} props
  * @param {Array<{date:string, equity:number}>} props.data

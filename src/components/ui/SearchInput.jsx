@@ -1,13 +1,10 @@
 import { useId } from 'react'
 import { Search } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * The search field.
- *
- * The label is hidden rather than absent: the placeholder it would otherwise
- * lean on disappears the moment somebody types, which leaves the field
- * unnamed exactly when a reader is trying to remember what it filters.
+ * The search field. Its label is visually hidden, not missing: the placeholder vanishes once
+ * someone types, which would leave the field unnamed.
  *
  * @param {object} props
  * @param {string} props.value

@@ -4,8 +4,8 @@ import {
   EASE_OUT,
   REVEAL_VIEWPORT,
   staggerParentWith,
-  useSafeReducedMotion,
-} from '../../lib/marketingMotion'
+} from '../../utils/motion/MarketingMotionUtility'
+import { useSafeReducedMotion } from '../../hooks/motion/useSafeReducedMotion'
 
 /**
  * @param {object} props

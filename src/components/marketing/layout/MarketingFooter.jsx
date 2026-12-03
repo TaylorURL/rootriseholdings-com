@@ -8,31 +8,18 @@ import {
   FOOTER_STATEMENT,
   LEGAL_LINKS,
   PRODUCT,
-} from '../../../lib/copy/brand'
-import { ctParts } from '../../../lib/time'
+} from '../../../constants/brand/BrandConstants'
+import { ctParts } from '../../../utils/time/DeskTimeUtility'
 import Reveal from '../../motion/Reveal'
 
 const LINK_CLASS =
   'focus-ring rounded-sm text-[13px] text-text-muted transition-colors duration-200 ease-out [@media(hover:hover)]:hover:text-text'
 
-/**
- * The footer is the last slab in the stack rather than a separate piece of
- * chrome: same dark ground, same blueprint grid, same accent hairline opening
- * it. One sentence carries it at display size, and everything a reader might
- * actually click sits small underneath.
- */
+// The footer matches the sections above it (dark ground, grid, accent line): one big sentence,
+// with the links small underneath.
 export default function MarketingFooter({ children }) {
-  // Read off the desk's clock rather than the reader's. A visitor east of
-  // Central turns the year over hours before the desk does, and the line
-  // underneath a notice of ownership is the wrong place to be a few hours
-  // ahead of the company it names.
-  //
-  // The year is held back until after mount, so the value the server wrote at
-  // build time and the value the client renders at hydration always agree.
-  // Otherwise a page built one side of the CT year rollover and loaded the
-  // other side would hand React a text mismatch (error #425) and drop the
-  // enclosing Suspense boundary into client rendering (error #422), which is
-  // the same shape `useSafeReducedMotion` closes on the reveal primitives.
+  // The year follows the desk's Central Time clock, not the visitor's. It is held back until
+  // after mount, so the prerendered and hydrated text match across the CT new year (React #425).
   const year = useSafeYear()
 
   return (
@@ -73,8 +60,7 @@ export default function MarketingFooter({ children }) {
                 {link.label}
               </Link>
             ))}
-            {/* The charting engine's licence, paid here rather than with its
-                mark drawn across every chart on the site. */}
+            {/* The chart library's required credit, shown here instead of a logo on every chart. */}
             <a
               href={CHART_CREDIT.href}
               target="_blank"
@@ -93,12 +79,8 @@ export default function MarketingFooter({ children }) {
   )
 }
 
-/**
- * The desk's current year, null on both sides of hydration and the real value
- * after mount. The initial null keeps server and client rendering identical so
- * React never sees the year mismatch that would take the enclosing Suspense
- * boundary down when the request and the mount straddle midnight in CT.
- */
+// The desk's current year: null on the server and on the first browser render, then the real
+// value after mount, so hydration never sees a mismatch.
 function useSafeYear() {
   const [year, setYear] = useState(null)
   useEffect(() => setYear(ctParts(new Date()).year), [])

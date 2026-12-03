@@ -5,8 +5,8 @@ import MarketingFooter from './MarketingFooter'
 import SkipLink from '../../layout/SkipLink'
 import RoutePending from '../../layout/RoutePending'
 import SplitRail from '@taylorurl/split-rail'
-import { useTheme } from '../../../context/ThemeContext'
-import { useRouteFocus } from '../../../lib/routing/useRouteFocus'
+import { useTheme } from '../../../context/themes/ThemeContext'
+import { useRouteFocus } from '../../../hooks/routes/useRouteFocus'
 
 /** Scroll to the top on route change, or to the section a #hash names. */
 function useScrollOnNavigate() {
@@ -24,13 +24,8 @@ function useScrollOnNavigate() {
 }
 
 /**
- * Public marketing shell: the site nav and footer around whichever marketing
- * page is routed, painted in the theme the reader has kept.
- *
- * The chrome is fixed, and the strip above the bar is the part of it that has
- * to hold its own space in flow - the bar itself rides transparent over each
- * page's navy masthead, which is why the offset here is the strip's height and
- * not the whole header's.
+ * The public site's frame: nav and footer around the current page, in the saved theme. Only the
+ * strip above the nav takes space; the nav floats over each page's navy masthead.
  */
 export default function MarketingLayout() {
   const { shellTheme } = useTheme()

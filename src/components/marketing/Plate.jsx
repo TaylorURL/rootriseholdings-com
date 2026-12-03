@@ -1,15 +1,8 @@
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * The drawn art. Three plates on one 400x280 viewBox, sharing a ground and one
- * ink set, kept as files under public/art so they stay out of the bundle and
- * cache on their own.
- *
- * The ground is the image element's rather than the drawing's, so a plate is
- * transparent behind its ink and the face under it is one the page can change.
- * Each is sized off the column it lands in rather than pinned to a height - a
- * plate matched to the height of a heading beside it reads as a mark above
- * that heading and the eye skips it.
+ * Served from public/art, outside the bundle, so they cache on their own. Each is transparent
+ * behind its lines so the page sets the background.
  */
 const PLATES = {
   structure: {

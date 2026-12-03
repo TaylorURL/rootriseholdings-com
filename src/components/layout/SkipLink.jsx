@@ -1,7 +1,6 @@
 /**
- * First stop in the tab order, so a keyboard reader reaches the page's content
- * without walking the navigation on every route. Off-screen until it takes
- * focus, then it sits over the header where it can be read and pressed.
+ * First in the tab order, so a keyboard reader can skip the navigation. Off-screen until it
+ * takes focus.
  *
  * @param {object} props
  * @param {string} [props.targetId] - id of the main region it jumps to

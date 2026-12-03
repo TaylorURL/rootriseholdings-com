@@ -1,32 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createChart } from 'lightweight-charts'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
-import { cn } from '../../lib/cn'
-import { useInstrumentQuote } from '../../lib/marketData/instrumentQuotes.js'
-import { formatInstrumentPrice } from '../../lib/format'
-import { useTheme } from '../../context/ThemeContext'
-import { chartOptions, resolveTokens } from './lwcTheme'
-import { followChartWidth } from './chartWidth'
-import { formatCt } from '../../lib/time.js'
+import { cn } from '../../utils/styles/ClassNameUtility'
+import { useInstrumentQuote } from '../../hooks/markets/useInstrumentQuotes.js'
+import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility'
+import { useTheme } from '../../context/themes/ThemeContext'
+import { chartOptions, resolveTokens } from '../../utils/charts/LWCThemeUtility'
+import { followChartWidth } from '../../utils/charts/ChartWidthUtility'
+import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 
 /**
- * An instrument's current session, with its price above it.
- *
- * This is the chart that appears most often on the site - the hero, the four
- * cards under it, and the markets rail - and until now it was an area with no
- * axis, no crosshair and no readout: a shape that told a reader the line went
- * up without letting them ask by how much, or when. A sparkline is a reasonable
- * thing to put in a table row and an unreasonable thing to give a third of the
- * first screen to.
- *
- * So the plot carries a time axis, a price axis and a crosshair at full size,
- * and drops to the bare shape only where it is genuinely a thumbnail. Both come
- * off the same engine the candle chart uses, which is what makes them behave
- * the same way under a finger.
- *
- * The series is still the intraday bars travelling on the shared quote, so this
- * opens no request of its own and every instance on a page moves together off
- * one read.
+ * An instrument's session chart. It uses the intraday bars from the shared quote, so it makes no
+ * request of its own.
  *
  * @param {object} props
  * @param {string} props.symbol - instrument symbol, e.g. 'XAUUSD'
@@ -67,7 +52,7 @@ export default function LivePairChart({ symbol, height = 220, compact = false, c
     const tokens = resolveTokens(element)
     const chart = createChart(element, {
       ...chartOptions(tokens, {
-        // A thumbnail has no room for furniture, so it keeps the shape alone.
+        // A thumbnail has no room for axes.
         timeAxis: !compact,
         priceAxis: !compact,
         grid: !compact,
@@ -84,9 +69,7 @@ export default function LivePairChart({ symbol, height = 220, compact = false, c
       crosshairMarkerRadius: 3,
     })
 
-    // Read off the viewport rather than off the holder: writing a width back
-    // into the engine from inside the holder's own size callback is what put
-    // the browser's observation pass into a loop it could not settle.
+    // Width comes from the window, not the holder's own resize callback, which looped.
     const stopWidth = followChartWidth(element, (width) => chart.applyOptions({ width }))
 
     if (!compact) {
@@ -102,7 +85,7 @@ export default function LivePairChart({ symbol, height = 220, compact = false, c
       chartRef.current = null
       areaRef.current = null
     }
-    // Built once; height and colour are applied below rather than rebuilt.
+    // Built once; height and color are applied in later effects.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [compact])
 
@@ -110,8 +93,7 @@ export default function LivePairChart({ symbol, height = 220, compact = false, c
     chartRef.current?.applyOptions({ height })
   }, [height])
 
-  // Direction and theme both repaint the same way: the line takes the colour
-  // the session's direction earns, and the fill fades it out underneath.
+  // The line takes the session's up or down color, and the fill fades out under it.
   useEffect(() => {
     const area = areaRef.current
     const element = holder.current

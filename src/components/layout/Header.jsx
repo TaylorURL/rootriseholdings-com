@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu } from 'lucide-react'
-import { NAV_GROUPS, titleForPath } from './navigation'
+import { NAV_GROUPS, titleForPath } from '../../constants/navigation/NavigationConstants'
 import ThemeToggle from '../ui/ThemeToggle'
-import { DESK_TIME_ZONE, sessionForMoment } from '../../lib/time.js'
-import { cn } from '../../lib/cn'
+import { DESK_TIME_ZONE, sessionForMoment } from '../../utils/time/DeskTimeUtility.js'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 function useClock() {
   const [now, setNow] = useState(() => new Date())
@@ -22,11 +22,8 @@ function groupForPath(pathname) {
 }
 
 /**
- * The terminal's bar: a flat strip ruled off the page, carrying where you are,
- * the desk's clock, and the controls that are the same on every route.
- *
- * The clock is the state of the desk rather than the state of the page - which
- * session is open and what the time is in the desk's own zone.
+ * The desk's top bar: the current page, the desk clock (the open session and the time in the
+ * desk's zone) and the controls shared by every page.
  *
  * @param {object} props
  * @param {() => void} props.onOpenDrawer
@@ -78,9 +75,7 @@ export default function Header({ onOpenDrawer }) {
 
       <ThemeToggle />
 
-      {/* The tile reads as the account, so it goes there: a mark in the bar's
-          last slot that answers nothing is a control a reader tries once and
-          learns not to trust. */}
+      {/* The logo tile links to the account page, so the last slot in the bar does something. */}
       <Link
         to="/app/account"
         aria-label="Account"

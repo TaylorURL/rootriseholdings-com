@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { RULE_LABEL } from './Figures'
-import { cn } from '../../lib/cn'
-import { EASE_OUT } from '../../lib/marketingMotion'
+import { cn } from '../../utils/styles/ClassNameUtility'
+import { EASE_OUT } from '../../utils/motion/MarketingMotionUtility'
 
 const ALIGN_CLASSES = {
   left: 'text-left',
@@ -9,9 +9,8 @@ const ALIGN_CLASSES = {
   center: 'text-center',
 }
 
-/* A flat per-row delay is fine over ten rows and absurd over two hundred: at
-   30ms each the last row of a full journal arrives six seconds after the first.
-   The delay decays instead, so a long table still opens as one movement. */
+/* Each row's entrance delay shrinks down the table, so a 200-row journal still opens as one
+   movement instead of taking six seconds. */
 const BASE_ROW_DELAY = 0.03
 const MIN_ROW_DELAY = 0.006
 const DELAY_DECAY = 0.88
@@ -32,16 +31,8 @@ function rowDelay(index) {
  */
 
 /**
- * The shared data grid.
- *
- * The head sticks, because from the second screen of a long table every column
- * is otherwise unlabelled. Rows answer the pointer through their cells rather
- * than through the row: a cell background paints over a row background, so a
- * row-level hover half-applies wherever a cell carries a tint of its own.
- *
- * Tabular figures follow the `numeric` flag rather than the alignment, because
- * where a column sits and whether it holds numbers a reader compares down it
- * are two different decisions - a timestamp reads left and still has to line up.
+ * Hover is painted on cells, not the row, because a tinted cell would cover a row highlight.
+ * Tabular figures follow `numeric`, not alignment: a left-aligned time still needs to line up.
  *
  * @param {object} props
  * @param {TableColumn[]} props.columns

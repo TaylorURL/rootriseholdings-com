@@ -6,13 +6,12 @@ import {
   blurUp,
   revealVariants,
   scaleIn,
-  useSafeReducedMotion,
-} from '../../lib/marketingMotion'
+} from '../../utils/motion/MarketingMotionUtility'
+import { useSafeReducedMotion } from '../../hooks/motion/useSafeReducedMotion'
 
 /**
- * Fades and lifts its children into view as they are scrolled to, animating
- * transform, opacity and filter alone. Under prefers-reduced-motion the travel,
- * scale and blur collapse to a fade, so the content still arrives.
+ * Under reduced motion the travel, scale and blur collapse to a fade, so the content still
+ * arrives.
  *
  * @param {object} props
  * @param {React.ReactNode} props.children
