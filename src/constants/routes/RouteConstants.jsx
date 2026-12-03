@@ -7,7 +7,7 @@ import { lazyRoute } from '../../services/routes/LazyRouteService.jsx'
  * visit fetches it alongside the entry rather than after it.
  */
 export const HomePage = lazyRoute(() => import('../../views/marketing/HomeView'))
-export const LoginPage = lazyRoute(() => import('../../pages/marketing/LoginPage'))
+export const LoginPage = lazyRoute(() => import('../../views/marketing/LoginView'))
 export const PrivacyPage = lazyRoute(() =>
   import('../../views/marketing/LegalView').then((m) => ({ default: m.PrivacyPage }))
 )
