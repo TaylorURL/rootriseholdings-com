@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import { titleForPath } from '../layout/navigation'
+import { titleForPath } from '../../constants/navigation/NavigationConstants'
 import { cn } from '../../lib/cn'
 
 /**

@@ -1,7 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { ArrowLeft, LogOut, Plus } from 'lucide-react'
 import { cn } from '../../lib/cn'
-import { NAV_GROUPS } from './navigation'
+import { NAV_GROUPS } from '../../constants/navigation/NavigationConstants'
 import { useAuth } from '../../context/AuthContext'
 import { useJournal } from '../../context/JournalContext'
 import BrandMark from '../marketing/BrandMark'
