@@ -1,7 +1,6 @@
 /**
- * The sweep, run by the Vercel cron so every device sees one record and setups are found with
- * no tab open. Safe to run twice: publishing skips standing fingerprints and scoring only moves
- * forward. A pass that reads nothing, or cannot notify, answers 503; every pass writes a heartbeat.
+ * Run by the Vercel cron so setups are found with no tab open. Safe to run twice: publishing
+ * skips standing fingerprints. A pass that reads nothing or cannot notify answers 503.
  */
 
 import { sweep } from '../src/utils/signals/SignalEngineUtility.js'

@@ -1,8 +1,6 @@
 /**
- * Serves /data/market from this origin, trying OANDA (when a token is set), the public
- * chart feed (metals rebased to spot), a stored copy, then a second keyless venue.
+ * Serves /data/market from OANDA, the public chart feed, a stored copy, then a second venue.
  * A function, not a rewrite: the public feed refuses requests without a browser user-agent.
- * An unknown ticker answers 404; a known one no upstream could price says so in `error`.
  */
 
 import {
@@ -305,7 +303,6 @@ function note(symbol, params, tier, tried) {
   )
 }
 
-/** Marks the served payload with which tier answered it. */
 function tagPayload(payload, tier) {
   const result = payload?.chart?.result?.[0]
   if (!result) return payload
