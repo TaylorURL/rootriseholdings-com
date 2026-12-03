@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { CHART_CREDIT } from '../constants/brand/BrandConstants'
+import { CHART_CREDIT } from '../../constants/brand/BrandConstants'
 import {
   ChevronDown,
   ChevronUp,
@@ -12,21 +12,21 @@ import {
   Undo2,
   Upload,
 } from 'lucide-react'
-import PageHeader from '../components/ui/PageHeader'
-import Card from '../components/ui/Card'
-import Badge from '../components/ui/Badge'
-import { RuleLabel } from '../components/ui/Figures'
-import Select from '../components/ui/Select'
-import { useJournal } from '../context/journals/JournalContext'
-import { useAuth } from '../context/auth/AuthContext'
-import { RISK_RULES_DESCRIPTIONS } from '../constants/risk/RiskRuleConstants'
-import { INSTRUMENTS, TRADED_INSTRUMENTS } from '../constants/instruments/InstrumentConstants'
-import { closedTrades } from '../utils/journals/JournalStatsUtility.js'
-import { parseJournal, serializeJournal } from '../services/journals/JournalStoreService.js'
-import { formatCurrency } from '../utils/formatting/FormatUtility'
-import { ctDateKey, formatCt } from '../utils/time/DeskTimeUtility.js'
-import { useInstrumentQuotes } from '../hooks/markets/useInstrumentQuotes.js'
-import { cn } from '../utils/styles/ClassNameUtility'
+import PageHeader from '../../components/ui/PageHeader'
+import Card from '../../components/ui/Card'
+import Badge from '../../components/ui/Badge'
+import { RuleLabel } from '../../components/ui/Figures'
+import Select from '../../components/ui/Select'
+import { useJournal } from '../../context/journals/JournalContext'
+import { useAuth } from '../../context/auth/AuthContext'
+import { RISK_RULES_DESCRIPTIONS } from '../../constants/risk/RiskRuleConstants'
+import { INSTRUMENTS, TRADED_INSTRUMENTS } from '../../constants/instruments/InstrumentConstants'
+import { closedTrades } from '../../utils/journals/JournalStatsUtility.js'
+import { parseJournal, serializeJournal } from '../../services/journals/JournalStoreService.js'
+import { formatCurrency } from '../../utils/formatting/FormatUtility'
+import { ctDateKey, formatCt } from '../../utils/time/DeskTimeUtility.js'
+import { useInstrumentQuotes } from '../../hooks/markets/useInstrumentQuotes.js'
+import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
  * Labelled field wrapper. The label is bound with htmlFor rather than by
