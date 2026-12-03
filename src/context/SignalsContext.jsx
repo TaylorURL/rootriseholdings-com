@@ -3,7 +3,7 @@ import { PUBLISHED_INSTRUMENTS, readInstrument } from '../utils/signals/SignalEn
 import { SETTLED, signalStats } from '../models/signals/Signal.js'
 import { fetchLastSweep, fetchSignals } from '../services/signals/SignalRemoteService.js'
 import { describeFeedFailure } from '../services/markets/ChartFeedService.js'
-import { loadPreferences, savePreferences } from '../lib/signals/store.js'
+import { loadPreferences, savePreferences } from '../services/signals/SignalPreferenceService.js'
 import {
   describeSignal,
   notificationState,
