@@ -1,7 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { FOLD_TO_4H, foldCandles, toCandles } from '../src/services/markets/ChartFeedService.js'
-import { oandaInstrumentFor, oandaQuery, toChartPayload } from '../src/lib/marketData/oanda.js'
+import {
+  oandaInstrumentFor,
+  oandaQuery,
+  toChartPayload,
+} from '../src/utils/markets/OANDAUtility.js'
 import { normalizeCalendar } from '../src/services/markets/CalendarService.js'
 import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../src/lib/time.js'
 import { sessionForCtMinutes } from '../src/constants/risk/RiskRuleConstants.js'

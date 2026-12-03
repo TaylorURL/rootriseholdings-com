@@ -30,7 +30,11 @@
  * with nothing to say must never again be the same sentence.
  */
 
-import { oandaInstrumentFor, oandaQuery, toChartPayload } from '../src/lib/marketData/oanda.js'
+import {
+  oandaInstrumentFor,
+  oandaQuery,
+  toChartPayload,
+} from '../src/utils/markets/OANDAUtility.js'
 import { readSpotMetal, rebaseToSpot } from '../lib/services/quotes/SpotMetalService.js'
 import {
   FALLBACK_SYMBOLS,
