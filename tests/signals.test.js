@@ -14,7 +14,7 @@ import {
   scoreAgainstRead,
   sweep,
 } from '../src/lib/signals/engine.js'
-import { clearCandleCache } from '../src/lib/marketData/candles.js'
+import { clearCandleCache } from '../src/services/markets/CandleService.js'
 
 /**
  * A structure read that clears every gate, in the shape analyzeStructure
