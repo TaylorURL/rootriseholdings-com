@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { FOLD_TO_4H, foldCandles, toCandles } from '../src/lib/marketData/chartFeed.js'
+import { FOLD_TO_4H, foldCandles, toCandles } from '../src/services/markets/ChartFeedService.js'
 import { oandaInstrumentFor, oandaQuery, toChartPayload } from '../src/lib/marketData/oanda.js'
 import { normalizeCalendar } from '../src/services/markets/CalendarService.js'
 import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../src/lib/time.js'

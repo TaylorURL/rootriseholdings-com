@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { PUBLISHED_INSTRUMENTS, readInstrument } from '../lib/signals/engine.js'
 import { SETTLED, signalStats } from '../lib/signals/model.js'
 import { fetchLastSweep, fetchSignals } from '../lib/signals/remote.js'
-import { describeFeedFailure } from '../lib/marketData/chartFeed.js'
+import { describeFeedFailure } from '../services/markets/ChartFeedService.js'
 import { loadPreferences, savePreferences } from '../lib/signals/store.js'
 import {
   describeSignal,

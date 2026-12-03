@@ -84,7 +84,7 @@ async function poll() {
     // The feed client travels with the first read rather than with the module
     // that declares the stream, so a page that never opens the stream never
     // fetches it.
-    const { fetchQuote } = await import('./chartFeed.js')
+    const { fetchQuote } = await import('../../services/markets/ChartFeedService.js')
     const settled = await Promise.all(INSTRUMENTS.map((meta) => readQuote(fetchQuote, meta)))
     const quotes = settled.filter(Boolean)
     publish({

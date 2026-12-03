@@ -1,4 +1,4 @@
-import { fetchSeries } from '../../lib/marketData/chartFeed.js'
+import { fetchSeries } from './ChartFeedService.js'
 
 /**
  * Candle history for the structure engine.

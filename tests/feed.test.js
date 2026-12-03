@@ -6,7 +6,7 @@ import {
   describeFeedFailure,
   fetchChart,
   setFeedOrigin,
-} from '../src/lib/marketData/chartFeed.js'
+} from '../src/services/markets/ChartFeedService.js'
 
 /**
  * The feed's two answers, and the reader that has to tell them apart.

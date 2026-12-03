@@ -1,6 +1,6 @@
 import { SWEPT_INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
 import { fetchCandles } from '../../services/markets/CandleService.js'
-import { FEED_REASONS } from '../marketData/chartFeed.js'
+import { FEED_REASONS } from '../../services/markets/ChartFeedService.js'
 import { analyzeStructure } from '../smc/structure.js'
 import { presetFor } from '../smc/presets.js'
 import { alignmentOf } from '../smc/score.js'

@@ -7,7 +7,7 @@ import {
   readFallbackQuotes,
   toQuotePayload,
 } from '../lib/services/quotes/QuoteFallbackService.js'
-import { fetchQuote, toCandles } from '../src/lib/marketData/chartFeed.js'
+import { fetchQuote, toCandles } from '../src/services/markets/ChartFeedService.js'
 
 const row = (overrides = {}) => ({
   symbol: 'XAU=',

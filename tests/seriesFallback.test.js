@@ -9,7 +9,7 @@ import {
   tradeTimeToEpoch,
 } from '../lib/services/quotes/SeriesFallbackService.js'
 import { FALLBACK_SYMBOLS } from '../lib/services/quotes/QuoteFallbackService.js'
-import { fetchQuote, toCandles } from '../src/lib/marketData/chartFeed.js'
+import { fetchQuote, toCandles } from '../src/services/markets/ChartFeedService.js'
 
 const bar = (tradeTime, close, overrides = {}) => ({
   tradeTime,
