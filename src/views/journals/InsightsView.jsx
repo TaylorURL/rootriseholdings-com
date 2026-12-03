@@ -25,7 +25,7 @@ import {
   ArrowRight,
   OctagonAlert,
 } from 'lucide-react'
-import ChartInView from '../components/charts/ChartInViewport'
+import ChartInView from '../../components/charts/ChartInViewport'
 import {
   AXIS_TICK,
   GAIN,
@@ -36,26 +36,31 @@ import {
   formatDayTick,
   formatUsdTick,
   niceTicks,
-} from '../constants/charts/ChartThemeConstants'
-import PageHeader from '../components/ui/PageHeader'
-import Card from '../components/ui/Card'
-import { Figure, FigureRow, RuleLabel, RULE_LABEL } from '../components/ui/Figures'
-import Badge from '../components/ui/Badge'
-import { ChartTooltipShell, TooltipRow } from '../components/charts/ChartTooltip'
-import { useJournal } from '../context/journals/JournalContext'
-import { SETUP_TYPES, SESSIONS } from '../constants/risk/RiskRuleConstants'
-import { INSTRUMENT_META, INSTRUMENTS } from '../constants/instruments/InstrumentConstants'
+} from '../../constants/charts/ChartThemeConstants'
+import PageHeader from '../../components/ui/PageHeader'
+import Card from '../../components/ui/Card'
+import { Figure, FigureRow, RuleLabel, RULE_LABEL } from '../../components/ui/Figures'
+import Badge from '../../components/ui/Badge'
+import { ChartTooltipShell, TooltipRow } from '../../components/charts/ChartTooltip'
+import { useJournal } from '../../context/journals/JournalContext'
+import { SETUP_TYPES, SESSIONS } from '../../constants/risk/RiskRuleConstants'
+import { INSTRUMENT_META, INSTRUMENTS } from '../../constants/instruments/InstrumentConstants'
 import {
   closedTrades,
   summarize,
   breakdownBy,
   dailyPnl,
   streaks,
-} from '../utils/journals/JournalStatsUtility.js'
-import { evaluatePropFirm } from '../utils/journals/PropFirmUtility.js'
-import { cn } from '../utils/styles/ClassNameUtility'
-import { formatCt } from '../utils/time/DeskTimeUtility.js'
-import { formatCurrency, formatR, signedColor, NO_VALUE } from '../utils/formatting/FormatUtility'
+} from '../../utils/journals/JournalStatsUtility.js'
+import { evaluatePropFirm } from '../../utils/journals/PropFirmUtility.js'
+import { cn } from '../../utils/styles/ClassNameUtility'
+import { formatCt } from '../../utils/time/DeskTimeUtility.js'
+import {
+  formatCurrency,
+  formatR,
+  signedColor,
+  NO_VALUE,
+} from '../../utils/formatting/FormatUtility'
 
 function DailyTooltip({ active, payload }) {
   if (!active || !payload?.length) return null
