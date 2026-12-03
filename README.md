@@ -6,8 +6,6 @@ A trading desk's journal, signal record and daily market briefing, behind a publ
 
 [rootriseholdings.com](https://www.rootriseholdings.com)
 
-<img src="https://img.shields.io/badge/version-2026.47.0-8b5cf6?style=for-the-badge" alt="Version 2026.47.0" />
-
 Root & Rise is a private desk trading gold, NAS100, US30 and SP500 with Smart Money Concepts. It doesn't manage outside money or sell signals. The home page explains the method. The desk's tools are at `/app`, behind sign-in.
 
 The main tool is a trade journal that enforces the desk's risk rules at entry. It refuses a trade over 1% risk, locks the day after a 0.5% loss or two losses in a row, and marks anything under 2R as off-book. Those numbers live in `src/data/riskRules.js`, which drives both the gate and the copy explaining it. Around it are a signal record, morning and afternoon briefings from live data, charts, stats by setup and session, prop-firm challenge tracking, and a demo account that plays the signal record forward as a balance.
