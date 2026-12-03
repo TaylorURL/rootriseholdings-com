@@ -1,11 +1,11 @@
 import { SWEPT_INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
 import { fetchCandles } from '../../services/markets/CandleService.js'
 import { FEED_REASONS } from '../../services/markets/ChartFeedService.js'
-import { analyzeStructure } from '../smc/structure.js'
-import { presetFor } from '../smc/presets.js'
-import { alignmentOf } from '../smc/score.js'
-import { deriveTradeCall } from '../smc/signal.js'
-import { createSignal, resolveSignal, SETTLED, signalFingerprint } from './model.js'
+import { analyzeStructure } from '../../lib/smc/structure.js'
+import { presetFor } from '../../lib/smc/presets.js'
+import { alignmentOf } from '../../lib/smc/score.js'
+import { deriveTradeCall } from '../../lib/smc/signal.js'
+import { createSignal, resolveSignal, SETTLED, signalFingerprint } from '../../lib/signals/model.js'
 
 /**
  * The pass that turns structure into a published record.

@@ -10,7 +10,7 @@ import TradeCallCard from '../components/signals/TradeCallCard'
 import StandingCalls from '../components/signals/StandingCalls'
 import { Skeleton, SkeletonRegion } from '../components/ui/Skeleton'
 import { useSignals } from '../context/SignalsContext'
-import { PUBLISHED_INSTRUMENTS } from '../lib/signals/engine.js'
+import { PUBLISHED_INSTRUMENTS } from '../utils/signals/SignalEngineUtility.js'
 import { SETTLED } from '../lib/signals/model.js'
 import { requestNotificationAccess } from '../services/alerts/NotifyService.js'
 import {

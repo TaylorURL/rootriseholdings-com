@@ -13,7 +13,7 @@ import {
   readInstrument,
   scoreAgainstRead,
   sweep,
-} from '../src/lib/signals/engine.js'
+} from '../src/utils/signals/SignalEngineUtility.js'
 import { clearCandleCache } from '../src/services/markets/CandleService.js'
 
 /**

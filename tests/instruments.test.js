@@ -12,7 +12,7 @@ import {
 } from '../src/constants/instruments/InstrumentConstants.js'
 import { oandaInstrumentFor } from '../src/utils/markets/OANDAUtility.js'
 import { FALLBACK_SYMBOLS, VENUE_NAMES } from '../lib/services/quotes/QuoteFallbackService.js'
-import { PUBLISHED_INSTRUMENTS } from '../src/lib/signals/engine.js'
+import { PUBLISHED_INSTRUMENTS } from '../src/utils/signals/SignalEngineUtility.js'
 import { formatInstrumentPrice } from '../src/utils/formatting/FormatUtility.js'
 
 const NO_FALLBACK = new Set()

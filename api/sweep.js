@@ -31,7 +31,7 @@
  * it gave.
  */
 
-import { sweep } from '../src/lib/signals/engine.js'
+import { sweep } from '../src/utils/signals/SignalEngineUtility.js'
 import { setFeedOrigin } from '../src/services/markets/ChartFeedService.js'
 import { clearCandleCache } from '../src/services/markets/CandleService.js'
 import { ORIGIN } from '../src/constants/routes/RouteMetaConstants.js'

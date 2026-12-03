@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { PUBLISHED_INSTRUMENTS, readInstrument } from '../lib/signals/engine.js'
+import { PUBLISHED_INSTRUMENTS, readInstrument } from '../utils/signals/SignalEngineUtility.js'
 import { SETTLED, signalStats } from '../lib/signals/model.js'
 import { fetchLastSweep, fetchSignals } from '../lib/signals/remote.js'
 import { describeFeedFailure } from '../services/markets/ChartFeedService.js'
