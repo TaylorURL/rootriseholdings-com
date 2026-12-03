@@ -1,9 +1,8 @@
 import { sessionForCtMinutes } from '../../constants/risk/RiskRuleConstants.js'
 
 /**
- * Central Time helpers. The desk runs on America/Chicago: trading days,
- * session windows, and briefing editions are all defined in CT, so every
- * date-bucketing decision funnels through here rather than the host timezone.
+ * Trading days, sessions and briefing editions are all in CT, so every date bucket goes through
+ * here, never the host timezone.
  */
 export const DESK_TIME_ZONE = 'America/Chicago'
 

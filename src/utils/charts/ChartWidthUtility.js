@@ -1,8 +1,6 @@
 /**
- * Keeps a chart's width matched to its column without a ResizeObserver: writing the width
- * inside an observer can move the page scrollbar and loop ("ResizeObserver loop limit
- * exceeded"). Only the window size and font loading change these columns, so the width is
- * read on the frame after those events.
+ * No ResizeObserver: writing the width inside one can move the scrollbar and loop. Only window
+ * resizes and font loading change these columns, so the width is read the frame after those.
  *
  * @param {HTMLElement} element - the holder whose width the engine follows
  * @param {(width: number) => void} apply - hands the engine a whole-pixel width

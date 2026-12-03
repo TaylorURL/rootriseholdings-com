@@ -1,7 +1,6 @@
 /**
- * Shared durations, easings and reveal variants. They animate only transform, opacity and
- * the odd filter, so no layout work is needed. Easings match the `--ds-ease-*` tokens in
- * tokens.css, so CSS and JS motion look the same.
+ * Animate only transform, opacity and filter, so no layout work is needed. Easings match the
+ * `--ds-ease-*` tokens, so CSS and JS motion look the same.
  */
 
 /* The bar's own curve, steeper into its settle than the page's, so a panel
@@ -11,7 +10,7 @@ export const EASE_NAV = [0.16, 1, 0.3, 1]
 export const EASE_OUT = [0.22, 1, 0.36, 1]
 export const EASE_DRAWER = [0.32, 0.72, 0, 1]
 
-/** Duration scale (seconds). Cinematic for marketing reveals, crisp for UI. */
+/** Seconds, not milliseconds. */
 export const DURATION = {
   fast: 0.16,
   base: 0.28,
@@ -19,7 +18,6 @@ export const DURATION = {
   cinematic: 0.72,
 }
 
-/** Default viewport config for scroll-reveal: fire once, slightly early. */
 export const REVEAL_VIEWPORT = { once: true, margin: '-80px' }
 
 /** How far a directional reveal travels when the caller names no distance. */

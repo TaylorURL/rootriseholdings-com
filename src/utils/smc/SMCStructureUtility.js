@@ -1,9 +1,6 @@
 /**
- * The market-structure engine, ported from the desk's TradingView indicator (Structure V6),
- * so chart marks, the briefing and published calls all see the same swings. It reads
- * ATR-sized swings, breaks confirmed on close, break strength, retests, pullback depth, fib
- * levels (62-79% OTE) and premium/discount. SMCScoreUtility weighs the read and
- * SMCSignalUtility turns the few that pass into a ticket. A pure function of the candles.
+ * Ported from the desk's TradingView indicator (Structure V6), so chart marks, the briefing and
+ * published calls all see the same swings. Keep it a pure function of the candles.
  *
  * @typedef {object} Candle
  * @property {number} open

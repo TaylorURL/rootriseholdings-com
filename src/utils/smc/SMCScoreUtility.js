@@ -1,7 +1,6 @@
 /**
- * Scores a structure read with two opposing numbers: continuation (reasons the trend holds)
- * and reversal risk (reasons it fails), so several small faults can add up to a refusal.
- * Matches Structure V6's scoring, which the chart marks come from.
+ * Two opposing scores, continuation and reversal risk, so several small faults can add up to a
+ * refusal. Matches Structure V6's scoring, which the chart marks come from.
  */
 
 /** The floor a call must clear on the continuation score. */

@@ -1,7 +1,6 @@
 /**
- * The pure half of the OANDA feed: which instruments OANDA carries, how a chart query becomes
- * candle settings, and how candles become the chart shape. api/market holds the token and
- * does the fetching. OANDA is real time and prices metals as spot, unlike the public feed.
+ * The pure half of the OANDA feed; api/market holds the token and fetches. Unlike the public
+ * feed, OANDA is real time and prices metals as spot.
  */
 
 // OANDA names for tickers that do not follow the six-letter rule below. The dollar index and
@@ -58,9 +57,8 @@ function toPrice(text) {
 }
 
 /**
- * Puts OANDA candles into the chart shape. Candles missing a price are dropped. The last daily
- * candle gives the day's range and the one before it the prior close, on OANDA's 5 p.m.
- * New York day, the same one prop platforms use.
+ * Candles missing a price are dropped. Day range and prior close use OANDA's 5 p.m. New York
+ * day, the same one prop platforms use.
  *
  * @param {object} args
  * @param {string} args.instrument - OANDA's instrument name, e.g. XAU_USD

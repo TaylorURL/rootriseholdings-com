@@ -2,11 +2,7 @@ import { RISK_RULES } from '../../constants/risk/RiskRuleConstants.js'
 import { ctDateKey } from '../time/DeskTimeUtility.js'
 import { meetsMinimumRR } from '../../models/journals/Trade.js'
 
-/**
- * The rules as a gate. `computeDayState` sums up today for the rules; `evaluateTradeGate`
- * turns that and a draft into blocks, broken rules or warnings. Every page uses these, so all
- * screens agree on whether trading is open.
- */
+/** Every page uses these, so all screens agree on whether trading is open. */
 
 /** Realized R below this counts as a loss; above the mirror value, a win. */
 const BREAKEVEN_EPSILON = 0.05
@@ -84,10 +80,8 @@ export function computeDayState({ trades, equity, now = new Date() }) {
 }
 
 /**
- * The pre-trade gate. Blocks stop the entry. A broken rule lets it through once the trader
- * acknowledges it, and the trade keeps that mark. Warnings only flag.
- * The reward-to-risk minimum is a broken rule, not a block, so the journal records every
- * trade taken. Lockouts and the risk cap block, since they are the account's money limits.
+ * Lockouts and the risk cap block: they are the account's money limits. The reward-to-risk
+ * minimum is only a broken rule, so the journal still records every trade taken.
  *
  * @param {object} args
  * @param {object} args.draft - the trade draft, including any acknowledged

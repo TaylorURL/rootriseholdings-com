@@ -1,7 +1,6 @@
 /**
- * Per-instrument settings for the structure read: swing size and breakout strength differ by
- * instrument family. Matches Structure V6's presets; `Custom` covers anything outside the six
- * families.
+ * Swing size and breakout strength differ by instrument family. Matches Structure V6's presets;
+ * `Custom` covers anything outside the six families.
  */
 
 const CUSTOM = {

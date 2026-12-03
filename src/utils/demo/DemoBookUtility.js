@@ -2,10 +2,8 @@ import { RISK_RULES } from '../../constants/risk/RiskRuleConstants.js'
 import { ctDateKey } from '../time/DeskTimeUtility.js'
 
 /**
- * The demo book: the published record turned into an account balance. It only does math on
- * the record as the sweep wrote it; it cannot add, drop or change a trade.
- * Each trade risks the desk's fixed share of the balance when it opened, so the book compounds
- * and the order of results changes the ending balance, as in a real account.
+ * The published record as an account balance; it never adds, drops or changes a trade. Each
+ * trade risks a fixed share of the balance at the time, so the book compounds.
  */
 
 // Fixed in code, not in a table: changing it redraws the whole curve, so it should be a commit.

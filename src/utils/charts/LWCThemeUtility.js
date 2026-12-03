@@ -1,7 +1,6 @@
 /**
- * Turns the site's CSS color tokens into the plain colors the canvas chart needs (it cannot
- * read CSS variables). Reads them from an element inside the chart's shell, not `:root`,
- * because each shell can set its own `data-theme`.
+ * The canvas chart cannot read CSS variables. Tokens are read inside the chart's shell, not
+ * `:root`, because each shell can set its own `data-theme`.
  */
 
 /** Tokens a chart needs, and what to fall back to when one cannot be read. */

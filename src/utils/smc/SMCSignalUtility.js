@@ -6,9 +6,8 @@ import { RISK_RULES, computeRewardToRisk } from '../../constants/risk/RiskRuleCo
 import { MAX_REVERSAL_RISK, MIN_CONTINUATION_SCORE, scoreStructure } from './SMCScoreUtility.js'
 
 /**
- * The trade call a structure read implies: side, entry, stop and targets. Most reads imply
- * none. The gate is the same one the chart annotations use, so the site publishes what the
- * chart draws.
+ * Most reads imply no call. The gate is the one the chart annotations use, so the site
+ * publishes what the chart draws.
  *
  * @typedef {object} TradeCall
  * @property {'BUY'|'SELL'} side

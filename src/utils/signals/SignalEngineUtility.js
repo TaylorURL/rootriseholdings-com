@@ -13,11 +13,8 @@ import {
 } from '../../models/signals/Signal.js'
 
 /**
- * One sweep: read each swept instrument's execution and bias timeframes, publish calls the
- * record does not already hold, and score standing calls against the same candles.
- * A call is published once per standing fingerprint. An unread instrument is reported with
- * its reason, and a thin read (served from memory, no bias timeframes, no venue) is scored
- * against but never publishes.
+ * A call is published once per standing fingerprint. A thin read (from memory, no bias
+ * timeframes, no venue) still scores standing calls but never publishes.
  */
 
 /** Instruments a call is never published for, whatever structure says. */
@@ -133,10 +130,8 @@ export async function readInstrument(meta, signal) {
 }
 
 /**
- * Scores a call against this pass's read, but only on the same venue it was read from:
- * gold's venues differ by up to $65, and a scale error hits targets before stops.
- * Off-venue or missing reads still apply the deadline. A missing venue counts as a match;
- * calls never carry one, since no-venue reads cannot publish.
+ * Scores only on the venue the call was read from: gold's venues differ by up to $65, and a scale
+ * error hits targets before stops. Off-venue or missing reads still apply the deadline.
  *
  * @param {object} signal
  * @param {object} [read] - this pass's read of the signal's instrument

@@ -1,7 +1,6 @@
 /**
- * Merges the journal in this browser with the one on the account, so nothing either side
- * holds is lost. Items with an identity (trades, firms, day plans) are joined by that identity;
- * plain values take the account's copy, since every other device reads it.
+ * Nothing either side holds is lost: trades, firms and plans join by identity, and plain values
+ * take the account's copy, since every other device reads it.
  */
 
 /**
@@ -118,9 +117,8 @@ function stable(value) {
 }
 
 /**
- * Decides what to do with the two copies without touching either store.
- * An unreachable or not-yet-ready account changes nothing, so a network blip never looks
- * like a wiped journal.
+ * Touches neither store. An unreachable or not-yet-ready account changes nothing, so a network
+ * blip never looks like a wiped journal.
  *
  * @param {object} local - the journal this browser holds
  * @param {{state:string, record:object|null}} remote - what fetchJournal returned
