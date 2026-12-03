@@ -1,9 +1,9 @@
 import { useId, useState } from 'react'
 import { PencilLine, X } from 'lucide-react'
 import PageHeader from '../../components/ui/PageHeader'
-import DailyBriefing from '../../components/briefing/DailyBriefing'
+import DailyBriefing from '../../components/briefings/DailyBriefing'
 import { RuleLabel } from '../../components/ui/Figures'
-import DayStateBanner from '../../components/journal/DayStateBanner'
+import DayStateBanner from '../../components/journals/DayStateBanner'
 import { useJournal } from '../../context/journals/JournalContext'
 import { useBriefing } from '../../hooks/briefings/useBriefing.js'
 
