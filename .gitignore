@@ -25,8 +25,6 @@ Thumbs.db
 *.iml
 # Scratch query files an editor leaves behind.
 *.sql
-# Migrations carry the schema's history, so they are tracked.
-!supabase/migrations/*.sql
 
 # Secrets and local tooling state — never commit
 .env
