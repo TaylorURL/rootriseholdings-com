@@ -5,7 +5,7 @@ import { Figure } from '../ui/Figure'
 import { FigureRow } from '../ui/FigureRow'
 import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants'
 import { computeRealisedR } from '../../constants/risk/RiskRuleConstants'
-import { useJournal } from '../../context/journals/JournalContext'
+import { useJournal } from '../../hooks/journals/useJournal'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 import {

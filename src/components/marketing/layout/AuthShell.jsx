@@ -6,7 +6,7 @@ import Eyebrow from '../Eyebrow'
 import Plate from '../Plate'
 import FXTicker from '../FXTicker'
 import { COMPLIANCE, PRODUCT } from '../../../constants/brand/BrandConstants'
-import { useTheme } from '../../../context/themes/ThemeContext'
+import { useTheme } from '../../../hooks/themes/useTheme'
 
 // The sign-in page's frame. It sits outside the marketing layout, so it has its own status
 // bar. The navy right half hides below the large breakpoint instead of stacking.

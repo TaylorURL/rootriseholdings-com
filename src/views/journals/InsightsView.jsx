@@ -45,7 +45,7 @@ import { RuleLabel } from '../../components/ui/RuleLabel'
 import { RULE_LABEL } from '../../constants/ui/TextStyleConstants'
 import Badge from '../../components/ui/Badge'
 import { ChartTooltipShell, TooltipRow } from '../../components/charts/ChartTooltip'
-import { useJournal } from '../../context/journals/JournalContext'
+import { useJournal } from '../../hooks/journals/useJournal'
 import { SETUP_TYPES, SESSIONS } from '../../constants/risk/RiskRuleConstants'
 import { INSTRUMENT_META, INSTRUMENTS } from '../../constants/instruments/InstrumentConstants'
 import {

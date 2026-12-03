@@ -36,13 +36,13 @@ export default defineConfig([
           caughtErrorsIgnorePattern: '^_',
         },
       ],
-      // Each context file exports its provider next to its hook. Listing the hooks keeps the
-      // fast refresh warning for exports that are really mistakes.
+      // Each context file exports its provider next to its context object, which hooks/ reads.
+      // Listing the contexts keeps the fast refresh warning for exports that are really mistakes.
       'react-refresh/only-export-components': [
         'error',
         {
           allowConstantExport: true,
-          allowExportNames: ['useAuth', 'useJournal', 'useSignals', 'useTheme'],
+          allowExportNames: ['AuthContext', 'JournalContext', 'SignalsContext', 'ThemeContext'],
         },
       ],
     },

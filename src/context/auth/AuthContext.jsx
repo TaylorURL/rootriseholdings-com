@@ -1,12 +1,4 @@
-import {
-  createContext,
-  startTransition,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react'
+import { createContext, startTransition, useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import {
   hasStoredSession,
@@ -18,7 +10,7 @@ import {
  * Supabase sign-in state. Sign-up sends no confirmation mail, so an account works at once;
  * components read `session`, `user` and `isAuthenticated`, never the provider.
  */
-const AuthContext = createContext(null)
+export const AuthContext = createContext(null)
 
 /** What the interface shows instead of the provider's own wording. */
 const MESSAGES = {
@@ -171,10 +163,4 @@ export function AuthProvider({ children }) {
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext)
-  if (!context) throw new Error('useAuth must be used within an AuthProvider')
-  return context
 }

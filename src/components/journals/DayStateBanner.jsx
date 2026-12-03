@@ -3,7 +3,7 @@ import { RULE_LABEL } from '../../constants/ui/TextStyleConstants'
 import { RISK_RULES } from '../../constants/risk/RiskRuleConstants'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCurrency } from '../../utils/formatting/FormatUtility'
-import { useJournal } from '../../context/journals/JournalContext'
+import { useJournal } from '../../hooks/journals/useJournal'
 
 // One rule check: its label and the number that decides it, with the number larger.
 function Gate({ label, value, title, tone }) {

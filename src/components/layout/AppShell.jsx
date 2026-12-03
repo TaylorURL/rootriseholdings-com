@@ -6,7 +6,7 @@ import SplitRail from '@taylorurl/split-rail'
 import Header from './Header'
 import SkipLink from './SkipLink'
 import RoutePending from './RoutePending'
-import { useTheme } from '../../context/themes/ThemeContext'
+import { useTheme } from '../../hooks/themes/useTheme'
 import { useRouteFocus } from '../../hooks/routes/useRouteFocus'
 import { EASE_DRAWER, EASE_OUT } from '../../utils/motion/MarketingMotionUtility'
 

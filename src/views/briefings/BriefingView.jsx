@@ -4,7 +4,7 @@ import PageHeader from '../../components/ui/PageHeader'
 import DailyBriefing from '../../components/briefings/DailyBriefing'
 import { RuleLabel } from '../../components/ui/RuleLabel'
 import DayStateBanner from '../../components/journals/DayStateBanner'
-import { useJournal } from '../../context/journals/JournalContext'
+import { useJournal } from '../../hooks/journals/useJournal'
 import { useBriefing } from '../../hooks/briefings/useBriefing.js'
 
 // The plan editor opens above the briefing, because the sections are read against the plan.

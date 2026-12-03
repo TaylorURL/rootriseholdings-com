@@ -1,5 +1,5 @@
 import { Moon, Sun, SunMoon } from 'lucide-react'
-import { useTheme } from '../../context/themes/ThemeContext'
+import { useTheme } from '../../hooks/themes/useTheme'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 // The icon shows the theme the next press switches to.

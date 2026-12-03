@@ -4,7 +4,7 @@ import { RULE_LABEL } from '../../constants/ui/TextStyleConstants'
 import { RISK_RULES } from '../../constants/risk/RiskRuleConstants'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCurrency } from '../../utils/formatting/FormatUtility'
-import { useJournal } from '../../context/journals/JournalContext'
+import { useJournal } from '../../hooks/journals/useJournal'
 
 /**
  * One budget as a meter: amber past half and red at the limit, the same thresholds the rules

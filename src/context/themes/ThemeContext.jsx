@@ -1,7 +1,6 @@
 import {
   createContext,
   useCallback,
-  useContext,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -16,7 +15,7 @@ import {
 const STORAGE_KEY = 'rr.theme'
 const THEMES = ['dark', 'light', 'gray']
 
-const ThemeContext = createContext(null)
+export const ThemeContext = createContext(null)
 
 // No layout effect on the server (it would warn); in the browser it applies the theme before paint.
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -84,10 +83,4 @@ export function ThemeProvider({ children }) {
   )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-}
-
-export function useTheme() {
-  const context = useContext(ThemeContext)
-  if (!context) throw new Error('useTheme must be used within a ThemeProvider')
-  return context
 }
