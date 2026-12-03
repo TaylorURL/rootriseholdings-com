@@ -201,7 +201,6 @@ export default function SignalsView() {
         </div>
       ) : null}
 
-      {/* The record's figures as one strip. */}
       <FigureRow min="10rem">
         <Figure label="Published" value={stats.published} note={`${stats.expired} expired`} />
         <Figure

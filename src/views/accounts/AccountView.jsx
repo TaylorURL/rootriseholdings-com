@@ -29,9 +29,8 @@ import { useInstrumentQuotes } from '../../hooks/markets/useInstrumentQuotes.js'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * A labelled field. The space under the control keeps its height for an error, a hint or
- * nothing, so the form never jumps. Errors use role=alert, and the caller spreads the given
- * aria attributes onto its control. `name` lets a failed submit focus the first bad field.
+ * The space under the control keeps its height for an error, a hint or nothing, so the form
+ * never jumps. `name` lets a failed submit focus the first bad field.
  *
  * @param {object} props
  * @param {string} props.label

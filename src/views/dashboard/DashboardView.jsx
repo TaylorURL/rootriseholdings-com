@@ -159,7 +159,6 @@ export default function DashboardView() {
       </FigureRow>
 
       <div className="grid gap-5 xl:grid-cols-3">
-        {/* The equity curve with today's rules beside it. */}
         <Card
           title="Equity Curve"
           subtitle="Account balance in USD, realized, by CT day"
