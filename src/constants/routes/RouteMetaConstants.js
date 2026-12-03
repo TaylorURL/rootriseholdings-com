@@ -1,7 +1,6 @@
 /**
- * The page head (title, description, canonical, share card) for each route, and which routes
- * are prerendered. The build reads this too, so crawlers that skip scripts see the right head;
- * the hook keeps it right when moving between routes.
+ * Each route's page head. The build reads it so crawlers that skip scripts see the right head;
+ * the hook keeps it right between routes.
  */
 const ORIGIN = 'https://www.rootriseholdings.com'
 

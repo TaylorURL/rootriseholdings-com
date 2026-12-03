@@ -1,7 +1,6 @@
 /**
- * Shared settings for every chart on the site. Rules every chart keeps: green is a gain and
- * red a loss (nothing else uses either), axes show units, a zero or starting line is drawn and
- * labelled, and a tooltip names every figure.
+ * Every chart keeps these rules: green is a gain and red a loss (nothing else uses either), axes
+ * show units, a zero or starting line is labelled, and a tooltip names every figure.
  */
 
 const AXIS_COLOR = 'var(--ds-text-faint)'
@@ -21,7 +20,6 @@ export const REFERENCE_LABEL = {
   fontFamily: 'var(--ds-font-sans)',
 }
 
-/** Standard draw-in animation timing for area/line/bar series. */
 export const DRAW = { isAnimationActive: true, animationDuration: 700, animationEasing: 'ease-out' }
 
 const SHORT_DATE = new Intl.DateTimeFormat('en-US', {

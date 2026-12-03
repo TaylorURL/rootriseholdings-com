@@ -1,10 +1,6 @@
 /**
- * Every instrument the desk prices. `isPrimary` marks the four the marketing pages and the
- * briefing show; FX watch pairs are read for context only; the rest are priced and journalled.
  * `swept` marks what the sweep publishes calls on. Each swept instrument costs three feed reads
  * every two minutes, so add one only on purpose.
- * `providerSymbol` is the ticker the feed asks for; metals use COMEX futures, which the market
- * function shifts onto spot.
  */
 
 /** What each currency code is called in an instrument's long name. */

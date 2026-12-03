@@ -1,7 +1,6 @@
 /**
- * The desk's risk rules. JournalRuleUtility enforces them at entry and every screen shows these
- * same numbers, so a change here changes both. Account limits block a trade outright; the setup
- * minimum is recorded as a broken rule on the ticket.
+ * JournalRuleUtility enforces these and every screen shows them, so a change here changes both.
+ * Account limits block a trade; the setup minimum is recorded as a broken rule.
  */
 export const RISK_RULES = {
   maxRiskPerTradePct: 1.0,
@@ -11,7 +10,6 @@ export const RISK_RULES = {
   maxAPlusSetupsPerDay: 2,
 }
 
-/** Human-readable explanation list used on journal/insights surfaces. */
 export const RISK_RULES_DESCRIPTIONS = [
   {
     id: 'risk-per-trade',
@@ -41,7 +39,6 @@ export const RISK_RULES_DESCRIPTIONS = [
   },
 ]
 
-/** Setup-type vocabulary used by signals and journal entries. */
 export const SETUP_TYPES = [
   {
     id: 'BOS',
@@ -69,9 +66,8 @@ export const SETUP_NAMES = Object.fromEntries(
 )
 
 /**
- * Trading sessions, in Central Time minutes; Asia wraps past midnight. Order matters for
- * {@link sessionForCtMinutes}: London wins the 02:00-03:00 overlap, since the desk trades it
- * as the London open.
+ * Central Time minutes; Asia wraps past midnight. Order matters: London comes first so it wins
+ * the 02:00-03:00 overlap, which the desk trades as the London open.
  */
 export const SESSIONS = [
   {

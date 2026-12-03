@@ -1,5 +1,3 @@
-/** Brand facts and marketing-site navigation, kept in one place. */
-
 export const PRODUCT = {
   name: 'Root & Rise',
   shortName: 'R&R',
@@ -90,7 +88,6 @@ export const NAV_GROUPS = [
   { key: 'contact', label: 'Contact', to: '/contact' },
 ]
 
-/** Footer links, one row beneath the statement. */
 export const FOOTER_LINKS = [
   { to: '/#method', label: 'Method' },
   { to: '/#platform', label: 'Platform' },
@@ -100,9 +97,8 @@ export const FOOTER_LINKS = [
 ]
 
 /**
- * The credit the chart library's license (Apache-2.0) asks for: a notice and a link to
- * TradingView. Showing it here is why the chart logo is turned off in LWCThemeUtility;
- * remove one and the other must change too.
+ * The credit the chart library's Apache-2.0 license asks for. It is why LWCThemeUtility turns
+ * the chart logo off: change one and the other must change too.
  */
 export const CHART_CREDIT = {
   label: 'Charts by TradingView',

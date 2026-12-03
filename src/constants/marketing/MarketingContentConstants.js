@@ -1,5 +1,3 @@
-/** Shared marketing copy for the brand site. */
-
 import {
   Crosshair,
   GaugeCircle,
@@ -12,7 +10,6 @@ import {
   Lock,
 } from 'lucide-react'
 
-/** The desk's three-step process, from bias to risk. */
 export const METHOD_STEPS = [
   {
     id: '01',
@@ -40,7 +37,6 @@ export const METHOD_STEPS = [
   },
 ]
 
-/** The platform's real surfaces. */
 export const PLATFORM_FEATURES = [
   {
     icon: NotebookPen,
@@ -64,7 +60,6 @@ export const PLATFORM_FEATURES = [
   },
 ]
 
-/** The desk's standing principles. */
 export const TRUST_PILLARS = [
   {
     icon: ShieldCheck,
