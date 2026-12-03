@@ -7,7 +7,7 @@ import MarketingButton from '../MarketingButton'
 import Plate from '../Plate'
 import { COMPLIANCE, NAV_GROUPS } from '../../../constants/brand/BrandConstants'
 import { cn } from '../../../utils/styles/ClassNameUtility'
-import { useAuth } from '../../../context/AuthContext'
+import { useAuth } from '../../../context/auth/AuthContext'
 import { EASE_NAV } from '../../../utils/motion/MarketingMotionUtility'
 
 /* Which plate each panel draws. One per panel, held here rather than beside

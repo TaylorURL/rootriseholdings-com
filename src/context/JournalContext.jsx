@@ -8,7 +8,7 @@ import {
 import { reconcile, sameRecord } from '../utils/journals/JournalMergeUtility.js'
 import { fetchJournal, pushJournal } from '../services/journals/JournalRemoteService.js'
 import { loadSupabase } from '../services/supabase/SupabaseService'
-import { useAuth } from './AuthContext.jsx'
+import { useAuth } from './auth/AuthContext.jsx'
 import {
   createTrade,
   closeTrade as closeTradeModel,

@@ -8,7 +8,11 @@ import {
   useState,
 } from 'react'
 import { useLocation } from 'react-router-dom'
-import { hasStoredSession, isSessionKey, loadSupabase } from '../services/supabase/SupabaseService'
+import {
+  hasStoredSession,
+  isSessionKey,
+  loadSupabase,
+} from '../../services/supabase/SupabaseService'
 
 /**
  * Account state for the terminal, backed by Supabase auth.
