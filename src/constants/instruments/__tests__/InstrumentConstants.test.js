@@ -14,7 +14,7 @@ import { oandaInstrumentFor } from '../../../utils/markets/OANDAUtility.js'
 import {
   FALLBACK_SYMBOLS,
   VENUE_NAMES,
-} from '../../../../lib/services/quotes/QuoteFallbackService.js'
+} from '../../../../lib/services/markets/QuoteFallbackService.js'
 import { PUBLISHED_INSTRUMENTS } from '../../../utils/signals/SignalEngineUtility.js'
 import { formatInstrumentPrice } from '../../../utils/formatting/FormatUtility.js'
 

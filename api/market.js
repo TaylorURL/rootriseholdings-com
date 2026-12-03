@@ -10,16 +10,16 @@ import {
   oandaQuery,
   toChartPayload,
 } from '../src/utils/markets/OANDAUtility.js'
-import { readSpotMetal, rebaseToSpot } from '../lib/services/quotes/SpotMetalService.js'
+import { readSpotMetal, rebaseToSpot } from '../lib/services/markets/SpotMetalService.js'
 import {
   FALLBACK_SYMBOLS,
   readFallbackQuotes,
   toQuotePayload,
-} from '../lib/services/quotes/QuoteFallbackService.js'
+} from '../lib/services/markets/QuoteFallbackService.js'
 import {
   readFallbackSeries,
   toSeriesPayload,
-} from '../lib/services/quotes/SeriesFallbackService.js'
+} from '../lib/services/markets/SeriesFallbackService.js'
 
 // Two hosts meter separately, so a refusal from one is retried on the other.
 const CHART_HOSTS = [
