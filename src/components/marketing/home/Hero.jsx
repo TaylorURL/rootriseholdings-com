@@ -2,7 +2,7 @@ import { Container } from '../Section'
 import Eyebrow from '../Eyebrow'
 import MarketingButton from '../MarketingButton'
 import LivePairChart from '../../charts/LivePairChartAsync'
-import { PRODUCT } from '../../../lib/copy/brand'
+import { PRODUCT } from '../../../constants/brand/BrandConstants'
 import { RISK_RULES } from '../../../constants/risk/RiskRuleConstants'
 
 /** The four figures the rule book is, shown as the desk states them. */

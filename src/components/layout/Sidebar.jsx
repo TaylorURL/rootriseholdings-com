@@ -5,7 +5,7 @@ import { NAV_GROUPS } from './navigation'
 import { useAuth } from '../../context/AuthContext'
 import { useJournal } from '../../context/JournalContext'
 import BrandMark from '../marketing/BrandMark'
-import { COMPLIANCE } from '../../lib/copy/brand'
+import { COMPLIANCE } from '../../constants/brand/BrandConstants'
 import { RISK_RULES } from '../../constants/risk/RiskRuleConstants'
 
 const ROW =

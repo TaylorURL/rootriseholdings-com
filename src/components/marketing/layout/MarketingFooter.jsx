@@ -8,7 +8,7 @@ import {
   FOOTER_STATEMENT,
   LEGAL_LINKS,
   PRODUCT,
-} from '../../../lib/copy/brand'
+} from '../../../constants/brand/BrandConstants'
 import { ctParts } from '../../../lib/time'
 import Reveal from '../../motion/Reveal'
 

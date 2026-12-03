@@ -5,7 +5,7 @@ import BrandMark from '../BrandMark'
 import Eyebrow from '../Eyebrow'
 import Plate from '../Plate'
 import FxTicker from '../FxTicker'
-import { COMPLIANCE, PRODUCT } from '../../../lib/copy/brand'
+import { COMPLIANCE, PRODUCT } from '../../../constants/brand/BrandConstants'
 import { useTheme } from '../../../context/ThemeContext'
 
 /**

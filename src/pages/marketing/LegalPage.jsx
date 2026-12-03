@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Section } from '../../components/marketing/Section'
 import PageMasthead from '../../components/marketing/layout/PageMasthead'
-import { PRODUCT, COMPLIANCE } from '../../lib/copy/brand'
+import { PRODUCT, COMPLIANCE } from '../../constants/brand/BrandConstants'
 import { BREADCRUMB_TRAILS } from '../../lib/routing/routeMeta.js'
 
 /**
