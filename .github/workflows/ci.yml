@@ -1,8 +1,7 @@
 name: CI
 
-# Every repo carries this file unchanged as .github/workflows/ci.yml. What it
-# runs lives in TaylorURL/.github under ship/, so a change there reaches every
-# repo at once and no copy can drift.
+# Every repo carries this file unchanged; the steps it runs live in TaylorURL/.github under
+# ship/, so a change there reaches every repo at once.
 
 on:
   pull_request:

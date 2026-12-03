@@ -87,10 +87,8 @@
         var endpoint = 'https://sunday.tail1f78d7.ts.net/report'
         var site = 'RootRise Holdings'
         var sent = 0
-        // Nothing the page can intercept reaches the visitor's console. Each
-        // error is reported first and swallowed second, so the report is made
-        // whether or not the suppression holds. What survives is written by the
-        // browser's own network layer, which no page script can reach.
+        // Errors are reported first and then hidden from the visitor's console, so the report
+        // goes out even if hiding fails.
         var loud = false
         var held = []
         try {
@@ -116,9 +114,8 @@
             msg.indexOf('_result') !== -1
           )
         }
-        // The reload is issued from inside the handler that recognised the
-        // failure, so it does not depend on the event running its default
-        // action or on anything downstream of this script seeing the error.
+        // Reloads from inside the handler that spotted the failure, so it doesn't depend on
+        // anything later seeing the error.
         function reloadOnce() {
           try {
             var stamp = sessionStorage.getItem(RELOAD_KEY)
@@ -128,41 +125,11 @@
           window.location.reload()
           return true
         }
-        // A stylesheet that does not arrive is asked for again before it is
-        // given up on.
-        //
-        // Every document is served with the rules its own first screen needs
-        // already inlined, and the sheet carries everything else: the route the
-        // router draws in place of this one, the panel that opens, the field
-        // that takes focus. So a sheet that never lands costs nothing on the
-        // page that was landed on and everything on the next one - a contact
-        // form drawn as three bare boxes - and it never recovers, because the
-        // link that failed sits at media="print" holding no rules for the life
-        // of the tab.
-        //
-        // A failure is a request that did not come back, and it is simply made
-        // again, with a query on it to get past an edge holding the failure.
-        // What fails every time is the file being gone rather than late, which
-        // is what a deploy leaves behind for a page that was already open, and
-        // only a fresh document knows the name that replaced it.
-        //
-        // The wait between those tries is what decides whether asking again is
-        // worth anything. Issued back to back they all land inside the same
-        // lost moment and all fail for the reason the first one did: measured
-        // against the built site with the sheet refused for three seconds, both
-        // retries and the reload behind them were spent 270ms in, and the page
-        // then sat undressed for the life of the tab with the guard holding
-        // everything further. An outage lasting longer than a third of a second
-        // was indistinguishable from a file that had gone. So the second try
-        // waits, the reload waits longer, and the deadline runs from the first
-        // failure rather than from the last one, because a request that neither
-        // answers nor fails leaves no event to hang the next step on.
-        //
-        // Nothing is reported until the asking is over. A sheet that arrives on
-        // a retry leaves a page that is whole, and a notice filed about it
-        // names a file that is present and correct and a fault no reader met.
-        // What is worth reporting is recovery having failed, and that is still
-        // reported in full, under the words it has always used.
+        // A stylesheet that fails to load is retried before giving up. Each page inlines its
+        // first screen's CSS, but the next page needs the full sheet. Retries are spaced out,
+        // because back-to-back retries fail in the same outage. The deadline runs from the first
+        // failure, since a request that never answers fires no event. Nothing is reported unless
+        // every retry fails.
         var SHEET_WAITS = [0, 1200, 1400]
         var SHEET_GIVE_UP = 5000
         var sheetTries = 0
@@ -177,10 +144,7 @@
             sheetDeadline = setTimeout(function () {
               if (sheetSettled) return
               sheetSettled = true
-              // The whole address, which is the name the browser's own event
-              // carried and the name every earlier report of this file was
-              // filed under. A report that started saying the path alone would
-              // group as a new fault and lose the history behind it.
+              // The full address, matching what earlier reports of this file used, so they group together.
               var named = sheetHref
               try {
                 named = new URL(sheetHref, location.href).href
@@ -197,8 +161,7 @@
             var retry = document.createElement('link')
             retry.rel = 'stylesheet'
             retry.crossOrigin = 'anonymous'
-            // The href it was built with, so a retry of a retry asks for the
-            // original file rather than stacking another query onto the last.
+            // The original href, so a retry of a retry doesn't stack another query on it.
             retry.setAttribute('data-sheet-retry', sheetHref)
             retry.onload = function () {
               sheetSettled = true
@@ -210,86 +173,23 @@
           }, wait)
           return true
         }
-        // An image that does not arrive is asked for again, more than once and
-        // spaced out, before it is given up on.
-        //
-        // A script that never lands reloads the page and a sheet that never
-        // lands is fetched again, so both of them get a second chance at a
-        // request that simply did not come back. An image has none of its own:
-        // nothing downstream of the browser ever asks for it twice, the element
-        // holds the failed request for the life of the tab, and the reader is
-        // left with a broken frame and the alt text sitting in it where a
-        // drawing should be. One lost request on the home page's plate is
-        // therefore permanent for that visitor, and it is permanent on a file
-        // that is present, correct and answering for everyone else.
-        //
-        // The wait between the tries is what decides whether asking again is
-        // worth anything, and it is the same lesson the sheet above learned the
-        // hard way: issued back to back they land inside the same lost moment
-        // and fail for the reason the first one did. A single try taken the
-        // instant the browser raises the failure covers an outage that has
-        // already ended and nothing else, which is why a plate that is asked
-        // for twice still goes missing. So the second try waits and the third
-        // waits longer.
-        //
-        // The clock the waits run against is the other half of it, and a flat
-        // budget measured from the first failure is the wrong one. It knows
-        // nothing about what is outstanding, so on the slow connection the
-        // spacing exists for it ends the asking in the middle of the asking:
-        // each try that is slow to come back refused eats the room the next
-        // one was going to go out in, the budget runs out before the third try
-        // is ever issued, and the page is back on the single retry that was
-        // abandoned for being spent too early. Worse, it ends the asking while
-        // a request is still in flight, so the picture lands a moment later,
-        // the reader sees the plate, and a report has already gone out saying
-        // nobody got it. Two visitors cannot be told apart on the queue and
-        // neither of them has a fault this site can fix.
-        //
-        // So the clock belongs to each try rather than to the whole. A try
-        // gets a window of its own; the next step is taken when that try comes
-        // back refused or when its window closes, whichever is first, because
-        // a request that neither answers nor fails leaves no event to hang the
-        // next step on. Every try is therefore always issued, no try is ever
-        // cut off by a budget behind it, and the whole thing is still bounded
-        // by three waits and three windows.
-        //
-        // The query on each try is what gets the browser past its own record of
-        // the failure; it buys nothing at the edge, which serves this site's
-        // files without reading the query at all. Only a file this site serves
-        // is asked for again - an image from somewhere else is not this page's
-        // to request - and what fails every time is the file being gone rather
-        // than late, which is a fault with nothing further to try.
-        //
-        // Nothing is reported until the asking is over. A picture that arrives
-        // on a retry leaves a page that is whole, and a notice filed about it
-        // names a file that is present and correct and a fault no reader met -
-        // worse, it reads on the queue exactly like the broken frame it is not,
-        // so the two cannot be told apart. What is worth reporting is recovery
-        // having failed, and that is reported in full, under the words and the
-        // whole address every earlier report of this file carried. A plate that
-        // is holding a decoded picture when the asking ends is not one of
-        // those, whatever its requests did on the way there.
+        // An image that fails to load is retried up to three times, spaced out, because the
+        // browser never retries an image itself. Each try gets its own time window, so a slow
+        // refusal can't use up the next try's time. The query string gets past the browser's
+        // memory of the failure. Only this site's own files are retried, and nothing is
+        // reported unless every try fails and no picture is showing.
         var IMG_WAITS = [0, 1200, 1400]
-        // What one try is given before it is treated as lost and the next one
-        // is asked for. A request that neither answers nor fails leaves no
-        // event to hang the next step on, and this is what moves past it.
+        // How long one try gets before the next one goes out.
         var IMG_TRY_WINDOW = 2500
-        // The last word, and it is armed only once the asking is over. A try
-        // the window above gave up on is still in flight, so this is the
-        // chance it has to land before anything is said about it.
+        // A last short wait after the final try, in case a slow try still lands.
         var IMG_SETTLE = 400
-        // What the element is given once the asking is over and nothing came
-        // back. An empty drawing of the plate's own shape, carried in the page
-        // itself, so the reader is not waiting on another request to get a page
-        // that reads right - see plateFace below for why the element needs one
-        // at all.
+        // A blank image of the plate's shape, shown when every try fails (see plateFace below).
         var IMG_FACE =
           "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 280' width='400' height='280'%3E%3C/svg%3E"
         var plates = []
         function plateState(node) {
           for (var i = 0; i < plates.length; i += 1) if (plates[i].node === node) return plates[i]
-          // A page drawing its own failure over and over is not a page a
-          // recovery can save, and the list is not allowed to grow with it.
+          // A page that keeps failing must not grow this list without limit.
           if (plates.length >= 50) return null
           var state = {
             node: node,
@@ -303,9 +203,7 @@
           plates.push(state)
           return state
         }
-        // The element's own word for a picture it has decoded and is drawing.
-        // A reader looking at the plate has met no fault, whatever the
-        // requests behind it did.
+        // True once the image has loaded and is showing, so the reader saw no fault.
         function plateHolding(node) {
           try {
             return !!(node.complete && node.naturalWidth > 0)
@@ -313,29 +211,9 @@
             return false
           }
         }
-        // The other half of a picture that never arrives, and the half four
-        // passes at the recovery never reached.
-        //
-        // Three tries, spread out, each on an image of its own, is as far as
-        // asking goes. What is left when all three are spent is a file this
-        // page cannot get - lost on the way, refused by something sitting in
-        // front of the browser, or never put on the network at all - and no
-        // further request changes that. What is still this page's to put right
-        // is what the reader is looking at, and until now that was the
-        // browser's own broken-image mark with as much of the plate's
-        // description as fits beside it, in a panel the width of the column in
-        // the middle of the page. Driven against the built site with every
-        // address for the plate refused the instant it was asked for, which is
-        // the shape of a request stopped before it reached the network, the
-        // frame finished the run 510 by 357 and empty of everything but that.
-        //
-        // The plate's face belongs to the element rather than to the file - the
-        // drawing is transparent and the ground is the element's own - so an
-        // empty drawing of the plate's shape leaves exactly the panel the page
-        // was designed around, at the size it reserved. The description stays
-        // on the element for a reader listening to the page, and the report has
-        // already gone out by the time this runs: what the reader sees changes,
-        // what is filed does not.
+        // When every try fails, the image gets a blank picture of its own size, so the layout
+        // holds instead of showing the browser's broken-image icon. The alt text stays for
+        // screen readers, and the report has already gone out.
         function plateFace(state) {
           if (plateHolding(state.node)) return
           try {
@@ -350,8 +228,7 @@
             state.timer = null
           }
         }
-        // One try is outstanding at a time, so the next step and the window
-        // over the current try share the one handle.
+        // Only one try is out at a time, so one timer handle covers both waits.
         function plateWatch(state) {
           state.timer = setTimeout(function () {
             state.timer = null
@@ -359,8 +236,7 @@
             plateLost(state)
           }, IMG_TRY_WINDOW)
         }
-        // A try that came back refused, or that went silent for longer than its
-        // own window. Either way it is over and the asking moves on from it.
+        // A try that was refused or ran past its window; either way, move on.
         function plateLost(state) {
           if (state.settled) return
           if (state.timer) {
@@ -396,27 +272,10 @@
             plateWatch(state)
           }, wait)
         }
-        // One try, made on an image of its own rather than on the element the
-        // reader is looking at.
-        //
-        // Asking on that element abandons whatever it already has in flight.
-        // Writing `src` cancels the request outstanding there and then, and a
-        // response for an address the element no longer points at is thrown
-        // away when it does arrive. So on the connection the spacing exists
-        // for - the only one that ever needs three tries - each try was
-        // destroyed by the try behind it, the picture that was arriving every
-        // time never got to land, and the page then filed a loss it had caused
-        // itself about a file that answered every time it was asked. Driven
-        // against the built site with the plate refused once and then answered
-        // after five seconds, the second try came back cancelled, the first
-        // try's picture arrived into an element that had moved on from its
-        // address, and the report went out naming the plate while the plate was
-        // on the screen at its full width.
-        //
-        // An image of its own cancels nothing. Every try runs to its own end
-        // alongside the others, and the first one to come back hands its
-        // address to the element on the page, which has the file in the
-        // browser's own cache by then and paints it.
+        // Each try loads into a separate image, not the one on the page. Changing the visible
+        // image's `src` cancels the request already in flight, so on a slow connection each try
+        // would kill the one before it. The first try to succeed hands its address to the
+        // visible image, which then paints from the browser cache.
         function plateAsk(state, n) {
           var url = state.src + (state.src.indexOf('?') === -1 ? '?' : '&') + 'retry=' + n
           var probe = new Image()
@@ -428,10 +287,7 @@
               state.node.src = url
             } catch (ignored) {}
           }
-          // Only the try the asking is on moves it forward. An earlier try
-          // coming back refused after the asking has gone past it says nothing
-          // the asking does not already know, and acting on it would spend
-          // every try that is left at once.
+          // Only the current try moves things forward; an older try's late refusal is ignored.
           probe.onerror = function () {
             if (state.settled) return
             if (state.latest !== n) return
@@ -449,10 +305,8 @@
           var state = plateState(node)
           if (!state) return false
           if (state.settled) return true
-          // The address the browser's own event carried on the first failure,
-          // so a retry of a retry asks for the original file rather than
-          // stacking another query onto the last, and the report at the end
-          // names what every earlier report of this file was filed under.
+          // The address from the first failure, so retries don't stack queries and the final
+          // report uses the same name as earlier reports.
           if (!state.src) state.src = src
           if (!state.watched) {
             state.watched = true
@@ -460,10 +314,8 @@
               plateSettle(state)
             })
           }
-          // The asking has tries and a clock of its own, and it makes them on
-          // images of its own. An error raised on the element after it has
-          // started belongs to the element's own request rather than to a try,
-          // so it is not allowed to move the asking along.
+          // Errors on the visible image after retrying starts come from its own request, not a
+          // try, so they're ignored.
           if (state.tries > 0) return true
           plateLost(state)
           return true
@@ -472,10 +324,8 @@
           event.preventDefault()
           reloadOnce()
         })
-        // An extension injects its scripts into the page, so a rejection thrown
-        // inside one arrives at this handler with nothing of the site in its
-        // stack. A stack naming only extension scripts describes the visitor's
-        // browser; one carrying a single site frame is the site's.
+        // An extension's scripts run inside the page, so a stack made only of extension
+        // frames is the visitor's browser, not this site. One site frame makes it the site's.
         function extensionOnly(stack) {
           var schemes = String(stack || '').match(/[a-z][a-z0-9+.-]*:\/\//gi)
           if (!schemes) return false
@@ -485,60 +335,18 @@
           }
           return true
         }
-        // The other half of that rule, for the throws that arrive with no stack
-        // to read. `extensionOnly` decides by where the frames point, and a
-        // rejection raised inside an extension's own messaging call often
-        // carries no frames at all - Safari on iOS hands one over with an empty
-        // stack, so the scheme test sees nothing and the error is filed as this
-        // site's. One came off the home page on 2026-09-15 saying "Invalid call
-        // to runtime.sendMessage(). Tab not found." against a page that renders
-        // and answers, and it arrived with no stack and nothing else in it.
-        //
-        // What is left to read is the message, and these messages name an API
-        // that exists only in an extension. `runtime.sendMessage`, `tabs.connect`
-        // and the ports behind them are reachable from a content script and from
-        // nowhere on a page; this site calls none of them, ships no dependency
-        // that does, and could not reach one if it tried. So a message naming
-        // one describes the visitor's browser rather than the site, exactly as a
-        // stack of `extension://` frames does, and it is held for the same
-        // reason: there is no fault here to fix, and no ticket it could file
-        // that would ever say more than the extension's own words.
-        //
-        // The list is spelled out rather than matched loosely, because this is
-        // the reporter choosing what never reaches the collector and a rule that
-        // widened would take real faults with it silently.
+        // The same rule for errors with no stack, judged by message. These APIs exist only
+        // inside browser extensions (Safari on iOS reports them with an empty stack), and this
+        // site never calls them. The list is exact, so the filter can't grow to hide real errors.
         var EXTENSION_API =
           /\b(?:chrome|browser|runtime|tabs|extension)\.(?:sendMessage|connect|onMessage|onConnect)\b|\bExtension context invalidated\b|\bReceiving end does not exist\b|\bThe message port closed before a response was received\b/
         function extensionApi(message) {
           return EXTENSION_API.test(String(message == null ? '' : message))
         }
-        // What the browser hands over when it has decided not to say. A throw
-        // inside a script from another origin that was not fetched in CORS mode
-        // is muted: the message becomes "Script error.", the file is blanked,
-        // the line and column are zeroed and no error object comes with it. So
-        // there is no message to group on, no file to open and no stack to
-        // read - and there never will be, because the muting is the browser's
-        // policy rather than a detail this page dropped.
-        //
-        // Nothing this site serves can arrive that way. The bundle is
-        // same-origin and the build marks it `crossorigin` besides, and the
-        // analytics tracker is written with the attribute against a reply that
-        // sends `Access-Control-Allow-Origin`, so both report what they throw in
-        // full. The page fetches no third script from anywhere. What is left
-        // able to mute is whatever an extension or an in-app browser's host has
-        // injected, which is not this site's code and is not fixable here.
-        //
-        // Filed, it is a ticket with nothing in it: one came off `/app` on
-        // 2026-09-11 from Safari on an iPhone and said "Script error." and not
-        // one thing more, against a page that renders and signs in. Nor does it
-        // ever accumulate into something clearer - every recurrence is the
-        // identical empty message, so it groups with itself forever and reads as
-        // one fault nobody has diagnosed rather than as a class of thing that
-        // cannot be.
-        //
-        // So it is held instead, and told what the page had loaded from
-        // elsewhere without the attribute, which is the most that can honestly
-        // be said about it. A live console still shows that something threw.
+        // "Script error." is what a browser reports when a script from another site throws and
+        // hides every detail. This site's own scripts are all CORS-enabled and report in full,
+        // so a muted error comes from something injected, like an extension. It is held back
+        // (still shown in a live console) with a list of the page's non-CORS scripts.
         function muted(event) {
           return (
             (!event.message || event.message === 'Script error.') &&
@@ -547,13 +355,8 @@
             !event.error
           )
         }
-        // The scripts on the page a mute could have come from: another origin,
-        // and no `crossorigin` on them to unmute it. Naming the hosts is worth
-        // more than naming none, and an empty list is itself the answer - it
-        // means nothing on the page accounts for the throw, so something
-        // injected it and left. On this site that is the expected answer, and a
-        // host appearing in it is the finding: it would mean a tag reached the
-        // page without the attribute.
+        // Scripts from other sites with no `crossorigin` attribute, which could cause a muted
+        // error. An empty list (the expected answer here) means something injected it.
         function opaqueHosts() {
           var hosts = []
           try {
@@ -567,10 +370,8 @@
           } catch (ignored) {}
           return hosts
         }
-        // A request the page makes writes its own failure to the console when it
-        // fails, and a collector that cannot be reached would then be the loudest
-        // thing on the page. The same request issued inside a worker writes
-        // nothing, so reports travel that way while the page is alive.
+        // A failed request logs its own error to the console, so reports go through a worker,
+        // whose requests log nothing.
         var unloading = false
         var worker = null
         var workerFailed = false
@@ -588,8 +389,7 @@
           return worker
         }
         function send(body) {
-          // On the way out the worker dies with the page, and the console goes
-          // with it, so the beacon's survival is worth more than its silence.
+          // When the page is closing the worker dies with it, so use the beacon instead.
           if (!unloading) {
             var channel = transport()
             if (channel) {
@@ -636,19 +436,15 @@
             )
           } catch (ignored) {}
         }
-        // The last thing a document says before it is replaced. The reports
-        // usually travel in a worker so that a collector that cannot be reached
-        // is not the loudest thing on the page, and a worker dies with the
-        // document that made it, so a notice issued on the way into a reload
-        // goes by the beacon that outlives a navigation instead.
+        // The last report before the page is replaced goes by beacon, because the worker dies
+        // with the page.
         function reportFinal(kind, message) {
           var live = unloading
           unloading = true
           report(kind, message)
           unloading = live
         }
-        // Safari writes a stack without the message line, so an Error only
-        // names its own failure here if the message is carried in beside it.
+        // Safari's stack has no message line, so the message is added beside it.
         function flatten(args, from) {
           var parts = []
           for (var i = from; i < args.length; i += 1) {
@@ -681,20 +477,13 @@
                 }
                 if (event.target.tagName === 'LINK' && event.target.rel === 'stylesheet') {
                   var built = event.target.getAttribute('data-sheet-retry')
-                  // Every try describes the same file, and whether that file
-                  // ever arrived is not known until the last of them is over,
-                  // so the recovery makes the report when it gives up and this
-                  // handler makes none. A link with no href to ask for again
-                  // has nothing to recover and falls through to be filed here.
+                  // The retry code reports when it gives up, so nothing is reported here. A link
+                  // with no href can't be retried and is reported here.
                   if (recoverStylesheet(built || event.target.getAttribute('href'))) return
                 }
                 if (event.target.tagName === 'IMG') {
-                  // Every try describes the same file, and whether that file
-                  // ever arrived is not known until the last of them is over,
-                  // so the recovery makes the report when it gives up and this
-                  // handler makes none. An image with no src to ask for again,
-                  // or one another origin serves, has nothing to recover and
-                  // falls through to be filed here.
+                  // The retry code reports when it gives up, so nothing is reported here. An image
+                  // with no src, or from another site, can't be retried and is reported here.
                   if (recoverImage(event.target, src)) return
                 }
                 report(
@@ -739,9 +528,8 @@
             if (!loud) event.preventDefault()
           }
         })
-        // A library writing to these is addressing whoever maintains the site
-        // rather than whoever is reading the page, so the message travels to the
-        // Pi instead of to the visitor's console.
+        // Library console messages are meant for the site's maintainer, so they go to the
+        // report endpoint instead of the visitor's console.
         ;['error', 'warn', 'trace'].forEach(function (level) {
           var original = console[level]
           console[level] = function () {
@@ -770,14 +558,9 @@
               },
               function (error) {
                 if (error && error.name === 'AbortError') throw error
-                // A bare 'Load failed' from Safari or 'Failed to fetch' from
-                // Chrome is the browser's network layer saying the request did
-                // not leave the device or the reply did not come back - a
-                // blocker on the way out, a page hidden mid-flight, a dropped
-                // connection - and it names no defect the site can fix. Every
-                // reader of this endpoint handles the null underneath it and
-                // the uptime monitor reads the same path from outside, so the
-                // report is swallowed for the same reason AbortError is.
+                // A bare 'Load failed' (Safari) or 'Failed to fetch' (Chrome) means the request
+                // never left or the reply never came back. It names no defect the site can fix,
+                // and callers already handle the null, so it is swallowed like AbortError.
                 var message = error && error.message ? error.message : String(error)
                 if (message === 'Load failed' || message === 'Failed to fetch') throw error
                 report('network', message + ' fetching ' + target.split('?')[0])
@@ -788,11 +571,8 @@
         }
       })()
     </script>
-    <!-- Traffic analytics. The site key is public by design: it says which
-         site a hit belongs to, and the collector accepts it only from this
-         site's own origins. It is attached after the load event rather than
-         with the document, so third-party code cannot take the main thread
-         while the reader is still waiting for the first screen. -->
+    <!-- Traffic analytics. The site key is public on purpose: the collector only accepts it
+         from this site. It loads after the page does, so it can't slow the first screen. -->
     <script>
       addEventListener('load', function () {
         var tracker = document.createElement('script')

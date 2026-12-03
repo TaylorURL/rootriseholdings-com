@@ -61,10 +61,8 @@ export default {
         'raise-hi': 'var(--ds-raise-hi)',
         lift: 'var(--ds-lift)',
       },
-      /* Display type tightens a little as it grows, so the tracking scale runs
-         negative and the largest step is the tightest. The kit sets its type at
-         normal spacing, so the steps are shallow. Nothing tracks wider than
-         normal except the uppercase micro-labels, which take the `label` step. */
+      /* Large type is set a little tighter, so the scale runs negative. Only the uppercase
+         micro-labels track wider than normal, using the `label` step. */
       letterSpacing: {
         tightest: '-0.04em',
         tighter: '-0.028em',

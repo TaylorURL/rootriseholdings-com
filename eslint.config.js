@@ -21,15 +21,13 @@ export default defineConfig([
       parserOptions: { ecmaVersion: 'latest', ecmaFeatures: { jsx: true }, sourceType: 'module' },
     },
     rules: {
-      // Plain no-undef does not resolve a JSX element name, so a component that
-      // is referenced but never imported builds clean and throws in the browser.
-      // These two teach the linter to read JSX as the references it compiles to.
+      // Plain no-undef misses a JSX component that's used but never imported, so the build
+      // passes and the browser throws. These two rules make the linter catch it.
       'react/jsx-no-undef': 'error',
       'react/jsx-uses-vars': 'error',
       'react/jsx-uses-react': 'off',
-      // jsx-uses-vars above is what marks a binding used once JSX renders it.
-      // The capitalized patterns are broader than that rule: they exempt every
-      // binding named like a component, including ones nothing renders.
+      // jsx-uses-vars marks a component used once JSX renders it; the capitalized patterns
+      // go further and exempt anything named like a component, even if nothing renders it.
       'no-unused-vars': [
         'error',
         {
@@ -38,9 +36,8 @@ export default defineConfig([
           caughtErrorsIgnorePattern: '^_',
         },
       ],
-      // A context module exports its provider beside the hook that reads it, which
-      // is how all three contexts here are written. Naming the hooks keeps fast
-      // refresh's warning pointed at accidental exports rather than at the pattern.
+      // Each context file exports its provider next to its hook. Listing the hooks keeps the
+      // fast refresh warning for exports that are really mistakes.
       'react-refresh/only-export-components': [
         'error',
         {

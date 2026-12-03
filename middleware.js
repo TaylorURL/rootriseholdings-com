@@ -1,12 +1,7 @@
 /**
- * Holds the site offline while TaylorURL has it paused, and lets every page
- * through the rest of the time.
- *
- * TaylorURL pauses a client's site once an invoice is a week past due and
- * lifts the pause a few minutes after it is paid. The answer comes from its
- * own endpoint, and anything short of a clear yes from there - an error, a
- * slow reply, no reply - leaves the site up, so trouble on that side never
- * takes this site down with it.
+ * Shows the paused page while TaylorURL has the site paused for a late invoice, and lets
+ * every page through otherwise. Anything short of a clear "paused" answer (an error, a slow
+ * reply) keeps the site up, so trouble on TaylorURL's side never takes this site down.
  */
 
 const SITE = 'rootriseholdings.com'
@@ -19,8 +14,7 @@ const WAIT_MS = 1500
 const REMEMBER_MS = 60 * 1000
 
 export const config = {
-  // Pages, not files: a path ending in an extension is a script, a style, an
-  // image or a font, and none of those needs the question asked.
+  // Only pages are checked; a path with a file extension is an asset.
   matcher: ['/((?!.*\\.[^/]*$).*)'],
 }
 
