@@ -115,7 +115,7 @@ export const FOOTER_LINKS = [
  * link to TradingView on a page a reader can reach. It offers a mark drawn on
  * the chart pane as one way of meeting that, which puts another company's logo
  * on the desk's own charts; this is the other way, and it is why the mark is
- * turned off in `lwcTheme`. Remove this and the charts are no longer licensed,
+ * turned off in `LWCThemeUtility`. Remove this and the charts are no longer licensed,
  * so the two move together.
  */
 export const CHART_CREDIT = {
