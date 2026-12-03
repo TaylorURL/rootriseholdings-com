@@ -4,7 +4,11 @@ import { SETTLED, signalStats } from '../lib/signals/model.js'
 import { fetchLastSweep, fetchSignals } from '../lib/signals/remote.js'
 import { describeFeedFailure } from '../lib/marketData/chartFeed.js'
 import { loadPreferences, savePreferences } from '../lib/signals/store.js'
-import { describeSignal, notificationState, sendNotification } from '../lib/alerts/notify.js'
+import {
+  describeSignal,
+  notificationState,
+  sendNotification,
+} from '../services/alerts/NotifyService.js'
 import {
   INSTRUMENT_META,
   decimalsForInstrument,
