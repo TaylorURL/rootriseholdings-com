@@ -1,38 +1,10 @@
 /**
- * Instrument registry — everything the desk prices, and the smaller set it acts on.
- *
- * Three postures live here. The four primaries are the Smart-Money-Concepts
- * playbook's own: they are what the marketing pages draw and what the briefing
- * reads. The FX watch pairs are read for sentiment context and never executed.
- * Everything else is the rest of the book the desk holds — priced on the
- * markets screen, charted, and available to the journal.
- *
- * Whether a call is published against an instrument is a fourth thing, and it
- * is `swept`. It used to be the same flag as `isPrimary`, which meant the desk
- * silently published nothing on the FX majors it trades every day — structure
- * was read, a setup formed, and no call was ever written down. They are
- * separate now because they answer different questions: `isPrimary` is about
- * what the site puts in front of a reader, `swept` is about what the engine
- * costs.
- *
- * That cost is why the swept set is not simply everything tradeable. A sweep
- * reads each swept instrument at its execution timeframe and both bias
- * timeframes, so it is three feed reads per instrument per pass, and a pass
- * runs every two minutes. Nine swept instruments is twenty-seven reads a pass;
- * the whole book would be near a hundred, against upstreams that answer a
- * datacentre address with a throttle. Adding a pair here is a real decision
- * with a real price, which is why it is one flag on one line rather than a
- * filter that quietly grows.
- *
- * `providerSymbol` is the ticker the market data layer requests. When the site
- * holds a market data key the market function answers these from OANDA's CFD
- * instruments — the metals price there as spot XAU_USD and XAG_USD, the numbers
- * the prop platforms quote. The public feed carries no spot metal series at
- * all, so it prices them off the COMEX front months and the market function
- * rebases those series onto a keyless spot print before they leave the origin;
- * the venue badge names which of the three answered. Every other entry is the
- * instrument itself, so no price on any surface stands in for something the
- * desk is not looking at.
+ * Every instrument the desk prices. `isPrimary` marks the four the marketing pages and the
+ * briefing show; FX watch pairs are read for context only; the rest are priced and journalled.
+ * `swept` marks what the sweep publishes calls on. Each swept instrument costs three feed reads
+ * every two minutes, so add one only on purpose.
+ * `providerSymbol` is the ticker the feed asks for; metals use COMEX futures, which the market
+ * function shifts onto spot.
  */
 
 /** What each currency code is called in an instrument's long name. */
@@ -51,11 +23,8 @@ const CURRENCY_NAMES = {
 const BOOK_NOTE = 'Priced and journalled on the desk. Calls publish on the primaries only.'
 
 /**
- * One FX pair in the desk's own shape.
- *
- * A yen quote moves in hundredths of a yen and every other quote in
- * hundred-thousandths, which is the precision the pair trades in rather than a
- * display choice, so the tick follows the quoted currency.
+ * One FX pair in the desk's shape. Yen pairs tick in hundredths, the rest in
+ * hundred-thousandths: the precision each pair trades in.
  *
  * @param {string} symbol - six-letter pair, e.g. EURJPY
  * @param {object} [posture] - the fields the playbook sets differently
@@ -167,8 +136,7 @@ export const INSTRUMENTS = [
   fxPair('GBPUSD', { swept: true }),
   fxPair('AUDUSD', { swept: true }),
   fxPair('NZDUSD', watching('Monitor only. A risk-sentiment proxy.')),
-  // The public feed's own name for dollar-yen predates the six-letter form and
-  // is the one both fallback venues answer to.
+  // JPY=X is the feed's own name for dollar-yen, and both fallback venues answer to it.
   fxPair('USDJPY', {
     ...watching('Monitor only. Corroborates the dollar index and is never executed.'),
     providerSymbol: 'JPY=X',
@@ -273,16 +241,8 @@ export const INSTRUMENT_META = INSTRUMENTS.reduce((map, entry) => {
 }, {})
 
 /**
- * The side a playbook restriction leaves open, and what to call it.
- *
- * A constraint is one field on one instrument and it has to hold in five
- * places: the engine that mints a call, the validator that accepts a journal
- * entry, the form that fills one in, the narrator that explains a read, and the
- * badge on the markets screen. Written out five times it only ever held in the
- * direction somebody remembered to write out five times - a restriction to
- * shorts was refused everywhere and one to longs was silently ignored
- * everywhere, so setting the field did nothing and nothing said so. Asking here
- * instead means a constraint holds by being set.
+ * The one place a side restriction is checked. The engine, journal validator, trade form,
+ * narrator and markets badge all ask here, so long and short limits behave the same.
  *
  * @param {'LONG'|'SHORT'|null|undefined} constraint
  * @param {'BUY'|'SELL'} side

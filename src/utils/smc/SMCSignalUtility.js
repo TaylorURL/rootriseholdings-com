@@ -6,13 +6,9 @@ import { RISK_RULES, computeRewardToRisk } from '../../constants/risk/RiskRuleCo
 import { MAX_REVERSAL_RISK, MIN_CONTINUATION_SCORE, scoreStructure } from './SMCScoreUtility.js'
 
 /**
- * The trade call a structure read implies.
- *
- * A structure read says where price is. A call says what to do about it, in
- * the numbers an order ticket needs: side, entry, stop, targets. Most reads
- * imply no call at all, and refusing those is the point — the gate below is
- * the same one the desk's chart annotations fire on, so the site publishes
- * what the chart draws rather than everything the chart could have drawn.
+ * The trade call a structure read implies: side, entry, stop and targets. Most reads imply
+ * none. The gate is the same one the chart annotations use, so the site publishes what the
+ * chart draws.
  *
  * @typedef {object} TradeCall
  * @property {'BUY'|'SELL'} side
@@ -27,86 +23,30 @@ import { MAX_REVERSAL_RISK, MIN_CONTINUATION_SCORE, scoreStructure } from './SMC
  * @property {string[]} reasons - what the read says, in the order it says it
  */
 
-/**
- * Room past the broken swing where the stop sits, in ATRs.
- *
- * Three tenths of an ATR is inside the noise it is meant to sit outside of. A
- * swing is where price already turned, so it is the level price returns to
- * test, and a stop a third of an ATR beyond it is taken out by the test rather
- * than by the trade being wrong. Measured over five thousand hourly bars on
- * thirty instruments, widening this to 1.2 ATR moves the hit rate from 22 per
- * cent to 30 while costing each winner some of its R, and the trade is worth
- * making: the same book goes from losing 281R to making 106R.
- */
+// Stop room past the swing, in ATRs. A tighter stop gets hit when price retests the swing.
+// Over 5,000 hourly bars on 30 instruments, 1.2 raised the hit rate from 22% to 30%.
 const STOP_BUFFER_ATR = 1.2
 
-/**
- * Where the target and the runners sit on the impulse, as fib extensions.
- *
- * The target used to be the leg's own extreme, which is the level the break
- * came from - so by the time a break is confirmed and retested, price is
- * frequently already sitting on it. That produced two failures at once: the
- * setups worth taking were refused for paying too little, and the ones that
- * cleared the minimum were paying it over a distance price had just travelled.
- * The first extension is far enough to be worth the risk and near enough to be
- * reached, so every level the desk now names sits beyond the leg rather than
- * inside it.
- */
+// Targets as extensions of the impulse, so every target sits beyond the leg, not on it.
 const TARGET_EXTENSIONS = { primary: 1.618, runner: 2.0, farRunner: 2.618 }
 
-/**
- * Pullback depths a setup may be taken from.
- *
- * A shallow pullback is a trend that has not yet given anything back, which
- * reads as strength and prices as a poor entry: there is no discount to enter
- * at, so the stop sits far from the fill and the trade pays for it. Healthy is
- * the only depth that earned its place over the sample.
- */
+// Only a healthy pullback gives a discount to enter at; it was the only depth that paid.
 const TRADEABLE_PULLBACKS = new Set(['Healthy'])
 
-/**
- * Retest states a setup may be taken from.
- *
- * A break nothing came back to test is a break nothing has confirmed. Requiring
- * the retest to have been made and held is the single gate that most separates
- * the calls that paid from the calls that did not, and it is the one an SMC
- * playbook would state first.
- */
+// Only a break that was retested and held: the gate that best split winners from losers.
 const TRADEABLE_RETESTS = new Set(['Retested'])
 
 /** Breaks decisive enough to act on. */
 const TRADEABLE_STRENGTH = new Set(['Strong', 'Moderate'])
 
-/**
- * The alignments that argue against a side, per side.
- *
- * What this gate refuses is opposition, not the absence of agreement. It used
- * to require a reading on the side - 'Full Bull' or 'Partial Bull' to buy -
- * which reads as prudence and is not: 'Mixed' is what `alignmentOf` returns
- * whenever the three timeframes fail to reach a two-thirds majority, so a
- * single neutral higher timeframe was enough to veto a setup that had cleared
- * every other gate the desk states. It refused the desk's own criteria, which
- * is a different thing from refusing a bad setup.
- *
- * Alignment is already priced. `scoreStructure` adds five to continuation when
- * the higher timeframes agree, ten to reversal risk when they fully oppose and
- * five when they partly do, and the continuation floor and reversal ceiling
- * then decide. Vetoing on the same reading counted it twice, and the second
- * count was absolute where the first was proportionate - so a mixed read cost
- * a setup its five points and then discarded it anyway, whatever the other
- * ninety-five said.
- */
+// Alignments that oppose each side. Only opposition vetoes: `scoreStructure` already scores
+// alignment, so vetoing "Mixed" too would count it twice.
 const OPPOSING_ALIGNMENTS = {
   BUY: new Set(['Full Bear', 'Partial Bear']),
   SELL: new Set(['Full Bull', 'Partial Bull']),
 }
 
-/**
- * The grade a call carries.
- *
- * Both halves have to be there: a high continuation score on a two-to-one is
- * an ordinary setup, and a five-to-one off a weak read is a lottery ticket.
- */
+// A grade needs both a strong read and a good reward-to-risk.
 function gradeFor(continuation, rewardToRisk) {
   if (continuation >= 90 && rewardToRisk >= 3.0) return 'A+'
   if (continuation >= 80 && rewardToRisk >= 2.5) return 'A'

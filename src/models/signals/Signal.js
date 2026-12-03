@@ -1,28 +1,9 @@
 /**
- * The signal record, and how a signal is scored once the tape has answered it.
- *
- * A call the desk publishes is a claim about what price does next, and the
- * only honest way to hold it is to write it down before the answer arrives and
- * score it against the bars that follow. So a signal stores the four numbers
- * it was published with and never re-reads them; the outcome is derived by
- * walking the candles printed after it, not by asking the engine what it
- * thinks now.
- *
- * Scoring runs in the order a trade actually happens. Price has to reach the
- * entry before anything else counts - a call that never filled is not a loss,
- * it is a call that did not become a trade. After a fill, whichever of the
- * stop and the target the tape touches first is the result. When one bar spans
- * both, the stop is taken: inside a bar there is no way to know which side
- * printed first, and a record that resolves its own ambiguities in its own
- * favour is worth nothing to anyone deciding whether to pay for it.
- *
- * The bar that fills the call is read the same way and for the same reason. It
- * can reach the target too, and whether it did so before or after touching the
- * entry is exactly as unknowable as the stop-and-target case - so the target
- * does not count on the fill bar. The stop still does. That asymmetry is the
- * point: both unknowables are resolved against the call rather than one each
- * way, because the alternative is a record that books a bar which spiked to
- * the target and only then sold off through the entry as a win.
+ * A published call, and how it is scored. A call keeps the four numbers it was published with
+ * and is scored only against the bars printed after it.
+ * Price must reach the entry first (a call that never fills is not a loss); then whichever of
+ * stop or target is touched first wins. If one bar touches both, the stop counts, and the
+ * target never counts on the bar that filled the call: ties go against the call.
  *
  * @typedef {object} Signal
  * @property {string} id
@@ -58,23 +39,9 @@ function nextId(at) {
 }
 
 /**
- * What makes two calls the same call.
- *
- * It is the setup, not the ticket. The four numbers an order needs used to be
- * the key, and three of them move underneath a setup that has not changed: the
- * entry is the live price, so it is different on every pass, and the stop
- * carries an ATR that drifts with each bar. A setup standing for an hour was
- * therefore a new fingerprint every time the sweep looked at it, the record
- * filled with near-identical rows, and the index meant to stop exactly that
- * could not, because the fingerprints genuinely differed.
- *
- * The target is the one level that is structure alone - the impulse's own
- * extension, fixed by the leg's origin and extreme - and the leg cannot extend
- * while a setup is publishable, because extending it puts the pullback back to
- * nothing and the pullback gate refuses. So the target is constant across
- * exactly the window in which one setup can be called, and moves when the
- * structure behind it moves, which is the definition wanted. Side and setup
- * ride alongside it because one leg can be read two ways.
+ * What makes two calls the same call: symbol, timeframe, side, setup and target. The entry
+ * and stop move on every pass; the target is fixed by the structure while a setup can be
+ * published, so it changes only when the structure does.
  */
 export function signalFingerprint({ symbol, timeframe, side, setup, target }) {
   const round = (value) => Number(value).toPrecision(8)
@@ -82,13 +49,8 @@ export function signalFingerprint({ symbol, timeframe, side, setup, target }) {
 }
 
 /**
- * The venue is recorded because a level is only a number against the feed that
- * produced it. The desk prices gold three ways - a broker's spot CFD, a COMEX
- * future shifted onto spot, and a second venue's native spot print - and they
- * do not agree to the dollar, or in the futures case to sixty-five of them. A
- * call minted on one of them and scored against another is scored against
- * prices that never existed on its own scale, which is how a target that never
- * traded gets booked as a win.
+ * Creates a call. The venue is stored because gold's venues differ by up to $65, so a call is
+ * only scored against the feed it was read from.
  *
  * @param {object} args
  * @param {string} args.symbol
@@ -164,9 +126,8 @@ export function resolveSignal(signal, candles, now = Date.now()) {
       filledAt = candle.time
       filledHere = true
     }
-    // A bar spanning both sides is read as the stop, because the order the two
-    // printed inside it is not knowable from the bar. The bar that filled the
-    // call cannot pay it out for the same reason.
+    // A bar touching both sides counts as the stop: the order inside a bar is unknown.
+    // For the same reason the fill bar cannot reach the target.
     const hitStop = touched(candle, signal.stop)
     const hitTarget = !filledHere && touched(candle, signal.target)
     if (hitStop) {
@@ -193,11 +154,8 @@ export function resolveSignal(signal, candles, now = Date.now()) {
 export const SETTLED = new Set(['target', 'stop', 'expired'])
 
 /**
- * The record as a scoreboard.
- *
- * The hit rate counts only signals that became trades, because a call price
- * never reached says nothing about whether the read was right. Expiries carry
- * their own count and sit outside the rate entirely.
+ * The record as a scoreboard. The hit rate counts only calls that filled; expiries are
+ * counted separately.
  *
  * @param {Signal[]} signals
  * @returns {object} counts, hit rate and total R
