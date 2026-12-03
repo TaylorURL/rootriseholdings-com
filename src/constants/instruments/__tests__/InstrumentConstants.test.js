@@ -9,11 +9,14 @@ import {
   TRADED_INSTRUMENTS,
   WATCH_ONLY_INSTRUMENTS,
   decimalsForInstrument,
-} from '../src/constants/instruments/InstrumentConstants.js'
-import { oandaInstrumentFor } from '../src/utils/markets/OANDAUtility.js'
-import { FALLBACK_SYMBOLS, VENUE_NAMES } from '../lib/services/quotes/QuoteFallbackService.js'
-import { PUBLISHED_INSTRUMENTS } from '../src/utils/signals/SignalEngineUtility.js'
-import { formatInstrumentPrice } from '../src/utils/formatting/FormatUtility.js'
+} from '../InstrumentConstants.js'
+import { oandaInstrumentFor } from '../../../utils/markets/OANDAUtility.js'
+import {
+  FALLBACK_SYMBOLS,
+  VENUE_NAMES,
+} from '../../../../lib/services/quotes/QuoteFallbackService.js'
+import { PUBLISHED_INSTRUMENTS } from '../../../utils/signals/SignalEngineUtility.js'
+import { formatInstrumentPrice } from '../../../utils/formatting/FormatUtility.js'
 
 const NO_FALLBACK = new Set()
 
