@@ -3,6 +3,7 @@
   "private": true,
   "license": "UNLICENSED",
   "version": "2026.47.0",
+  "description": "Root & Rise, a trading desk's journal, signal record and daily market briefing",
   "type": "module",
   "scripts": {
     "dev": "vite",
