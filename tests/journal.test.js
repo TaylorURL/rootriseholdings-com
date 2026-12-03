@@ -14,7 +14,7 @@ import {
   equityCurve,
   dailyPnl,
   closedTrades,
-} from '../src/lib/journal/stats.js'
+} from '../src/utils/journals/JournalStatsUtility.js'
 import { evaluatePropFirm } from '../src/utils/journals/PropFirmUtility.js'
 import {
   loadJournal,

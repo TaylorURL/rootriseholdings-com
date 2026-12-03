@@ -1,4 +1,4 @@
-import { dailyPnl } from '../../lib/journal/stats.js'
+import { dailyPnl } from './JournalStatsUtility.js'
 import { ctDateKey } from '../../lib/time.js'
 
 /**

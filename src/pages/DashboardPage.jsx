@@ -15,7 +15,7 @@ import { useBriefing } from '../hooks/briefings/useBriefing.js'
 import { SETTLED } from '../lib/signals/model.js'
 import { INSTRUMENT_META } from '../constants/instruments/InstrumentConstants'
 import { SETUP_NAMES } from '../constants/risk/RiskRuleConstants'
-import { closedTrades, equityCurve, summarize } from '../lib/journal/stats.js'
+import { closedTrades, equityCurve, summarize } from '../utils/journals/JournalStatsUtility.js'
 import { DESK_TIME_ZONE, formatCt, sessionForMoment } from '../lib/time.js'
 import { cn } from '../utils/styles/ClassNameUtility'
 import {

@@ -13,7 +13,7 @@ import OpenTradeCard from '../components/journal/OpenTradeCard'
 import { useJournal } from '../context/JournalContext'
 import { INSTRUMENTS, INSTRUMENT_META } from '../constants/instruments/InstrumentConstants'
 import { SETUP_TYPES, SETUP_NAMES, SESSIONS } from '../constants/risk/RiskRuleConstants'
-import { closedTrades, summarize } from '../lib/journal/stats.js'
+import { closedTrades, summarize } from '../utils/journals/JournalStatsUtility.js'
 import { cn } from '../utils/styles/ClassNameUtility'
 import { formatCt } from '../lib/time.js'
 import {

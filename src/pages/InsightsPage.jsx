@@ -45,7 +45,13 @@ import { ChartTooltipShell, TooltipRow } from '../components/charts/ChartTooltip
 import { useJournal } from '../context/JournalContext'
 import { SETUP_TYPES, SESSIONS } from '../constants/risk/RiskRuleConstants'
 import { INSTRUMENT_META, INSTRUMENTS } from '../constants/instruments/InstrumentConstants'
-import { closedTrades, summarize, breakdownBy, dailyPnl, streaks } from '../lib/journal/stats.js'
+import {
+  closedTrades,
+  summarize,
+  breakdownBy,
+  dailyPnl,
+  streaks,
+} from '../utils/journals/JournalStatsUtility.js'
 import { evaluatePropFirm } from '../utils/journals/PropFirmUtility.js'
 import { cn } from '../utils/styles/ClassNameUtility'
 import { formatCt } from '../lib/time.js'
