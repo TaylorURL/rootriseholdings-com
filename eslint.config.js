@@ -55,7 +55,7 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['tests/**/*.js'],
+    files: ['tests/**/*.js', '**/__tests__/**/*.js'],
     languageOptions: { globals: globals.node },
   },
 ])
