@@ -1,20 +1,20 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { deriveTradeCall } from '../src/utils/smc/SMCSignalUtility.js'
-import { alignmentOf, scoreStructure } from '../src/utils/smc/SMCScoreUtility.js'
+import { deriveTradeCall } from '../SMCSignalUtility.js'
+import { alignmentOf, scoreStructure } from '../SMCScoreUtility.js'
 import {
   createSignal,
   resolveSignal,
   signalFingerprint,
   signalStats,
-} from '../src/models/signals/Signal.js'
+} from '../../../models/signals/Signal.js'
 import {
   WITHHELD_REASONS,
   readInstrument,
   scoreAgainstRead,
   sweep,
-} from '../src/utils/signals/SignalEngineUtility.js'
-import { clearCandleCache } from '../src/services/markets/CandleService.js'
+} from '../../signals/SignalEngineUtility.js'
+import { clearCandleCache } from '../../../services/markets/CandleService.js'
 
 /**
  * A structure read that clears every gate, in the shape analyzeStructure
