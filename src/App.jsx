@@ -1,7 +1,7 @@
 import { Suspense, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/auth/AuthContext'
-import { ThemeProvider } from './context/ThemeContext'
+import { ThemeProvider } from './context/themes/ThemeContext'
 import MarketingLayout from './components/marketing/layout/MarketingLayout'
 import ClickRipple from './components/ui/ClickRipple'
 import RoutePending from './components/layout/RoutePending'

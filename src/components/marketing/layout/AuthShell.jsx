@@ -6,7 +6,7 @@ import Eyebrow from '../Eyebrow'
 import Plate from '../Plate'
 import FxTicker from '../FXTicker'
 import { COMPLIANCE, PRODUCT } from '../../../constants/brand/BrandConstants'
-import { useTheme } from '../../../context/ThemeContext'
+import { useTheme } from '../../../context/themes/ThemeContext'
 
 /**
  * The sign-in shell. It sits outside the marketing layout, so it carries its
