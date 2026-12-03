@@ -4,7 +4,7 @@ import MethodSection from '../../components/marketing/home/MethodSection'
 import PlatformSection from '../../components/marketing/home/PlatformSection'
 import LiveMarketSection from '../../components/marketing/home/LiveMarketSection'
 import TrustSection from '../../components/marketing/home/TrustSection'
-import FaqSection from '../../components/marketing/home/FaqSection'
+import FaqSection from '../../components/marketing/home/FAQSection'
 import ClosingCta from '../../components/marketing/ClosingCTA'
 
 /**
