@@ -45,7 +45,7 @@ export default defineConfig([
         'error',
         {
           allowConstantExport: true,
-          allowExportNames: ['useAuth', 'useJournal', 'useSignals', 'useTheme', 'usePointerGlow'],
+          allowExportNames: ['useAuth', 'useJournal', 'useSignals', 'useTheme'],
         },
       ],
     },
