@@ -4,7 +4,7 @@ import PageHeader from '../components/ui/PageHeader'
 import DailyBriefing from '../components/briefing/DailyBriefing'
 import { RuleLabel } from '../components/ui/Figures'
 import DayStateBanner from '../components/journal/DayStateBanner'
-import { useJournal } from '../context/JournalContext'
+import { useJournal } from '../context/journals/JournalContext'
 import { useBriefing } from '../hooks/briefings/useBriefing.js'
 
 /**

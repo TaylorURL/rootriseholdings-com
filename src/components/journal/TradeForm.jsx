@@ -18,7 +18,7 @@ import {
 } from '../../models/journals/Trade.js'
 import { evaluateTradeGate } from '../../utils/journals/JournalRuleUtility.js'
 import { sessionForMoment } from '../../utils/time/DeskTimeUtility.js'
-import { useJournal } from '../../context/JournalContext'
+import { useJournal } from '../../context/journals/JournalContext'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import {
   formatCurrency,

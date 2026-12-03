@@ -1,4 +1,4 @@
-import { JournalProvider } from '../../context/JournalContext'
+import { JournalProvider } from '../../context/journals/JournalContext'
 import { SignalsProvider } from '../../context/SignalsContext'
 
 /**

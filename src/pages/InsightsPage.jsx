@@ -42,7 +42,7 @@ import Card from '../components/ui/Card'
 import { Figure, FigureRow, RuleLabel, RULE_LABEL } from '../components/ui/Figures'
 import Badge from '../components/ui/Badge'
 import { ChartTooltipShell, TooltipRow } from '../components/charts/ChartTooltip'
-import { useJournal } from '../context/JournalContext'
+import { useJournal } from '../context/journals/JournalContext'
 import { SETUP_TYPES, SESSIONS } from '../constants/risk/RiskRuleConstants'
 import { INSTRUMENT_META, INSTRUMENTS } from '../constants/instruments/InstrumentConstants'
 import {

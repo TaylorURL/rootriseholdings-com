@@ -4,7 +4,7 @@ import Badge from '../ui/Badge'
 import { Figure, FigureRow } from '../ui/Figures'
 import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants'
 import { computeRealisedR } from '../../constants/risk/RiskRuleConstants'
-import { useJournal } from '../../context/JournalContext'
+import { useJournal } from '../../context/journals/JournalContext'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 import {
