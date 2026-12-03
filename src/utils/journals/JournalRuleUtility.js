@@ -1,6 +1,6 @@
 import { RISK_RULES } from '../../constants/risk/RiskRuleConstants.js'
 import { ctDateKey } from '../time/DeskTimeUtility.js'
-import { meetsMinimumRR } from '../../models/journals/Trade.js'
+import { meetsMinimumRR } from './TradeUtility.js'
 
 /** Every page uses these, so all screens agree on whether trading is open. */
 

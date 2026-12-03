@@ -14,7 +14,7 @@ import {
   closeTrade as closeTradeModel,
   validateTradeDraft,
   deriveTradeNumbers,
-} from '../../models/journals/Trade.js'
+} from '../../utils/journals/TradeUtility.js'
 import { computeDayState, evaluateTradeGate } from '../../utils/journals/JournalRuleUtility.js'
 import { ctDateKey } from '../../utils/time/DeskTimeUtility.js'
 

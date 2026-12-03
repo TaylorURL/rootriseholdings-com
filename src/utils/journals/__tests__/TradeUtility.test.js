@@ -6,7 +6,7 @@ import {
   validateTradeDraft,
   deriveTradeNumbers,
   suggestedSize,
-} from '../Trade.js'
+} from '../TradeUtility.js'
 import { computeDayState, evaluateTradeGate } from '../../../utils/journals/JournalRuleUtility.js'
 import {
   summarize,
