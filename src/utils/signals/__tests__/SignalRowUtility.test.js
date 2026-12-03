@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { fromRow, toRow } from '../src/utils/signals/SignalRowUtility.js'
+import { fromRow, toRow } from '../SignalRowUtility.js'
 import {
   loadPreferences,
   savePreferences,
-} from '../src/services/signals/SignalPreferenceService.js'
+} from '../../../services/signals/SignalPreferenceService.js'
 
 /** A signal in the engine's own shape, with every optional field populated. */
 function signal(overrides = {}) {
