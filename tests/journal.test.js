@@ -15,7 +15,7 @@ import {
   dailyPnl,
   closedTrades,
 } from '../src/lib/journal/stats.js'
-import { evaluatePropFirm } from '../src/lib/journal/propFirm.js'
+import { evaluatePropFirm } from '../src/utils/journals/PropFirmUtility.js'
 import {
   loadJournal,
   saveJournal,
