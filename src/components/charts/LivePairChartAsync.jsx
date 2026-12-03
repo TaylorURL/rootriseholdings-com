@@ -1,7 +1,7 @@
 import { Suspense, forwardRef, lazy, useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { Skeleton, SkeletonRegion } from '../ui/Skeleton'
-import { ChunkErrorBoundary, withChunkReload } from '../../lib/routing/lazyRoute.jsx'
+import { ChunkErrorBoundary, withChunkReload } from '../../services/routes/LazyRouteService.jsx'
 import { useInstrumentQuote } from '../../hooks/markets/useInstrumentQuotes.js'
 import { useArrived } from '../../hooks/motion/useArrived.js'
 

@@ -5,7 +5,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import MarketingLayout from './components/marketing/layout/MarketingLayout'
 import ClickRipple from './components/ui/ClickRipple'
 import RoutePending from './components/layout/RoutePending'
-import { ChunkErrorBoundary } from './lib/routing/lazyRoute.jsx'
+import { ChunkErrorBoundary } from './services/routes/LazyRouteService.jsx'
 import { useRouteMeta } from './lib/routing/routeMeta.js'
 import {
   HomePage,
