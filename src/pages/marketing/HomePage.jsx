@@ -5,7 +5,7 @@ import PlatformSection from '../../components/marketing/home/PlatformSection'
 import LiveMarketSection from '../../components/marketing/home/LiveMarketSection'
 import TrustSection from '../../components/marketing/home/TrustSection'
 import FaqSection from '../../components/marketing/home/FaqSection'
-import ClosingCta from '../../components/marketing/ClosingCta'
+import ClosingCta from '../../components/marketing/ClosingCTA'
 
 /**
  * The ground each band sits on is decided here rather than inside the sections,

@@ -4,7 +4,7 @@ import { Section } from '../../components/marketing/Section'
 import PageMasthead from '../../components/marketing/layout/PageMasthead'
 import MarketingButton from '../../components/marketing/MarketingButton'
 import AuthField from '../../components/marketing/AuthField'
-import ClosingCta from '../../components/marketing/ClosingCta'
+import ClosingCta from '../../components/marketing/ClosingCTA'
 import { COMPLIANCE } from '../../constants/brand/BrandConstants'
 import { loadSupabase } from '../../lib/supabase'
 
