@@ -10,7 +10,7 @@ import {
   validateTradeDraft,
   deriveTradeNumbers,
 } from '../models/journals/Trade.js'
-import { computeDayState, evaluateTradeGate } from '../lib/journal/rules.js'
+import { computeDayState, evaluateTradeGate } from '../utils/journals/JournalRuleUtility.js'
 import { ctDateKey } from '../lib/time.js'
 
 /**

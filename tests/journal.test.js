@@ -7,7 +7,7 @@ import {
   deriveTradeNumbers,
   suggestedSize,
 } from '../src/models/journals/Trade.js'
-import { computeDayState, evaluateTradeGate } from '../src/lib/journal/rules.js'
+import { computeDayState, evaluateTradeGate } from '../src/utils/journals/JournalRuleUtility.js'
 import {
   summarize,
   breakdownBy,
