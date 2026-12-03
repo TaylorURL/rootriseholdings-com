@@ -2,7 +2,7 @@
  * The journal as the account holds it.
  *
  * One row per user in `public.journals`, carrying the same versioned document
- * `store.js` writes to local storage. Keeping the two in the same shape is the
+ * JournalStoreService writes to local storage. Keeping the two in the same shape is the
  * point: the browser copy stays a cache that works offline and on a signed-out
  * page, the account copy is the record, and moving between them is a copy
  * rather than a translation.

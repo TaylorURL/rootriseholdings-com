@@ -78,7 +78,7 @@ const NO_FEED_BODY = 'Candle feed unreachable right now.'
  * @param {object} args
  * @param {Date} args.now
  * @param {object} args.resources - {calendar, dxy, reads, quotes}
- * @param {object} args.dayState - journal day state (rules.js)
+ * @param {object} args.dayState - journal day state (JournalRuleUtility)
  * @param {object | null} args.plan - the day plan for today, when written
  * @returns {object} the composed briefing
  */

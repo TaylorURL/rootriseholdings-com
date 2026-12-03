@@ -145,7 +145,7 @@ function BriefingSectionSkeleton() {
 }
 
 /**
- * The composed briefing (see lib/briefing/compose.js), or its pending state
+ * The composed briefing (see BriefingUtility), or its pending state
  * while the first edition is being fetched.
  *
  * Both states render from this one component and share the panel, the take, and
