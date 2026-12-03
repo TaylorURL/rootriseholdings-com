@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { loadJournal, saveJournal, backupJournalOnce, currentEquity } from '../lib/journal/store.js'
-import { reconcile, sameRecord } from '../lib/journal/merge.js'
+import { reconcile, sameRecord } from '../utils/journals/JournalMergeUtility.js'
 import { fetchJournal, pushJournal } from '../lib/journal/remote.js'
 import { loadSupabase } from '../lib/supabase'
 import { useAuth } from './AuthContext.jsx'
