@@ -1,6 +1,6 @@
 import test, { beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { clearSpotCache, rebaseToSpot } from '../api/lib/spotMetal.js'
+import { clearSpotCache, rebaseToSpot } from '../lib/services/quotes/SpotMetalService.js'
 import { analyzeStructure } from '../src/lib/smc/structure.js'
 import { toCandles } from '../src/lib/marketData/chartFeed.js'
 
