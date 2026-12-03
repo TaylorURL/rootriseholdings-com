@@ -1,12 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {
-  mergeJournals,
-  reconcile,
-  hasContent,
-  sameRecord,
-} from '../src/utils/journals/JournalMergeUtility.js'
-import { emptyJournal } from '../src/services/journals/JournalStoreService.js'
+import { mergeJournals, reconcile, hasContent, sameRecord } from '../JournalMergeUtility.js'
+import { emptyJournal } from '../../../services/journals/JournalStoreService.js'
 
 function trade(id, overrides = {}) {
   return {
