@@ -4,7 +4,7 @@ import SplitRail from '@taylorurl/split-rail'
 import BrandMark from '../BrandMark'
 import Eyebrow from '../Eyebrow'
 import Plate from '../Plate'
-import FxTicker from '../FxTicker'
+import FxTicker from '../FXTicker'
 import { COMPLIANCE, PRODUCT } from '../../../constants/brand/BrandConstants'
 import { useTheme } from '../../../context/ThemeContext'
 

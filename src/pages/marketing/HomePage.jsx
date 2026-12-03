@@ -1,5 +1,5 @@
 import Hero from '../../components/marketing/home/Hero'
-import FxTicker from '../../components/marketing/FxTicker'
+import FxTicker from '../../components/marketing/FXTicker'
 import MethodSection from '../../components/marketing/home/MethodSection'
 import PlatformSection from '../../components/marketing/home/PlatformSection'
 import LiveMarketSection from '../../components/marketing/home/LiveMarketSection'
