@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   loadJournal,
   saveJournal,
@@ -8,13 +8,13 @@ import {
 import { reconcile, sameRecord } from '../../utils/journals/JournalMergeUtility.js'
 import { fetchJournal, pushJournal } from '../../services/journals/JournalRemoteService.js'
 import { loadSupabase } from '../../services/supabase/SupabaseService'
-import { useAuth } from '../auth/AuthContext.jsx'
+import { useAuth } from '../../hooks/auth/useAuth.js'
 import {
   createTrade,
   closeTrade as closeTradeModel,
   validateTradeDraft,
   deriveTradeNumbers,
-} from '../../models/journals/Trade.js'
+} from '../../utils/journals/TradeUtility.js'
 import { computeDayState, evaluateTradeGate } from '../../utils/journals/JournalRuleUtility.js'
 import { ctDateKey } from '../../utils/time/DeskTimeUtility.js'
 
@@ -22,7 +22,7 @@ import { ctDateKey } from '../../utils/time/DeskTimeUtility.js'
  * Changes are checked here so every page gets the same answer: a blocked trade cannot be saved,
  * and one that breaks a rule saves only after the break is acknowledged.
  */
-const JournalContext = createContext(null)
+export const JournalContext = createContext(null)
 
 /** Re-derives "today" once a minute so day boundaries and session labels roll over. */
 function useMinuteTick() {
@@ -297,10 +297,4 @@ export function JournalProvider({ children }) {
   )
 
   return <JournalContext.Provider value={value}>{children}</JournalContext.Provider>
-}
-
-export function useJournal() {
-  const context = useContext(JournalContext)
-  if (!context) throw new Error('useJournal must be used within a JournalProvider')
-  return context
 }

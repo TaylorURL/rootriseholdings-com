@@ -1,5 +1,5 @@
 import TradeCallCard from './TradeCallCard'
-import { PANEL_TITLE } from '../ui/Figures'
+import { PANEL_TITLE } from '../../constants/ui/TextStyleConstants'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCt } from '../../utils/time/DeskTimeUtility'
 

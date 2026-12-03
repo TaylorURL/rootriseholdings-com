@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PUBLISHED_INSTRUMENTS, readInstrument } from '../../utils/signals/SignalEngineUtility.js'
 import { SETTLED, signalStats } from '../../models/signals/Signal.js'
 import { fetchLastSweep, fetchSignals } from '../../services/signals/SignalRemoteService.js'
@@ -19,7 +19,7 @@ import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility.js'
  * The record is only read here, from the server's sweep, so every device shows the same history.
  * Browser notifications are the backup channel for calls the server has not delivered.
  */
-const SignalsContext = createContext(null)
+export const SignalsContext = createContext(null)
 
 // The shortest timeframe is 15 minutes, so a 2-minute read sees every bar close.
 const READ_MS = 120_000
@@ -172,10 +172,4 @@ export function SignalsProvider({ children }) {
   )
 
   return <SignalsContext.Provider value={value}>{children}</SignalsContext.Provider>
-}
-
-export function useSignals() {
-  const context = useContext(SignalsContext)
-  if (!context) throw new Error('useSignals must be used within a SignalsProvider')
-  return context
 }

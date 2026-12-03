@@ -3,7 +3,8 @@ import Eyebrow from '../Eyebrow'
 import Reveal from '../../motion/Reveal'
 import { COMPLIANCE } from '../../../constants/brand/BrandConstants'
 import { TRUST_PILLARS } from '../../../constants/marketing/MarketingContentConstants'
-import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
+import { StaggerGroup } from '../../motion/StaggerGroup'
+import { StaggerItem } from '../../motion/StaggerItem'
 
 /**
  * Each row is the staggered item itself: a term nested two divs deep in a description list is no

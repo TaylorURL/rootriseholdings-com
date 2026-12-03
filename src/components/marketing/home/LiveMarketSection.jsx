@@ -3,7 +3,8 @@ import ChartInViewport from '../../charts/ChartInViewport'
 import LivePairChart from '../../charts/LivePairChartAsync'
 import { PRIMARY_INSTRUMENTS } from '../../../constants/instruments/InstrumentConstants'
 import { useInstrumentQuotes } from '../../../hooks/markets/useInstrumentQuotes'
-import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
+import { StaggerGroup } from '../../motion/StaggerGroup'
+import { StaggerItem } from '../../motion/StaggerItem'
 import { useArrived } from '../../../hooks/motion/useArrived.js'
 
 /**

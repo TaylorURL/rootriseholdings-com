@@ -7,7 +7,7 @@ import MarketingButton from '../MarketingButton'
 import Plate from '../Plate'
 import { COMPLIANCE, NAV_GROUPS } from '../../../constants/brand/BrandConstants'
 import { cn } from '../../../utils/styles/ClassNameUtility'
-import { useAuth } from '../../../context/auth/AuthContext'
+import { useAuth } from '../../../hooks/auth/useAuth'
 import { EASE_NAV } from '../../../utils/motion/MarketingMotionUtility'
 
 /* The picture each panel shows. Kept per panel, not per link, because a picture on a row

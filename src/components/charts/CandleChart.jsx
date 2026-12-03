@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createChart } from 'lightweight-charts'
-import { useTheme } from '../../context/themes/ThemeContext'
+import { useTheme } from '../../hooks/themes/useTheme'
 import { chartOptions, resolveTokens } from '../../utils/charts/LWCThemeUtility'
 import { followChartWidth } from '../../utils/charts/ChartWidthUtility'
 import { cn } from '../../utils/styles/ClassNameUtility'

@@ -1,7 +1,7 @@
 import { Section, SectionHeading } from '../Section'
 import Plate from '../Plate'
 import { PLATFORM_FEATURES } from '../../../constants/marketing/MarketingContentConstants'
-import { SpotlightCard } from '../../motion/Spotlight'
+import { Spotlight } from '../../motion/Spotlight'
 import Reveal from '../../motion/Reveal'
 
 /**
@@ -22,13 +22,13 @@ export default function PlatformSection({ ground = 'band' }) {
             {PLATFORM_FEATURES.map((feature) => {
               const Icon = feature.icon
               return (
-                <SpotlightCard key={feature.title} className="mesh-cell bg-bg p-7">
+                <Spotlight key={feature.title} className="mesh-cell bg-bg p-7">
                   <span className="flex h-9 w-9 items-center justify-center rounded-control bg-accent-soft text-accent">
                     <Icon aria-hidden="true" className="h-4 w-4" />
                   </span>
                   <h3 className="t-h4 mt-5 text-text">{feature.title}</h3>
                   <p className="t-meta mt-2 text-text-muted">{feature.body}</p>
-                </SpotlightCard>
+                </Spotlight>
               )
             })}
           </div>

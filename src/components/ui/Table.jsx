@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { RULE_LABEL } from './Figures'
+import { RULE_LABEL } from '../../constants/ui/TextStyleConstants'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import { EASE_OUT } from '../../utils/motion/MarketingMotionUtility'
 

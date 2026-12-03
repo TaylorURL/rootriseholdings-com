@@ -1,48 +1,8 @@
 import { cn } from '../../utils/styles/ClassNameUtility'
-
-/**
- * Every label in the terminal. The class is for elements that already exist (a table head, a
- * term); the component is for the rest.
- */
-export const RULE_LABEL = 'text-xs leading-4 text-text-muted'
-
-// A panel title sits one step above its figures (15 px, semibold, full ink), so it never
-// reads quieter than the numbers under it.
-export const PANEL_TITLE = 'text-sm font-semibold leading-5 text-text'
-
-/**
- * @param {object} props
- * @param {React.ReactNode} props.children - the label, in Title Case
- * @param {string} [props.title] - what an abbreviation stands for, on hover
- * @param {'p'|'h2'|'h3'|'dt'|'span'} [props.as='p']
- * @param {string} [props.className]
- */
-export function RuleLabel({ children, title, as: Tag = 'p', className }) {
-  return (
-    <Tag className={cn(RULE_LABEL, className)} title={title}>
-      {children}
-    </Tag>
-  )
-}
-
-/**
- * A row of labelled figures with hairlines between them. auto-fit sizes the row to its
- * column, not the window. Each figure draws its own ring, so empty grid cells stay blank.
- */
-export function FigureRow({ children, min = '6.5rem', className }) {
-  return (
-    <dl
-      className={cn('grid overflow-hidden rounded-card shadow-[var(--ds-edge)]', className)}
-      style={{ gridTemplateColumns: `repeat(auto-fit, minmax(${min}, 1fr))` }}
-    >
-      {children}
-    </dl>
-  )
-}
+import { RULE_LABEL } from '../../constants/ui/TextStyleConstants'
 
 /**
  * One figure: a small quiet label above a tabular value, so a column lines up on the decimal.
- *
  *
  * @param {object} props
  * @param {React.ReactNode} props.label - in Title Case
