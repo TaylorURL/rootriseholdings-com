@@ -32,7 +32,6 @@ export default {
         danger: 'var(--ds-danger)',
         'danger-soft': 'var(--ds-danger-soft)',
         rule: 'var(--ds-rule)',
-        inset: 'var(--ds-inset)',
         violet: 'var(--ds-violet)',
         blue: 'var(--ds-blue)',
         teal: 'var(--ds-teal)',

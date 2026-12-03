@@ -164,7 +164,6 @@
   --ds-surface: #16171d;
   --ds-surface-2: #1d1e25;
   --ds-surface-3: #26272f;
-  --ds-inset: #121318;
   --ds-border: rgba(255, 255, 255, 0.08);
   --ds-border-strong: rgba(255, 255, 255, 0.14);
   --ds-border-input: rgba(255, 255, 255, 0.14);
@@ -204,7 +203,6 @@
   --ds-field-inset: 0 0 #0000;
 
   --ds-rule: rgba(255, 255, 255, 0.04);
-  --ds-rule-fine: rgba(255, 255, 255, 0.025);
 
   /* A panel is a hairline and a shadow too soft to notice until it is gone. */
   --ds-edge: 0 0 0 1px var(--ds-border);
@@ -218,9 +216,6 @@
   --ds-shadow-card-hover: var(--ds-raise-hi);
 
   --ds-glow-strong: rgba(98, 82, 245, 0.45);
-  --ds-mesh:
-    radial-gradient(40% 50% at 20% 0%, rgba(98, 82, 245, 0.14) 0%, transparent 64%),
-    radial-gradient(40% 44% at 86% 18%, rgba(59, 130, 246, 0.08) 0%, transparent 64%);
   --ds-seam: linear-gradient(90deg, transparent 0%, var(--ds-accent-soft) 50%, transparent 100%);
   --ds-accent-face: #6252f5;
   --ds-accent-face-hover: #5446e6;
@@ -237,7 +232,6 @@
   --ds-surface: #ffffff;
   --ds-surface-2: #f1f2f5;
   --ds-surface-3: #e8e9ee;
-  --ds-inset: #f6f7f9;
   --ds-border: rgba(15, 17, 23, 0.09);
   --ds-border-strong: rgba(15, 17, 23, 0.16);
   --ds-border-input: rgba(15, 17, 23, 0.18);
@@ -277,7 +271,6 @@
   --ds-field-inset: 0 0 #0000;
 
   --ds-rule: rgba(15, 17, 23, 0.05);
-  --ds-rule-fine: rgba(15, 17, 23, 0.03);
 
   --ds-edge: 0 0 0 1px var(--ds-border);
   --ds-raise: 0 0 0 1px var(--ds-border), 0 1px 2px rgba(15, 17, 23, 0.04);
@@ -290,9 +283,6 @@
   --ds-shadow-card-hover: var(--ds-raise-hi);
 
   --ds-glow-strong: rgba(98, 82, 245, 0.3);
-  --ds-mesh:
-    radial-gradient(40% 50% at 20% 0%, rgba(98, 82, 245, 0.08) 0%, transparent 64%),
-    radial-gradient(40% 44% at 86% 18%, rgba(59, 130, 246, 0.05) 0%, transparent 64%);
   --ds-seam: linear-gradient(90deg, transparent 0%, var(--ds-accent-soft) 50%, transparent 100%);
   --ds-accent-face: #6252f5;
   --ds-accent-face-hover: #5446e6;
@@ -308,7 +298,6 @@
   --ds-surface: #f4f5f7;
   --ds-surface-2: #e4e6ea;
   --ds-surface-3: #d8dbe1;
-  --ds-inset: #e9eaee;
   --ds-border: rgba(15, 17, 23, 0.11);
   --ds-border-strong: rgba(15, 17, 23, 0.19);
   --ds-border-input: rgba(15, 17, 23, 0.22);
@@ -345,7 +334,6 @@
   --ds-field-inset: 0 0 #0000;
 
   --ds-rule: rgba(15, 17, 23, 0.06);
-  --ds-rule-fine: rgba(15, 17, 23, 0.035);
 
   --ds-edge: 0 0 0 1px var(--ds-border);
   --ds-raise: 0 0 0 1px var(--ds-border), 0 1px 2px rgba(15, 17, 23, 0.05);
@@ -358,9 +346,6 @@
   --ds-shadow-card-hover: var(--ds-raise-hi);
 
   --ds-glow-strong: rgba(98, 82, 245, 0.28);
-  --ds-mesh:
-    radial-gradient(40% 50% at 20% 0%, rgba(98, 82, 245, 0.08) 0%, transparent 64%),
-    radial-gradient(40% 44% at 86% 18%, rgba(59, 130, 246, 0.05) 0%, transparent 64%);
   --ds-seam: linear-gradient(90deg, transparent 0%, var(--ds-accent-soft) 50%, transparent 100%);
   --ds-accent-face: #6252f5;
   --ds-accent-face-hover: #5446e6;
@@ -378,7 +363,6 @@
   --ds-surface: #16171d;
   --ds-surface-2: #1d1e25;
   --ds-surface-3: #26272f;
-  --ds-inset: #121318;
   --ds-border: rgba(255, 255, 255, 0.08);
   --ds-border-strong: rgba(255, 255, 255, 0.14);
   --ds-border-input: rgba(255, 255, 255, 0.14);
@@ -415,7 +399,6 @@
   --ds-field-inset: 0 0 #0000;
 
   --ds-rule: rgba(255, 255, 255, 0.04);
-  --ds-rule-fine: rgba(255, 255, 255, 0.025);
 
   --ds-edge: 0 0 0 1px var(--ds-border);
   --ds-raise: 0 0 0 1px var(--ds-border), 0 1px 2px rgba(0, 0, 0, 0.24);
@@ -428,9 +411,6 @@
   --ds-shadow-card-hover: var(--ds-raise-hi);
 
   --ds-glow-strong: rgba(98, 82, 245, 0.45);
-  --ds-mesh:
-    radial-gradient(40% 50% at 20% 0%, rgba(98, 82, 245, 0.16) 0%, transparent 64%),
-    radial-gradient(40% 44% at 86% 18%, rgba(59, 130, 246, 0.08) 0%, transparent 64%);
   --ds-mark-invert: 1;
   color-scheme: dark;
 }
@@ -442,7 +422,6 @@
   --ds-surface: #f6f7f9;
   --ds-surface-2: #f1f2f5;
   --ds-surface-3: #e8e9ee;
-  --ds-inset: #f6f7f9;
   --ds-border: rgba(15, 17, 23, 0.09);
   --ds-border-strong: rgba(15, 17, 23, 0.16);
   --ds-border-input: rgba(15, 17, 23, 0.18);
@@ -458,7 +437,6 @@
   --ds-neutral: #5d6170;
   --ds-neutral-soft: rgba(15, 17, 23, 0.05);
   --ds-rule: rgba(15, 17, 23, 0.05);
-  --ds-rule-fine: rgba(15, 17, 23, 0.03);
   --ds-field-bg: #ffffff;
   --ds-field-inset: 0 0 #0000;
   --ds-mark-invert: 0;
