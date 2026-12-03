@@ -1,9 +1,8 @@
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * The style for every label in the terminal: body font, 12 px, muted ink, Title Case.
- * The class is for elements that already exist (a table head, a term); the component is for
- * the rest.
+ * Every label in the terminal. The class is for elements that already exist (a table head, a
+ * term); the component is for the rest.
  */
 export const RULE_LABEL = 'text-xs leading-4 text-text-muted'
 

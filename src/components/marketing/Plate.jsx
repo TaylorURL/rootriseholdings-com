@@ -1,9 +1,8 @@
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * The drawn art: three images under public/art, kept out of the bundle so they cache on their
- * own. Each is transparent behind its lines so the page sets the background, and each is sized
- * to its column, not to a fixed height.
+ * Served from public/art, outside the bundle, so they cache on their own. Each is transparent
+ * behind its lines so the page sets the background.
  */
 const PLATES = {
   structure: {

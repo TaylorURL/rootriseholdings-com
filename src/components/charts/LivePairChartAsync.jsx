@@ -32,10 +32,8 @@ const ChartPending = forwardRef(function ChartPending({ height, compact }, ref) 
 })
 
 /**
- * The sparkline, loading its chart engine only when needed. The engine is requested once the
- * page has hydrated (avoids React #421 and keeps 100 KB out of hydration), the slot is near the
- * viewport, and the instrument has a price. An instrument with no price is moved to the
- * chart's unavailable state when the browser is idle.
+ * Loads the chart engine only after hydration (avoids React #421 and keeps 100 KB out of it),
+ * once the slot is near the viewport and the instrument has a price.
  *
  * @param {object} props
  * @param {string} props.symbol - instrument symbol, e.g. 'XAUUSD'

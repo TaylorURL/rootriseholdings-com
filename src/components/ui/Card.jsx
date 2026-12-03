@@ -2,9 +2,8 @@ import { PANEL_TITLE } from './Figures'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * The panel the terminal is built from. Its edge is a ring in the shadow, not a border, so
- * panels of different heights still look like separate objects. The title names the panel,
- * with a quiet line under it saying what it measures and in what unit.
+ * The edge is a ring in the shadow, not a border, so panels of different heights still look like
+ * separate objects.
  *
  * @param {object} props
  * @param {React.ReactNode} [props.title] - heading, or a node when a surface needs its own

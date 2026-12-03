@@ -2,9 +2,8 @@ import { cn } from '../../utils/styles/ClassNameUtility'
 import { usePointerGlow } from '../../hooks/motion/usePointerGlow'
 
 /**
- * A surface with a cursor-following purple spotlight. The glow layer sits behind
- * the content and is masked to the card bounds. Pure paint on a single element,
- * so it stays cheap; the static gradient is a fine reduced-motion fallback.
+ * A cursor-following glow, painted on one element so it stays cheap. The static gradient is the
+ * reduced-motion fallback.
  *
  * @param {object} props
  * @param {React.ReactNode} props.children

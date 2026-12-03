@@ -6,9 +6,8 @@ import { TRUST_PILLARS } from '../../../constants/marketing/MarketingContentCons
 import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
 
 /**
- * Where the desk stands: the statement on the left, its three supports as ruled rows on the
- * right, so they read as supporting text and not a feature grid. Each row is the staggered item
- * itself, because a term nested two divs deep in a description list is no longer a term.
+ * Each row is the staggered item itself: a term nested two divs deep in a description list is no
+ * longer a term.
  */
 export default function TrustSection({ ground = 'band' }) {
   return (

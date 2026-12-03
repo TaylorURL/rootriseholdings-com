@@ -31,9 +31,8 @@ function rowDelay(index) {
  */
 
 /**
- * The shared data table. The header sticks so columns stay labelled while scrolling. Hover is
- * painted on cells, not the row, because a tinted cell would cover a row highlight. Tabular
- * figures follow `numeric`, not alignment: a left-aligned time still needs to line up.
+ * Hover is painted on cells, not the row, because a tinted cell would cover a row highlight.
+ * Tabular figures follow `numeric`, not alignment: a left-aligned time still needs to line up.
  *
  * @param {object} props
  * @param {TableColumn[]} props.columns

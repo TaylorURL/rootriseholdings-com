@@ -10,9 +10,8 @@ import { followChartWidth } from '../../utils/charts/ChartWidthUtility'
 import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 
 /**
- * An instrument's session chart with its price above it. Full size shows time and price axes
- * and a crosshair; `compact` shows the line only. It uses the intraday bars from the shared
- * quote, so it makes no request of its own.
+ * An instrument's session chart. It uses the intraday bars from the shared quote, so it makes no
+ * request of its own.
  *
  * @param {object} props
  * @param {string} props.symbol - instrument symbol, e.g. 'XAUUSD'

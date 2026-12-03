@@ -34,8 +34,7 @@ function PendingStrip() {
 }
 
 /**
- * A scrolling strip of live quotes from the shared stream. The track is doubled so the loop
- * has no seam; with reduced motion it stands still. The rows load after the page has settled;
+ * The track is doubled so the loop has no seam. The rows load after the page has settled;
  * until then the strip shows placeholders.
  *
  * @param {object} props

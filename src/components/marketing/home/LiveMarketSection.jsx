@@ -7,9 +7,8 @@ import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
 import { useArrived } from '../../../hooks/motion/useArrived.js'
 
 /**
- * The four charts the desk trades, priced live. The count in the header appears only once data
- * arrives, so the prerendered page has no placeholder text for crawlers. The stream opens after
- * the page has finished arriving.
+ * The header count appears only once data arrives, so the prerendered page shows crawlers no
+ * placeholder text. The stream opens after the page has loaded.
  */
 export default function LiveMarketSection({ ground = 'page' }) {
   const arrived = useArrived()

@@ -15,9 +15,8 @@ const QUIET =
   'text-text-muted [@media(hover:hover)]:hover:bg-[var(--ds-neutral-soft)] [@media(hover:hover)]:hover:text-text'
 
 /**
- * The side menu, in the order a session uses it. The active row gets a soft violet tint, not a
- * solid fill, so it doesn't compete with the rail's one filled button. Below it sit the two
- * figures that decide whether the day is still open.
+ * The active row gets a soft tint, not a solid fill, so it doesn't compete with the rail's one
+ * filled button.
  *
  * @param {object} props
  * @param {() => void} [props.onNavigate] - called after a nav action (closes the mobile drawer)

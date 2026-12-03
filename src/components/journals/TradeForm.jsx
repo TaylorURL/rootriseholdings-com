@@ -86,9 +86,8 @@ function DerivedStat({ label, value, tone }) {
 }
 
 /**
- * The trade entry form. The numbers and the rule check update on every keystroke, so a blocked
- * trade shows as blocked before submit. A broken rule is a checkbox, not a wall: every trade
- * taken still gets logged. Prices use text fields, since a number field changes on scroll.
+ * The rule check updates on every keystroke, so a blocked trade shows before submit. A broken
+ * rule is a checkbox, not a wall: every trade taken still gets logged.
  */
 export default function TradeForm({ onLogged }) {
   const { addTrade, equity, dayState, settings } = useJournal()

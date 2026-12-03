@@ -27,9 +27,8 @@ import {
 } from '../../constants/charts/ChartThemeConstants'
 
 /**
- * The equity curve. The line is colored by whether the balance is above or below the start,
- * the start is drawn across the plot, and the dollar axis always shows. The tooltip states
- * the change from the start, since the first point may be off screen.
+ * The line is colored by whether the balance is above or below the start. The tooltip states the
+ * change from the start, since the first point may be off screen.
  *
  * @param {object} props
  * @param {Array<{date:string, equity:number}>} props.data

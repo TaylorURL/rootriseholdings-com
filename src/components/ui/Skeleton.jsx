@@ -2,9 +2,8 @@ import { forwardRef } from 'react'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 /**
- * The loading placeholder every screen builds from, so a placeholder matches the size and
- * position of what replaces it. Each is aria-hidden; the wrapping region carries the status
- * role, so a screen reader hears "loading" once. index.css stops the shimmer for reduced motion.
+ * Each placeholder is aria-hidden; the wrapping region carries the status role, so a screen
+ * reader hears "loading" once.
  */
 
 /**
