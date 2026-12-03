@@ -9,10 +9,10 @@ import { lazyRoute } from '../../services/routes/LazyRouteService.jsx'
 export const HomePage = lazyRoute(() => import('../../views/marketing/HomeView'))
 export const LoginPage = lazyRoute(() => import('../../pages/marketing/LoginPage'))
 export const PrivacyPage = lazyRoute(() =>
-  import('../../pages/marketing/LegalPage').then((m) => ({ default: m.PrivacyPage }))
+  import('../../views/marketing/LegalView').then((m) => ({ default: m.PrivacyPage }))
 )
 export const TermsPage = lazyRoute(() =>
-  import('../../pages/marketing/LegalPage').then((m) => ({ default: m.TermsPage }))
+  import('../../views/marketing/LegalView').then((m) => ({ default: m.TermsPage }))
 )
 export const ContactPage = lazyRoute(() => import('../../views/marketing/ContactView'))
 
