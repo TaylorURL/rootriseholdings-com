@@ -42,7 +42,7 @@ import {
   readUnannounced,
   signalClient,
 } from '../lib/services/signals/SignalStoreService.js'
-import { recordSweepRun } from './lib/sweepRuns.js'
+import { recordSweepRun } from '../lib/services/signals/SweepRunService.js'
 import { announce, verifyNotifyCredential } from '../lib/services/notifications/AnnounceService.js'
 
 /**
