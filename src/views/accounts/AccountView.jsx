@@ -38,8 +38,7 @@ import { cn } from '../../utils/styles/ClassNameUtility'
  * @param {string|null} [props.error] - what is wrong and what to do about it
  * @param {string} [props.hint] - what the field is for, shown until an error replaces it
  * @param {string} [props.name] - stamped on the control as data-field
- * @param {(id: string, aria: object) => React.ReactNode} props.children - render-prop
- *   given the control id and the aria attributes to spread
+ * @param {(id: string, aria: object) => React.ReactNode} props.children - gets id and aria props
  */
 function Field({ label, required = false, error = null, hint, name, children }) {
   const id = useId()

@@ -9,13 +9,21 @@ const TABLE = 'journals'
 const MISSING_TABLE = new Set(['42P01', 'PGRST205'])
 
 /**
+ * @typedef {object} JournalRead
+ * @property {'read'|'absent'|'unavailable'|'error'} state
+ * @property {object|null} record
+ * @property {string|null} updatedAt
+ * @property {string|null} migratedAt
+ * @property {string|null} error
+ */
+
+/**
  * The journal on this account, or null if there is none yet. Uses `maybeSingle` because no
  * row is normal on a first sign-in.
  *
  * @param {object} supabase
  * @param {string} userId
- * @returns {Promise<{state:'read'|'absent'|'unavailable'|'error',
- *   record:object|null, updatedAt:string|null, migratedAt:string|null, error:string|null}>}
+ * @returns {Promise<JournalRead>}
  */
 export async function fetchJournal(supabase, userId) {
   try {
@@ -71,8 +79,7 @@ export async function fetchJournal(supabase, userId) {
  * @param {string} userId
  * @param {object} record
  * @param {object} [options]
- * @param {boolean} [options.migrated] - stamp this write as the moment a
- *   browser's record was first carried onto the account
+ * @param {boolean} [options.migrated] - stamps the first copy of a browser's record to the account
  * @returns {Promise<{ok:boolean, state:'written'|'unavailable'|'error', error:string|null}>}
  */
 export async function pushJournal(supabase, userId, record, { migrated = false } = {}) {

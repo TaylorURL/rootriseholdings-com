@@ -24,8 +24,7 @@ const SMALL_BUTTON =
  *
  * @param {object} props
  * @param {object} props.trade
- * @param {(trade: object) => void} [props.onDeleted] - told after a delete, so
- *   the page can offer the trade back
+ * @param {(trade: object) => void} [props.onDeleted] - called after a delete to offer an undo
  */
 export default function OpenTradeCard({ trade, onDeleted }) {
   const { closeTrade, deleteTrade } = useJournal()

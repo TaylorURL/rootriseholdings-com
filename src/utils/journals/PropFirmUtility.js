@@ -12,10 +12,8 @@ import { ctDateKey } from '../time/DeskTimeUtility.js'
  * @property {number} startingBalance
  * @property {number} profitTarget - dollars above starting balance
  * @property {number} maxDrawdown - dollars of total drawdown allowed
- * @property {'static'|'trailing'} drawdownType - trailing follows the realized
- *   high-water mark; static floors from the starting balance
- * @property {string | null} [startedAt] - the CT day the evaluation began, as
- *   YYYY-MM-DD; trades closed before it belong to whatever came before the firm
+ * @property {'static'|'trailing'} drawdownType - trailing follows the realized high-water mark
+ * @property {string | null} [startedAt] - CT day (YYYY-MM-DD); earlier trades do not count
  * @property {number | null} dailyLossLimit - dollars per day, when the firm has one
  * @property {number | null} consistencyCapPct - max share of profit one day may hold
  * @property {number | null} minTradingDays

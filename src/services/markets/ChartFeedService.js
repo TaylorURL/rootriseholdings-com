@@ -174,13 +174,25 @@ function lowestOf(candles, key) {
 }
 
 /**
+ * @typedef {object} Quote
+ * @property {number} price
+ * @property {number|null} previousClose
+ * @property {number|null} change
+ * @property {number|null} changePct
+ * @property {number|null} high
+ * @property {number|null} low
+ * @property {string|null} currency
+ * @property {string|null} exchange
+ * @property {number|null} marketTime
+ * @property {string} providerSymbol
+ * @property {object[]} intraday
+ */
+
+/**
  * The current price for one instrument, its venue, and the intraday bars (for sparklines).
  * The day's high and low come from the feed when it sends them, else from the bars.
  *
- * @returns {Promise<{price:number, previousClose:number|null, change:number|null,
- *   changePct:number|null, high:number|null, low:number|null, currency:string|null,
- *   exchange:string|null, marketTime:number|null, providerSymbol:string,
- *   intraday:object[]}|null>}
+ * @returns {Promise<Quote|null>}
  */
 export async function fetchQuote(providerSymbol, signal) {
   const chart = await fetchChart(providerSymbol, { interval: '5m', range: '1d' }, signal)
@@ -208,15 +220,21 @@ export async function fetchQuote(providerSymbol, signal) {
 }
 
 /**
+ * @typedef {object} SeriesFound
+ * @property {true} ok
+ * @property {object[]} candles
+ * @property {string} providerSymbol
+ * @property {string|null} exchange
+ * @property {number|null} stale - seconds behind when served from memory, null when live
+ */
+
+/**
  * A candle series at one of the desk's timeframes.
  *
  * @param {string} providerSymbol
  * @param {'15m'|'1H'|'4H'|'Daily'} timeframe
  * @param {AbortSignal} [signal]
- * @returns {Promise<{ok:true, candles:object[], providerSymbol:string, exchange:string|null,
- *   stale:number|null} |{ok:false, reason:string, detail:string|null}>} `stale` is how many
- *   seconds behind the tape the series is where the feed answered from memory, and null where
- *   it answered from an upstream
+ * @returns {Promise<SeriesFound|{ok:false, reason:string, detail:string|null}>}
  */
 export async function fetchSeries(providerSymbol, timeframe, signal) {
   const query = TIMEFRAME_QUERY[timeframe]

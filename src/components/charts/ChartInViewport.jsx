@@ -8,8 +8,7 @@ import { cn } from '../../utils/styles/ClassNameUtility'
  * The box holds the chart's size from first paint, so nothing moves when the chart lands.
  *
  * @param {object} props
- * @param {number} props.height - the least height the box holds, whether or not the chart has
- *   mounted; a chart set to fill grows past it
+ * @param {number} props.height - the box's minimum height; a chart set to fill grows past it
  * @param {() => React.ReactNode} props.children - render-prop returning the chart
  * @param {string} [props.className]
  * @param {string} [props.label] - accessible name for the pending region

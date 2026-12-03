@@ -31,8 +31,7 @@ function TickerItem({ quote }) {
  * so the prerendered first screen doesn't ship code that shows nothing until quotes arrive.
  *
  * @param {object} props
- * @param {React.ReactNode} props.pending - the strip stands at its full height
- *   on this until the first read lands
+ * @param {React.ReactNode} props.pending - holds the strip's height until the first read lands
  */
 export default function FXTickerRows({ pending }) {
   const { quotes } = useInstrumentQuotes()

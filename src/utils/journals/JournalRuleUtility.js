@@ -80,16 +80,23 @@ export function computeDayState({ trades, equity, now = new Date() }) {
 }
 
 /**
+ * @typedef {object} TradeGate
+ * @property {string[]} blocks
+ * @property {string[]} warnings
+ * @property {object[]} departures
+ * @property {object[]} unacknowledged
+ * @property {boolean} allowed
+ */
+
+/**
  * Lockouts and the risk cap block: they are the account's money limits. The reward-to-risk
  * minimum is only a broken rule, so the journal still records every trade taken.
  *
  * @param {object} args
- * @param {object} args.draft - the trade draft, including any acknowledged
- *   departure ids
+ * @param {object} args.draft - the trade draft, with any acknowledged departure ids
  * @param {number} args.plannedRR - derived planned reward-to-risk
  * @param {object} args.dayState - from {@link computeDayState}
- * @returns {{blocks:string[], warnings:string[], departures:object[],
- *   unacknowledged:object[], allowed:boolean}}
+ * @returns {TradeGate}
  */
 export function evaluateTradeGate({ draft, plannedRR, dayState }) {
   const blocks = []

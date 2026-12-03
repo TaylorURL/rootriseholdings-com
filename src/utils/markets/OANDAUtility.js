@@ -39,8 +39,7 @@ export function oandaInstrumentFor(symbol) {
  * @param {object} query
  * @param {string} query.interval - chart interval, e.g. 5m or 1h
  * @param {string} query.range - chart lookback, e.g. 1d or 3mo
- * @returns {{granularity:string, count:number}|null} null when either half has
- *   no OANDA translation
+ * @returns {{granularity:string, count:number}|null} null when either half has no OANDA match
  */
 export function oandaQuery({ interval, range }) {
   const granularity = GRANULARITY[interval]

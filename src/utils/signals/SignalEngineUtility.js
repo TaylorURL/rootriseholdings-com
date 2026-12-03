@@ -148,16 +148,27 @@ export function scoreAgainstRead(signal, read, now) {
 }
 
 /**
+ * @typedef {{symbol:string, reason:string, detail:string|null}} SkippedInstrument
+ */
+
+/**
+ * @typedef {object} SweepResult
+ * @property {object[]} signals
+ * @property {object[]} published
+ * @property {Record<string,object>} reads
+ * @property {SkippedInstrument[]} unread
+ * @property {SkippedInstrument[]} withheld - answered but could not carry a call
+ * @property {number} attempted
+ */
+
+/**
  * One full sweep.
  *
  * @param {object} args
  * @param {object[]} args.signals - the record as it stands
  * @param {AbortSignal} [args.abort]
  * @param {number} [args.now] - epoch ms
- * @returns {Promise<{signals:object[], published:object[], reads:Record<string,object>,
- *   unread:{symbol:string, reason:string, detail:string|null}[],
- *   withheld:{symbol:string, reason:string, detail:string|null}[], attempted:number}>}
- *   `withheld` is the instruments that answered but could not carry a call
+ * @returns {Promise<SweepResult>}
  */
 export async function sweep({ signals, abort, now = Date.now() }) {
   const instruments = SWEPT_INSTRUMENTS.filter(isPublishable)

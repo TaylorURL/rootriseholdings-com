@@ -117,14 +117,12 @@ function stable(value) {
 }
 
 /**
- * Touches neither store. An unreachable or not-yet-ready account changes nothing, so a network
- * blip never looks like a wiped journal.
+ * Touches neither store: a null `adopt` keeps the local record, a null `push` writes nothing. An
+ * unreachable account changes nothing, so a network blip never looks like a wiped journal.
  *
  * @param {object} local - the journal this browser holds
  * @param {{state:string, record:object|null}} remote - what fetchJournal returned
  * @returns {{adopt:object|null, push:object|null, migrated:boolean, outcome:string}}
- *   `adopt` is the record the app should now hold, or null to keep what it has;
- *   `push` is the record to write to the account, or null to write nothing
  */
 export function reconcile(local, remote) {
   if (!remote || remote.state === 'unavailable' || remote.state === 'error') {

@@ -30,13 +30,24 @@ export async function fetchSignals({ signal } = {}) {
 }
 
 /**
- * The last sweep pass, or null when the log cannot be read. Screens use it to say whether an
- * empty record means "called nothing" or "did not read the market". A failed read stays quiet.
+ * @typedef {object} SweepPass
+ * @property {number} ranAt
+ * @property {string|null} origin
+ * @property {number} instruments
+ * @property {number} read
+ * @property {number} published
+ * @property {object[]} unread
+ * @property {object[]} withheld
+ * @property {boolean} ok
+ */
+
+/**
+ * The last sweep pass, or null when the log cannot be read. Screens use it to tell "called
+ * nothing" from "did not read the market".
  *
  * @param {object} [options]
  * @param {AbortSignal} [options.signal]
- * @returns {Promise<{ranAt:number, origin:string|null, instruments:number, read:number,
- *   published:number, unread:object[], withheld:object[], ok:boolean}|null>}
+ * @returns {Promise<SweepPass|null>}
  */
 export async function fetchLastSweep({ signal } = {}) {
   try {
