@@ -6,7 +6,7 @@ import { useInstrumentQuote } from '../../lib/marketData/instrumentQuotes.js'
 import { formatInstrumentPrice } from '../../lib/format'
 import { useTheme } from '../../context/ThemeContext'
 import { chartOptions, resolveTokens } from './lwcTheme'
-import { followChartWidth } from './chartWidth'
+import { followChartWidth } from '../../utils/charts/ChartWidthUtility'
 import { formatCt } from '../../lib/time.js'
 
 /**

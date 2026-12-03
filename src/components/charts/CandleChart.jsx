@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createChart } from 'lightweight-charts'
 import { useTheme } from '../../context/ThemeContext'
 import { chartOptions, resolveTokens } from './lwcTheme'
-import { followChartWidth } from './chartWidth'
+import { followChartWidth } from '../../utils/charts/ChartWidthUtility'
 import { cn } from '../../lib/cn'
 import { formatCt } from '../../lib/time.js'
 
