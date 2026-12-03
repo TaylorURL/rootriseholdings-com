@@ -24,7 +24,7 @@ import {
   formatR,
   signedColor,
   NO_VALUE,
-} from '../lib/format'
+} from '../utils/formatting/FormatUtility'
 
 /**
  * The four places a session goes from here. Each is named on the control

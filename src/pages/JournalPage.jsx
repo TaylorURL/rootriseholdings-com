@@ -16,7 +16,12 @@ import { SETUP_TYPES, SETUP_NAMES, SESSIONS } from '../constants/risk/RiskRuleCo
 import { closedTrades, summarize } from '../lib/journal/stats.js'
 import { cn } from '../utils/styles/ClassNameUtility'
 import { formatCt } from '../lib/time.js'
-import { formatCurrency, formatInstrumentPrice, formatR, signedColor } from '../lib/format'
+import {
+  formatCurrency,
+  formatInstrumentPrice,
+  formatR,
+  signedColor,
+} from '../utils/formatting/FormatUtility'
 
 /** Rows the closed-trade table adds per press of Show More. */
 const PAGE_STEP = 50

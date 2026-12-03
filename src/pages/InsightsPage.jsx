@@ -49,7 +49,7 @@ import { closedTrades, summarize, breakdownBy, dailyPnl, streaks } from '../lib/
 import { evaluatePropFirm } from '../lib/journal/propFirm.js'
 import { cn } from '../utils/styles/ClassNameUtility'
 import { formatCt } from '../lib/time.js'
-import { formatCurrency, formatR, signedColor, NO_VALUE } from '../lib/format'
+import { formatCurrency, formatR, signedColor, NO_VALUE } from '../utils/formatting/FormatUtility'
 
 function DailyTooltip({ active, payload }) {
   if (!active || !payload?.length) return null

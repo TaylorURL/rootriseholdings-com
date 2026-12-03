@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { formatCurrency } from '../../lib/format'
+import { formatCurrency } from '../../utils/formatting/FormatUtility'
 import { ChartTooltipShell, TooltipRow } from './ChartTooltip'
 import {
   AXIS_TICK,

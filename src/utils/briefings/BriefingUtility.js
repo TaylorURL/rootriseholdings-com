@@ -5,7 +5,7 @@ import {
   decimalsForInstrument,
 } from '../../constants/instruments/InstrumentConstants.js'
 import { narrateInstrument } from '../../lib/smc/narrate.js'
-import { NO_VALUE } from '../../lib/format.js'
+import { NO_VALUE } from '../formatting/FormatUtility.js'
 import { ctMinutesOfDay, formatCt, sessionForMoment } from '../../lib/time.js'
 
 /**

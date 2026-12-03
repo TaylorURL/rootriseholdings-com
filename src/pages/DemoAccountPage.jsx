@@ -21,7 +21,7 @@ import {
   formatR,
   signedColor,
   NO_VALUE,
-} from '../lib/format'
+} from '../utils/formatting/FormatUtility'
 
 /**
  * The demo book: the published record, priced as a fifty-thousand-dollar

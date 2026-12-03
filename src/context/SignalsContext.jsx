@@ -13,7 +13,7 @@ import {
   INSTRUMENT_META,
   decimalsForInstrument,
 } from '../constants/instruments/InstrumentConstants.js'
-import { formatInstrumentPrice } from '../lib/format.js'
+import { formatInstrumentPrice } from '../utils/formatting/FormatUtility.js'
 
 /**
  * The record, and the live read of structure beside it.

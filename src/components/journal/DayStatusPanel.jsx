@@ -3,7 +3,7 @@ import Badge from '../ui/Badge'
 import { RULE_LABEL } from '../ui/Figures'
 import { RISK_RULES } from '../../constants/risk/RiskRuleConstants'
 import { cn } from '../../utils/styles/ClassNameUtility'
-import { formatCurrency } from '../../lib/format'
+import { formatCurrency } from '../../utils/formatting/FormatUtility'
 import { useJournal } from '../../context/JournalContext'
 
 /**

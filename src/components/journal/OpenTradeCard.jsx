@@ -7,7 +7,12 @@ import { computeRealisedR } from '../../constants/risk/RiskRuleConstants'
 import { useJournal } from '../../context/JournalContext'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCt } from '../../lib/time.js'
-import { formatCurrency, formatInstrumentPrice, formatR, signedColor } from '../../lib/format'
+import {
+  formatCurrency,
+  formatInstrumentPrice,
+  formatR,
+  signedColor,
+} from '../../utils/formatting/FormatUtility'
 
 const SMALL_BUTTON =
   'press focus-ring rounded-control border border-border bg-surface-2 px-2.5 py-1.5 text-xs font-medium text-text-muted transition-colors hover:border-border-hover hover:text-text'

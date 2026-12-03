@@ -7,7 +7,7 @@ import {
   INSTRUMENT_META,
 } from '../../constants/instruments/InstrumentConstants'
 import { SETUP_NAMES } from '../../constants/risk/RiskRuleConstants'
-import { formatInstrumentPrice } from '../../lib/format'
+import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility'
 import { formatCt } from '../../lib/time'
 
 /**

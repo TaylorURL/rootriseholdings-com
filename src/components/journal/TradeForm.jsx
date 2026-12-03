@@ -20,7 +20,11 @@ import { evaluateTradeGate } from '../../lib/journal/rules.js'
 import { sessionForMoment } from '../../lib/time.js'
 import { useJournal } from '../../context/JournalContext'
 import { cn } from '../../utils/styles/ClassNameUtility'
-import { formatCurrency, formatInstrumentPrice, NO_VALUE } from '../../lib/format'
+import {
+  formatCurrency,
+  formatInstrumentPrice,
+  NO_VALUE,
+} from '../../utils/formatting/FormatUtility'
 
 const SIDE_OPTIONS = ['BUY', 'SELL']
 

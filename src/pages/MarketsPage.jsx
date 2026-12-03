@@ -20,7 +20,7 @@ import { useInstrumentQuotes } from '../lib/marketData/instrumentQuotes.js'
 import { useSignals } from '../context/SignalsContext'
 import { narrateInstrument } from '../lib/smc/narrate.js'
 import { cn } from '../utils/styles/ClassNameUtility'
-import { formatInstrumentPrice, signedColor, NO_VALUE } from '../lib/format'
+import { formatInstrumentPrice, signedColor, NO_VALUE } from '../utils/formatting/FormatUtility'
 
 /** The plural each instrument class filters under. */
 const CLASS_LABELS = {
