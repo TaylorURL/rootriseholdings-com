@@ -1,15 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { FOLD_TO_4H, foldCandles, toCandles } from '../src/services/markets/ChartFeedService.js'
+import { FOLD_TO_4H, foldCandles, toCandles } from '../ChartFeedService.js'
 import {
   oandaInstrumentFor,
   oandaQuery,
   toChartPayload,
-} from '../src/utils/markets/OANDAUtility.js'
-import { normalizeCalendar } from '../src/services/markets/CalendarService.js'
-import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../src/utils/time/DeskTimeUtility.js'
-import { sessionForCtMinutes } from '../src/constants/risk/RiskRuleConstants.js'
-import { editionForMoment } from '../src/utils/briefings/BriefingUtility.js'
+} from '../../../utils/markets/OANDAUtility.js'
+import { normalizeCalendar } from '../CalendarService.js'
+import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../../../utils/time/DeskTimeUtility.js'
+import { sessionForCtMinutes } from '../../../constants/risk/RiskRuleConstants.js'
+import { editionForMoment } from '../../../utils/briefings/BriefingUtility.js'
 
 /**
  * A chart response in the shape the feed returns it: OHLCV arrays aligned to the
