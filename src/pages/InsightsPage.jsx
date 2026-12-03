@@ -25,7 +25,7 @@ import {
   ArrowRight,
   OctagonAlert,
 } from 'lucide-react'
-import ChartInView from '../components/charts/ChartInView'
+import ChartInView from '../components/charts/ChartInViewport'
 import {
   AXIS_TICK,
   GAIN,

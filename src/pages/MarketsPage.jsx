@@ -6,7 +6,7 @@ import SearchInput from '../components/ui/SearchInput'
 import Badge from '../components/ui/Badge'
 import { Figure, FigureRow, RuleLabel } from '../components/ui/Figures'
 import CandleChart from '../components/charts/CandleChart'
-import ChartInView from '../components/charts/ChartInView'
+import ChartInView from '../components/charts/ChartInViewport'
 import { Skeleton, SkeletonText, SkeletonRegion } from '../components/ui/Skeleton'
 import TradeCallCard from '../components/signals/TradeCallCard'
 import {

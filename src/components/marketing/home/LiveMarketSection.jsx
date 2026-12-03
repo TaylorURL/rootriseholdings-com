@@ -1,5 +1,5 @@
 import { Section, SectionHeading } from '../Section'
-import ChartInView from '../../charts/ChartInView'
+import ChartInView from '../../charts/ChartInViewport'
 import LivePairChart from '../../charts/LivePairChartAsync'
 import { PRIMARY_INSTRUMENTS } from '../../../constants/instruments/InstrumentConstants'
 import { useInstrumentQuotes } from '../../../lib/marketData/instrumentQuotes'

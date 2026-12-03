@@ -5,7 +5,7 @@ import PageHeader from '../components/ui/PageHeader'
 import { SideBadge } from '../components/ui/Badge'
 import { Figure, FigureRow, PANEL_TITLE, RuleLabel } from '../components/ui/Figures'
 import EquityCurveChart from '../components/charts/EquityCurveChart'
-import ChartInView from '../components/charts/ChartInView'
+import ChartInView from '../components/charts/ChartInViewport'
 import { useSignals } from '../context/SignalsContext'
 import { buildDemoBook, DEMO_BOOK } from '../lib/demo/book.js'
 import {
