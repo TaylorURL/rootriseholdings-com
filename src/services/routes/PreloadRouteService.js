@@ -1,9 +1,9 @@
 import {
-  HomePage,
-  LoginPage,
-  PrivacyPage,
-  TermsPage,
-  ContactPage,
+  HomeView,
+  LoginView,
+  PrivacyView,
+  TermsView,
+  ContactView,
 } from '../../constants/routes/RouteConstants.jsx'
 
 /**
@@ -11,11 +11,11 @@ import {
  * adopts its markup.
  */
 const PRELOAD = {
-  '/': HomePage,
-  '/login': LoginPage,
-  '/privacy': PrivacyPage,
-  '/terms': TermsPage,
-  '/contact': ContactPage,
+  '/': HomeView,
+  '/login': LoginView,
+  '/privacy': PrivacyView,
+  '/terms': TermsView,
+  '/contact': ContactView,
 }
 
 /** Loads the code for a path, where that path is one written out at build time. */

@@ -1,5 +1,5 @@
 import { Section, SectionHeading } from '../Section'
-import ChartInView from '../../charts/ChartInViewport'
+import ChartInViewport from '../../charts/ChartInViewport'
 import LivePairChart from '../../charts/LivePairChartAsync'
 import { PRIMARY_INSTRUMENTS } from '../../../constants/instruments/InstrumentConstants'
 import { useInstrumentQuotes } from '../../../hooks/markets/useInstrumentQuotes'
@@ -39,9 +39,9 @@ export default function LiveMarketSection({ ground = 'page' }) {
         {PRIMARY_INSTRUMENTS.map((instrument) => (
           <StaggerItem key={instrument.symbol}>
             <div className="panel h-full p-4">
-              <ChartInView height={150} label={`${instrument.displaySymbol} price`}>
+              <ChartInViewport height={150} label={`${instrument.displaySymbol} price`}>
                 {() => <LivePairChart symbol={instrument.symbol} height={150} compact />}
-              </ChartInView>
+              </ChartInViewport>
             </div>
           </StaggerItem>
         ))}

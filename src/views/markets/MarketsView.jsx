@@ -6,7 +6,7 @@ import SearchInput from '../../components/ui/SearchInput'
 import Badge from '../../components/ui/Badge'
 import { Figure, FigureRow, RuleLabel } from '../../components/ui/Figures'
 import CandleChart from '../../components/charts/CandleChart'
-import ChartInView from '../../components/charts/ChartInViewport'
+import ChartInViewport from '../../components/charts/ChartInViewport'
 import { Skeleton, SkeletonText, SkeletonRegion } from '../../components/ui/Skeleton'
 import TradeCallCard from '../../components/signals/TradeCallCard'
 import {
@@ -202,7 +202,7 @@ function StructureRead({ symbol, read, loading }) {
   )
 }
 
-export default function MarketsPage() {
+export default function MarketsView() {
   const { quotes, bySymbol } = useInstrumentQuotes()
   const { reads, sweeping } = useSignals()
   const [category, setCategory] = useState('All')
@@ -350,7 +350,7 @@ export default function MarketsPage() {
 
           <div className="border-b border-border p-5">
             {read?.candles ? (
-              <ChartInView height={300} label={`${meta?.displaySymbol ?? symbol} price`}>
+              <ChartInViewport height={300} label={`${meta?.displaySymbol ?? symbol} price`}>
                 {() => (
                   <CandleChart
                     candles={read.candles}
@@ -359,7 +359,7 @@ export default function MarketsPage() {
                     decimals={decimalsForInstrument(symbol)}
                   />
                 )}
-              </ChartInView>
+              </ChartInViewport>
             ) : loading ? (
               <SkeletonRegion label="Loading the candle series">
                 <Skeleton className="h-[300px] rounded-card" />

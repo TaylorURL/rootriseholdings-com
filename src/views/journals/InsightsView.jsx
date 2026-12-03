@@ -25,7 +25,7 @@ import {
   ArrowRight,
   OctagonAlert,
 } from 'lucide-react'
-import ChartInView from '../../components/charts/ChartInViewport'
+import ChartInViewport from '../../components/charts/ChartInViewport'
 import {
   AXIS_TICK,
   GAIN,
@@ -337,7 +337,7 @@ function PropFirmCard({ firm, trades }) {
   )
 }
 
-export default function InsightsPage() {
+export default function InsightsView() {
   const { trades, settings } = useJournal()
   const closed = useMemo(() => closedTrades(trades), [trades])
   const stats = useMemo(() => summarize(closed), [closed])
@@ -455,7 +455,7 @@ export default function InsightsPage() {
             Charts draw as closed trades accumulate.
           </p>
         ) : (
-          <ChartInView height={260}>
+          <ChartInViewport height={260}>
             {() => (
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={byDay} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
@@ -504,7 +504,7 @@ export default function InsightsPage() {
                 </BarChart>
               </ResponsiveContainer>
             )}
-          </ChartInView>
+          </ChartInViewport>
         )}
       </Card>
 

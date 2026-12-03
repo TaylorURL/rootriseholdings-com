@@ -124,7 +124,7 @@ function RowDelete({ trade, onDeleted }) {
   )
 }
 
-export default function JournalPage() {
+export default function JournalView() {
   const { trades, equity, restoreTrade } = useJournal()
   const [filters, setFilters] = useState(NO_FILTERS)
   const [pageSize, setPageSize] = useState(PAGE_STEP)

@@ -8,22 +8,22 @@ import RoutePending from './components/layout/RoutePending'
 import { ChunkErrorBoundary } from './services/routes/LazyRouteService.jsx'
 import { useRouteMeta } from './hooks/routes/useRouteMeta.js'
 import {
-  HomePage,
-  LoginPage,
-  PrivacyPage,
-  TermsPage,
-  ContactPage,
+  HomeView,
+  LoginView,
+  PrivacyView,
+  TermsView,
+  ContactView,
   RequireAuth,
   DeskProviders,
   AppShell,
-  DashboardPage,
-  BriefingPage,
-  JournalPage,
-  MarketsPage,
-  SignalsPage,
-  DemoAccountPage,
-  InsightsPage,
-  AccountPage,
+  DashboardView,
+  BriefingView,
+  JournalView,
+  MarketsView,
+  SignalsView,
+  DemoAccountView,
+  InsightsView,
+  AccountView,
 } from './constants/routes/RouteConstants.jsx'
 
 /**
@@ -55,13 +55,13 @@ export function AppRoutes() {
           <Suspense fallback={<RoutePending />}>
             <Routes>
               <Route element={<MarketingLayout />}>
-                <Route index element={<HomePage />} />
-                <Route path="privacy" element={<PrivacyPage />} />
-                <Route path="terms" element={<TermsPage />} />
-                <Route path="contact" element={<ContactPage />} />
+                <Route index element={<HomeView />} />
+                <Route path="privacy" element={<PrivacyView />} />
+                <Route path="terms" element={<TermsView />} />
+                <Route path="contact" element={<ContactView />} />
               </Route>
 
-              <Route path="login" element={<LoginPage />} />
+              <Route path="login" element={<LoginView />} />
 
               <Route element={<RequireAuth />}>
                 <Route
@@ -72,14 +72,14 @@ export function AppRoutes() {
                     </DeskProviders>
                   }
                 >
-                  <Route index element={<DashboardPage />} />
-                  <Route path="briefing" element={<BriefingPage />} />
-                  <Route path="journal" element={<JournalPage />} />
-                  <Route path="markets" element={<MarketsPage />} />
-                  <Route path="signals" element={<SignalsPage />} />
-                  <Route path="demo" element={<DemoAccountPage />} />
-                  <Route path="insights" element={<InsightsPage />} />
-                  <Route path="account" element={<AccountPage />} />
+                  <Route index element={<DashboardView />} />
+                  <Route path="briefing" element={<BriefingView />} />
+                  <Route path="journal" element={<JournalView />} />
+                  <Route path="markets" element={<MarketsView />} />
+                  <Route path="signals" element={<SignalsView />} />
+                  <Route path="demo" element={<DemoAccountView />} />
+                  <Route path="insights" element={<InsightsView />} />
+                  <Route path="account" element={<AccountView />} />
                   <Route path="positions" element={<Navigate to="/app/journal" replace />} />
                   <Route path="history" element={<Navigate to="/app/journal" replace />} />
                 </Route>

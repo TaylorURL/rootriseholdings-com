@@ -85,7 +85,7 @@ function PlanEditor({ plan, onSave, onClose }) {
  * Nothing here is a tile, because none of it is a figure to be scanned - it is
  * written to be read once, at the open.
  */
-export default function BriefingPage() {
+export default function BriefingView() {
   const { dayState, todayPlan, savePlan } = useJournal()
   const { briefing, loading, refreshing, refresh } = useBriefing({ dayState, plan: todayPlan })
   const [editingPlan, setEditingPlan] = useState(false)

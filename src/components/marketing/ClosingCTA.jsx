@@ -7,7 +7,7 @@ import { COMPLIANCE } from '../../constants/brand/BrandConstants'
  * The closing slab. Pinned dark like the masthead, so the page opens and shuts
  * on the same ground and the bands between them read as the rhythm.
  */
-export default function ClosingCta({
+export default function ClosingCTA({
   title = 'The desk is behind the sign-in.',
   subtitle = 'The briefing, the journal, and the rule book. The terminal is where the day starts and ends.',
 }) {

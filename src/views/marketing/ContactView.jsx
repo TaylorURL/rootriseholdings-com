@@ -4,13 +4,13 @@ import { Section } from '../../components/marketing/Section'
 import PageMasthead from '../../components/marketing/layout/PageMasthead'
 import MarketingButton from '../../components/marketing/MarketingButton'
 import AuthField from '../../components/marketing/AuthField'
-import ClosingCta from '../../components/marketing/ClosingCTA'
+import ClosingCTA from '../../components/marketing/ClosingCTA'
 import { COMPLIANCE } from '../../constants/brand/BrandConstants'
 import { loadSupabase } from '../../services/supabase/SupabaseService'
 
 const EMPTY = { name: '', email: '', message: '' }
 
-export default function ContactPage() {
+export default function ContactView() {
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
@@ -160,7 +160,7 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <ClosingCta />
+      <ClosingCTA />
     </>
   )
 }

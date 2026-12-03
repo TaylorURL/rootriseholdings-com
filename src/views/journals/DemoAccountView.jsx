@@ -5,7 +5,7 @@ import PageHeader from '../../components/ui/PageHeader'
 import { SideBadge } from '../../components/ui/Badge'
 import { Figure, FigureRow, PANEL_TITLE, RuleLabel } from '../../components/ui/Figures'
 import EquityCurveChart from '../../components/charts/EquityCurveChart'
-import ChartInView from '../../components/charts/ChartInViewport'
+import ChartInViewport from '../../components/charts/ChartInViewport'
 import { useSignals } from '../../context/signals/SignalsContext'
 import { buildDemoBook, DEMO_BOOK } from '../../utils/demo/DemoBookUtility.js'
 import {
@@ -145,7 +145,7 @@ function OpenRow({ trade }) {
   )
 }
 
-export default function DemoAccountPage() {
+export default function DemoAccountView() {
   const { signals, recordError, deskSweep } = useSignals()
   const book = useMemo(() => buildDemoBook(signals), [signals])
   const { stats } = book
@@ -215,11 +215,11 @@ export default function DemoAccountPage() {
         </header>
         {traded ? (
           <div className="p-4">
-            <ChartInView height={300} label="Equity curve">
+            <ChartInViewport height={300} label="Equity curve">
               {() => (
                 <EquityCurveChart data={book.curve} start={book.startingEquity} height={300} />
               )}
-            </ChartInView>
+            </ChartInViewport>
           </div>
         ) : (
           <NoTradesYet sweep={deskSweep} />

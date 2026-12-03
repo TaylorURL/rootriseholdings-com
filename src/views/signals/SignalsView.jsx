@@ -79,7 +79,7 @@ function AlertToggle() {
   )
 }
 
-export default function SignalsPage() {
+export default function SignalsView() {
   const { signals, recordError, deskSweep, reads, unread, stats, sweeping, lastSweep, refresh } =
     useSignals()
   const [tab, setTab] = useState('All')

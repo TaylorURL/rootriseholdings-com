@@ -4,7 +4,7 @@ import { Skeleton, SkeletonRegion } from '../ui/Skeleton'
 import { ChunkErrorBoundary, withChunkReload } from '../../services/routes/LazyRouteService.jsx'
 import { useArrived } from '../../hooks/motion/useArrived.js'
 
-const FxTickerRows = lazy(withChunkReload(() => import('./FXTickerRows')))
+const FXTickerRows = lazy(withChunkReload(() => import('./FXTickerRows')))
 
 /** How many placeholder quotes stand in for the strip before any arrive. */
 const PENDING_ITEMS = 8
@@ -52,7 +52,7 @@ function PendingStrip() {
  * @param {object} props
  * @param {string} [props.className]
  */
-export default function FxTicker({ className }) {
+export default function FXTicker({ className }) {
   const arrived = useArrived()
 
   return (
@@ -66,7 +66,7 @@ export default function FxTicker({ className }) {
       {arrived ? (
         <ChunkErrorBoundary>
           <Suspense fallback={<PendingStrip />}>
-            <FxTickerRows pending={<PendingStrip />} />
+            <FXTickerRows pending={<PendingStrip />} />
           </Suspense>
         </ChunkErrorBoundary>
       ) : (

@@ -4,7 +4,7 @@ import SplitRail from '@taylorurl/split-rail'
 import BrandMark from '../BrandMark'
 import Eyebrow from '../Eyebrow'
 import Plate from '../Plate'
-import FxTicker from '../FXTicker'
+import FXTicker from '../FXTicker'
 import { COMPLIANCE, PRODUCT } from '../../../constants/brand/BrandConstants'
 import { useTheme } from '../../../context/themes/ThemeContext'
 
@@ -65,7 +65,7 @@ export default function AuthShell({ eyebrow, title, subtitle, children }) {
           <Plate name="structure" loading="eager" className="mt-10 max-w-lg" />
         </div>
 
-        <FxTicker className="relative border-x-0 border-b-0" />
+        <FXTicker className="relative border-x-0 border-b-0" />
       </aside>
     </div>
   )

@@ -160,10 +160,10 @@ function LegalPage({ kind }) {
   )
 }
 
-export function PrivacyPage() {
+export function PrivacyView() {
   return <LegalPage kind="privacy" />
 }
 
-export function TermsPage() {
+export function TermsView() {
   return <LegalPage kind="terms" />
 }

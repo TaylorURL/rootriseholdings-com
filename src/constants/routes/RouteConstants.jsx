@@ -6,15 +6,15 @@ import { lazyRoute } from '../../services/routes/LazyRouteService.jsx'
  * download it first; the home document preloads its chunk instead, so a first
  * visit fetches it alongside the entry rather than after it.
  */
-export const HomePage = lazyRoute(() => import('../../views/marketing/HomeView'))
-export const LoginPage = lazyRoute(() => import('../../views/marketing/LoginView'))
-export const PrivacyPage = lazyRoute(() =>
-  import('../../views/marketing/LegalView').then((m) => ({ default: m.PrivacyPage }))
+export const HomeView = lazyRoute(() => import('../../views/marketing/HomeView'))
+export const LoginView = lazyRoute(() => import('../../views/marketing/LoginView'))
+export const PrivacyView = lazyRoute(() =>
+  import('../../views/marketing/LegalView').then((m) => ({ default: m.PrivacyView }))
 )
-export const TermsPage = lazyRoute(() =>
-  import('../../views/marketing/LegalView').then((m) => ({ default: m.TermsPage }))
+export const TermsView = lazyRoute(() =>
+  import('../../views/marketing/LegalView').then((m) => ({ default: m.TermsView }))
 )
-export const ContactPage = lazyRoute(() => import('../../views/marketing/ContactView'))
+export const ContactView = lazyRoute(() => import('../../views/marketing/ContactView'))
 
 /**
  * The terminal's guard, its stores and its frame. None of them renders anywhere
@@ -26,11 +26,11 @@ export const RequireAuth = lazyRoute(() => import('../../components/auth/Require
 export const DeskProviders = lazyRoute(() => import('../../components/layout/DeskProviders'))
 export const AppShell = lazyRoute(() => import('../../components/layout/AppShell'))
 
-export const DashboardPage = lazyRoute(() => import('../../views/dashboard/DashboardView'))
-export const BriefingPage = lazyRoute(() => import('../../views/briefings/BriefingView'))
-export const JournalPage = lazyRoute(() => import('../../views/journals/JournalView'))
-export const MarketsPage = lazyRoute(() => import('../../views/markets/MarketsView'))
-export const SignalsPage = lazyRoute(() => import('../../views/signals/SignalsView'))
-export const DemoAccountPage = lazyRoute(() => import('../../views/journals/DemoAccountView'))
-export const InsightsPage = lazyRoute(() => import('../../views/journals/InsightsView'))
-export const AccountPage = lazyRoute(() => import('../../views/accounts/AccountView'))
+export const DashboardView = lazyRoute(() => import('../../views/dashboard/DashboardView'))
+export const BriefingView = lazyRoute(() => import('../../views/briefings/BriefingView'))
+export const JournalView = lazyRoute(() => import('../../views/journals/JournalView'))
+export const MarketsView = lazyRoute(() => import('../../views/markets/MarketsView'))
+export const SignalsView = lazyRoute(() => import('../../views/signals/SignalsView'))
+export const DemoAccountView = lazyRoute(() => import('../../views/journals/DemoAccountView'))
+export const InsightsView = lazyRoute(() => import('../../views/journals/InsightsView'))
+export const AccountView = lazyRoute(() => import('../../views/accounts/AccountView'))

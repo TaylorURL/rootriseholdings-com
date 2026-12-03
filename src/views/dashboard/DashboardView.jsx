@@ -6,7 +6,7 @@ import { Figure, FigureRow, PANEL_TITLE } from '../../components/ui/Figures'
 import Card from '../../components/ui/Card'
 import StandingCalls from '../../components/signals/StandingCalls'
 import EquityCurveChart from '../../components/charts/EquityCurveChart'
-import ChartInView from '../../components/charts/ChartInViewport'
+import ChartInViewport from '../../components/charts/ChartInViewport'
 import DailyBriefing from '../../components/briefing/DailyBriefing'
 import DayStatusPanel from '../../components/journal/DayStatusPanel'
 import { useJournal } from '../../context/journals/JournalContext'
@@ -54,7 +54,7 @@ function Ledger({ title, subtitle, action, empty, children }) {
   )
 }
 
-export default function DashboardPage() {
+export default function DashboardView() {
   const { trades, equity, settings, dayState, todayPlan } = useJournal()
   const { signals, recordError, deskSweep } = useSignals()
   const { briefing, loading, refreshing, refresh } = useBriefing({ dayState, plan: todayPlan })
@@ -171,9 +171,9 @@ export default function DashboardPage() {
           className="xl:col-span-2"
         >
           {curve.length >= 2 ? (
-            <ChartInView height={280} label="Equity curve">
+            <ChartInViewport height={280} label="Equity curve">
               {() => <EquityCurveChart data={curve} start={settings.startingEquity} height={280} />}
-            </ChartInView>
+            </ChartInViewport>
           ) : (
             <p className="py-16 text-center text-[13px] text-text-faint">
               The curve draws once two trading days have closed trades.

@@ -40,7 +40,7 @@ function TickerItem({ quote }) {
  * @param {React.ReactNode} props.pending - the strip stands at its full height
  *   on this until the first read lands
  */
-export default function FxTickerRows({ pending }) {
+export default function FXTickerRows({ pending }) {
   const { quotes } = useInstrumentQuotes()
   if (quotes.length === 0) return pending
 

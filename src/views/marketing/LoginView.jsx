@@ -53,7 +53,7 @@ const COPY = {
  * provider. One form serves both: the fields are identical, so the mode changes
  * the copy and which call it makes rather than the layout under it.
  */
-export default function LoginPage() {
+export default function LoginView() {
   const { signIn, signUp, isAuthenticated } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

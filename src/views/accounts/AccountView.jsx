@@ -970,7 +970,7 @@ const SECTIONS = [
  * right, so a page this long can be crossed without scrolling back to find out
  * what is on it.
  */
-export default function AccountPage() {
+export default function AccountView() {
   const { email, signOut } = useAuth()
 
   return (

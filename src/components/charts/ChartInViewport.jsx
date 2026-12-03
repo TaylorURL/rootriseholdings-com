@@ -19,7 +19,7 @@ import { cn } from '../../utils/styles/ClassNameUtility'
  * @param {string} [props.className]
  * @param {string} [props.label] - accessible name for the pending region
  */
-export default function ChartInView({ height, children, className, label = 'Chart' }) {
+export default function ChartInViewport({ height, children, className, label = 'Chart' }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-40px' })
 

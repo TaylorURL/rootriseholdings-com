@@ -6,7 +6,7 @@ import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
  * Questions and answers as ruled rows, question left and answer right, so the
  * page can be scanned down one column without opening anything.
  */
-export default function FaqSection({ ground = 'page' }) {
+export default function FAQSection({ ground = 'page' }) {
   return (
     <Section id="faq" ground={ground}>
       <SectionHeading title="Questions the desk gets asked." />
