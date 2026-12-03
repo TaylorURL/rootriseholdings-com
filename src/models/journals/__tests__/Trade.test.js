@@ -6,16 +6,16 @@ import {
   validateTradeDraft,
   deriveTradeNumbers,
   suggestedSize,
-} from '../src/models/journals/Trade.js'
-import { computeDayState, evaluateTradeGate } from '../src/utils/journals/JournalRuleUtility.js'
+} from '../Trade.js'
+import { computeDayState, evaluateTradeGate } from '../../../utils/journals/JournalRuleUtility.js'
 import {
   summarize,
   breakdownBy,
   equityCurve,
   dailyPnl,
   closedTrades,
-} from '../src/utils/journals/JournalStatsUtility.js'
-import { evaluatePropFirm } from '../src/utils/journals/PropFirmUtility.js'
+} from '../../../utils/journals/JournalStatsUtility.js'
+import { evaluatePropFirm } from '../../../utils/journals/PropFirmUtility.js'
 import {
   loadJournal,
   saveJournal,
@@ -25,7 +25,7 @@ import {
   parseJournal,
   backupJournalOnce,
   loadBackupJournal,
-} from '../src/services/journals/JournalStoreService.js'
+} from '../../../services/journals/JournalStoreService.js'
 
 const EQUITY = 100000
 
