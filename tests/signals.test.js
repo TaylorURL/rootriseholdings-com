@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { deriveTradeCall } from '../src/lib/smc/signal.js'
+import { deriveTradeCall } from '../src/utils/smc/SMCSignalUtility.js'
 import { alignmentOf, scoreStructure } from '../src/utils/smc/SMCScoreUtility.js'
 import {
   createSignal,

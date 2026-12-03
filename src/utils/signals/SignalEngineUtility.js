@@ -4,7 +4,7 @@ import { FEED_REASONS } from '../../services/markets/ChartFeedService.js'
 import { analyzeStructure } from '../../lib/smc/structure.js'
 import { presetFor } from '../smc/SMCPresetUtility.js'
 import { alignmentOf } from '../smc/SMCScoreUtility.js'
-import { deriveTradeCall } from '../../lib/smc/signal.js'
+import { deriveTradeCall } from '../smc/SMCSignalUtility.js'
 import {
   createSignal,
   resolveSignal,

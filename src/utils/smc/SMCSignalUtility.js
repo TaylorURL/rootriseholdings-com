@@ -3,11 +3,7 @@ import {
   describeSideConstraint,
 } from '../../constants/instruments/InstrumentConstants.js'
 import { RISK_RULES, computeRewardToRisk } from '../../constants/risk/RiskRuleConstants.js'
-import {
-  MAX_REVERSAL_RISK,
-  MIN_CONTINUATION_SCORE,
-  scoreStructure,
-} from '../../utils/smc/SMCScoreUtility.js'
+import { MAX_REVERSAL_RISK, MIN_CONTINUATION_SCORE, scoreStructure } from './SMCScoreUtility.js'
 
 /**
  * The trade call a structure read implies.
