@@ -6,7 +6,7 @@ import { lazyRoute } from '../../services/routes/LazyRouteService.jsx'
  * download it first; the home document preloads its chunk instead, so a first
  * visit fetches it alongside the entry rather than after it.
  */
-export const HomePage = lazyRoute(() => import('../../pages/marketing/HomePage'))
+export const HomePage = lazyRoute(() => import('../../views/marketing/HomeView'))
 export const LoginPage = lazyRoute(() => import('../../pages/marketing/LoginPage'))
 export const PrivacyPage = lazyRoute(() =>
   import('../../pages/marketing/LegalPage').then((m) => ({ default: m.PrivacyPage }))
