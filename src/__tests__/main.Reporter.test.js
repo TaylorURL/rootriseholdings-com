@@ -23,7 +23,7 @@ import vm from 'node:vm'
  * here whatever the file looks like.
  */
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const PAGE = readFileSync(path.join(ROOT, 'index.html'), 'utf8')
 
 const inline = [...PAGE.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1])
