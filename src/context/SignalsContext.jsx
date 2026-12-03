@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { PUBLISHED_INSTRUMENTS, readInstrument } from '../utils/signals/SignalEngineUtility.js'
 import { SETTLED, signalStats } from '../models/signals/Signal.js'
-import { fetchLastSweep, fetchSignals } from '../lib/signals/remote.js'
+import { fetchLastSweep, fetchSignals } from '../services/signals/SignalRemoteService.js'
 import { describeFeedFailure } from '../services/markets/ChartFeedService.js'
 import { loadPreferences, savePreferences } from '../lib/signals/store.js'
 import {
