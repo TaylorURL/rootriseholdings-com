@@ -43,7 +43,7 @@ import {
   signalClient,
 } from './lib/signalStore.js'
 import { recordSweepRun } from './lib/sweepRuns.js'
-import { announce, verifyNotifyCredential } from './lib/announce.js'
+import { announce, verifyNotifyCredential } from '../lib/services/notifications/AnnounceService.js'
 
 /**
  * How long the platform lets one pass run.

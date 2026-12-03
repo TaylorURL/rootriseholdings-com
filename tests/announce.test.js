@@ -5,7 +5,7 @@ import {
   describeForPush,
   notificationFor,
   verifyNotifyCredential,
-} from '../api/lib/announce.js'
+} from '../lib/services/notifications/AnnounceService.js'
 
 function signal(overrides = {}) {
   return {

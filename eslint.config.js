@@ -51,7 +51,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['*.config.js', 'api/**/*.js', 'scripts/**/*.js'],
+    files: ['*.config.js', 'api/**/*.js', 'lib/**/*.js', 'scripts/**/*.js'],
     languageOptions: { globals: globals.node },
   },
   {
