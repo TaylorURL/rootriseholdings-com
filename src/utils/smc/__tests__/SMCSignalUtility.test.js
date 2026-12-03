@@ -16,12 +16,8 @@ import {
 } from '../../signals/SignalEngineUtility.js'
 import { clearCandleCache } from '../../../services/markets/CandleService.js'
 
-/**
- * A structure read that clears every gate, in the shape analyzeStructure
- * returns. The numbers are chosen so the arithmetic is checkable by hand:
- * a 20-point impulse from 100 to 120, a close at 105, and an ATR of 2, which
- * puts the stop at 99.4 and pays 15 against 5.6.
- */
+// A read that passes every gate, with numbers easy to check by hand: a 20-point move from 100
+// to 120, a close at 105 and an ATR of 2, so the stop is 99.4 and it pays 15 against 5.6.
 function read(overrides = {}) {
   return {
     trend: 'up',
@@ -111,8 +107,7 @@ test('a pullback outside the tradeable depths is refused', () => {
   assert.equal(long({ pullbackState: 'Deep' }).call, null)
   assert.equal(long({ pullbackState: 'Invalidated' }).call, null)
   assert.equal(long({ pullbackState: 'None' }).call, null)
-  // A shallow pullback has given nothing back, so there is no discount to
-  // enter at and the stop sits the width of the whole leg away.
+  // A shallow pullback gives no discount, so the stop sits a whole leg away.
   assert.equal(long({ pullbackState: 'Shallow', pullbackPct: 20 }).call, null)
   assert.ok(long({ pullbackState: 'Healthy' }).call)
 })
@@ -140,12 +135,8 @@ test('higher timeframes that oppose the side refuse the call', () => {
 })
 
 test('higher timeframes that merely disagree with each other do not refuse the call', () => {
-  // 'Mixed' is what alignmentOf returns whenever the three timeframes miss a
-  // two-thirds majority, so one neutral higher timeframe reads the same as two
-  // opposed ones. Refusing on it discarded setups that had cleared every gate
-  // the desk states - this read scores a continuation of 100 against a
-  // reversal risk of 5 - and it discarded them for a reading the score has
-  // already priced.
+  // "Mixed" means the three timeframes have no two-thirds majority. The score already
+  // counts it, so a read scoring 100 against 5 must still publish.
   const { call, scores, standDown } = deriveTradeCall({ execution: read(), alignment: 'Mixed' })
   assert.ok(call, standDown ?? 'a mixed read is not an opposed one')
   assert.equal(scores.continuation, 100)
@@ -154,8 +145,7 @@ test('higher timeframes that merely disagree with each other do not refuse the c
 })
 
 test('a mixed read still has to clear the floor on its own merits', () => {
-  // Removing the veto does not lower the bar: the same alignment on a read
-  // that scores under the floor is still refused, and refused for the score.
+  // The same alignment on a read below the score floor is still refused, for the score.
   const { call, standDown } = deriveTradeCall({
     execution: read({
       bias: 'Neutral',
@@ -172,8 +162,7 @@ test('a mixed read still has to clear the floor on its own merits', () => {
 })
 
 test('a continuation score under the floor refuses the call', () => {
-  // A neutral bias in a range, off a moderate break into premium: every part
-  // is survivable and the sum is not.
+  // Each part passes on its own, but together they score too low.
   const { call, standDown } = deriveTradeCall({
     execution: read({
       bias: 'Neutral',
@@ -216,8 +205,7 @@ test('a shorts-only instrument still calls the short', () => {
 })
 
 test('the grade needs both the score and the reward', () => {
-  // A continuation of 100 paying 3.70 is an A+; entering thirty points later
-  // leaves the same read paying 2.70, which is an A and not an A+.
+  // Continuation 100 paying 3.70 is A+; entering 30 points later pays 2.70, which is an A.
   assert.equal(long().call.grade, 'A+')
   assert.equal(long({ lastClose: 107 }).call.grade, 'A')
 })
@@ -272,13 +260,8 @@ test('a bar spanning both sides is read as the stop', () => {
   assert.equal(resolved.status, 'stop')
 })
 
-/**
- * The bar that fills a call reaches the target as often as any other, and
- * whether it did so before or after touching the entry is not knowable from
- * the bar. Booking it as a win is the same unknowable the stop-and-target case
- * refuses to resolve in the call's favour, so it is refused here too - the
- * call is filled and still standing, and the next bar can pay it.
- */
+// The fill bar may have hit the target before the entry, so it cannot pay the call out.
+// The call is filled and still standing.
 test('the bar that fills a call cannot also pay it out', () => {
   const filled = resolveSignal(signal(), [bar(1000, 100, 121)], 3000)
   assert.equal(filled.status, 'filled')
@@ -334,16 +317,8 @@ test('the hit rate counts only the calls that became trades', () => {
   assert.equal(stats.totalR, 1)
 })
 
-/**
- * The venue guard, at the level the sweep applies it.
- *
- * The desk prices gold three ways and they do not agree - a COMEX future
- * shifted onto spot sits tens of dollars from a broker's spot CFD. When the
- * feed underneath a standing call changes, its frozen levels are being
- * compared against a different scale, and because a call's target is a level
- * price already hovers at while its stop sits an ATR beyond a swing, the error
- * manufactures wins far more readily than losses. So the call waits.
- */
+// Gold's venues differ by tens of dollars, and a scale error hits targets before stops,
+// so a call is not scored against a venue it was not made on.
 test('a call is not scored against a venue it was not minted on', () => {
   const { call } = deriveTradeCall({ execution: read(), alignment: 'Full Bull' })
   const minted = createSignal({
@@ -388,16 +363,7 @@ test('a call whose instrument went unread this pass is not scored', () => {
   assert.deepEqual(scoreAgainstRead(minted, { ok: false, symbol: 'XAUUSD' }, 3000), minted)
 })
 
-/**
- * A call ages whether or not anything is reading its instrument.
- *
- * Expiry used to live behind the same guard as scoring, so a standing call
- * whose feed went quiet - a token expired, an upstream started refusing, a
- * venue changed underneath it - was returned untouched on every pass forever.
- * It stayed live on the published record, was re-read on every sweep, and
- * counted itself into the standing figure a reader is shown, because the thing
- * that would have expired it was the thing that had stopped answering.
- */
+// A call expires on time even when its feed stops answering.
 test('a call whose feed went quiet expires rather than standing forever', () => {
   const { call } = deriveTradeCall({ execution: read(), alignment: 'Full Bull' })
   const minted = createSignal({
@@ -419,8 +385,7 @@ test('a call whose feed went quiet expires rather than standing forever', () => 
     scoreAgainstRead(minted, { ok: false, symbol: 'XAUUSD' }, pastWindow).status,
     'expired'
   )
-  // A venue that does not match is still not scored against - the levels are on
-  // a different scale - but it does not hold the clock either.
+  // A different venue is still not scored against, but the deadline still applies.
   const elsewhere = scoreAgainstRead(
     minted,
     { ok: true, candles: [bar(1000, 104, 108)], exchange: 'Spot (COMEX basis)' },
@@ -430,15 +395,7 @@ test('a call whose feed went quiet expires rather than standing forever', () => 
   assert.equal(elsewhere.realisedR, null)
 })
 
-/**
- * One setup is one call, however many passes look at it.
- *
- * The fingerprint used to carry the entry, which is the live price, and the
- * stop, which carries an ATR that drifts with every bar. A setup standing for
- * an hour therefore produced a different fingerprint on every two-minute pass,
- * the record filled with near-identical rows, and the unique index meant to
- * stop exactly that could not, because the fingerprints genuinely differed.
- */
+// The fingerprint must not change while the live price and ATR move under one setup.
 test('a setup keeps one fingerprint while its price moves under it', () => {
   const first = signalFingerprint({
     symbol: 'US30',
@@ -471,12 +428,7 @@ test('a setup on different structure is a different call', () => {
   assert.notEqual(fingerprint, signalFingerprint({ ...base, symbol: 'NAS100' }))
 })
 
-/**
- * A pass that reached nothing has no standing to say a call's window closed
- * unanswered. The answer may well have printed inside the blackout, and the
- * bars that would show it are the ones the pass could not read - so the record
- * waits rather than booking an outcome nobody observed.
- */
+// A pass that read nothing books nothing: the answer may have printed during the outage.
 test('a pass that read nothing books nothing', async (t) => {
   const previous = globalThis.fetch
   globalThis.fetch = async () => {
@@ -505,16 +457,8 @@ test('a pass that read nothing books nothing', async (t) => {
   assert.deepEqual(outcome.signals[0], standing)
 })
 
-/**
- * A read thin enough that the desk did not really see the market.
- *
- * These are the dangerous ones, because they do not look like failures. Bars
- * come back, structure parses, a call falls out, and the pass reports nine of
- * nine read - while the entry was minted off a series the feed served from its
- * own memory, or the alignment gate was cleared by a vote only one timeframe
- * turned up to. Both are named on the read, both refuse to publish, and both
- * still let a standing call be scored against whatever did answer.
- */
+// Thin reads (served from memory, or with no bias timeframes) look healthy but must not
+// publish; standing calls are still scored against them.
 const bars = (count = 60) =>
   Array.from({ length: count }, (_, at) => ({
     time: 1_700_000_000_000 + at * 3_600_000,
@@ -526,12 +470,8 @@ const bars = (count = 60) =>
   }))
 
 /**
- * A feed whose reads can be posed one timeframe at a time.
- *
- * Posed on the interval and the range together, because 1H and 4H are both
- * asked for as hourly bars and are told apart only by how far back they reach.
- * The engine's own candle cache is keyed for a long-lived tab, so it is dropped
- * around each case or the second one reads the first one's answers.
+ * A feed that answers per timeframe, matched on interval and range together (1H and 4H both
+ * ask for hourly bars). The candle cache is cleared around each case so cases do not share answers.
  */
 function feedReturning(t, answer) {
   const previous = globalThis.fetch
@@ -591,8 +531,7 @@ test('a series the feed answered from memory cannot mint a call', async (t) => {
   assert.equal(result.call, null, 'nothing is minted off a price that is not the tape')
   assert.ok(result.withheld.some((held) => held.reason === WITHHELD_REASONS.remembered))
   assert.ok(result.standDown, 'the reason is stated where a refused setup states one')
-  // The structure reading itself survives - it is what a reader of the markets
-  // screen came for, and it is an honest reading of the bars that did arrive.
+  // The structure read itself is kept: it is the honest reading of the bars that came back.
   assert.ok(result.execution)
   assert.ok(result.scores)
 })
@@ -624,8 +563,7 @@ test('bars carrying no venue cannot mint a call that nothing could score later',
 })
 
 test('a pass names the instruments that answered too thinly to call', async (t) => {
-  // Every execution timeframe answers and no bias timeframe does, so every
-  // swept instrument is read and none of them is fit to publish from.
+  // Every execution timeframe answers and no bias timeframe does, so nothing can publish.
   feedReturning(t, (interval, range) =>
     EXECUTION(interval, range) || interval === '15m' ? chartOf(bars()) : null
   )

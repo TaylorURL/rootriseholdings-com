@@ -135,14 +135,12 @@ function unconfirmedThenReversedCandles() {
 test('a trend started on a CHoCH reverses without needing a BOS first', () => {
   const read = analyzeStructure(unconfirmedThenReversedCandles(), { atrLength: 5, atrMult: 2.0 })
 
-  // The break that ends an unconfirmed trend used to be consumed without being
-  // recorded, which left the trend standing while price walked away from it.
+  // The break that ends an unconfirmed trend must be recorded, or the trend stays stuck.
   const types = read.events.map((event) => event.type)
   assert.ok(types.includes('CHoCH Down'), `events were ${types.join(', ')}`)
   assert.equal(read.trend, 'down')
 
-  // And the leg the read describes is the live one rather than the abandoned
-  // one: a leg price has retraced past is not a leg anything can be read off.
+  // The read describes the live leg, not one price has already retraced past.
   assert.equal(read.legInvalidated, false)
   assert.ok(read.retracementPct <= 100)
 })
