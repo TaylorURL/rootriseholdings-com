@@ -30,7 +30,7 @@ export const DashboardPage = lazyRoute(() => import('../../views/dashboard/Dashb
 export const BriefingPage = lazyRoute(() => import('../../views/briefings/BriefingView'))
 export const JournalPage = lazyRoute(() => import('../../views/journals/JournalView'))
 export const MarketsPage = lazyRoute(() => import('../../views/markets/MarketsView'))
-export const SignalsPage = lazyRoute(() => import('../../pages/SignalsPage'))
+export const SignalsPage = lazyRoute(() => import('../../views/signals/SignalsView'))
 export const DemoAccountPage = lazyRoute(() => import('../../views/journals/DemoAccountView'))
 export const InsightsPage = lazyRoute(() => import('../../views/journals/InsightsView'))
 export const AccountPage = lazyRoute(() => import('../../views/accounts/AccountView'))
