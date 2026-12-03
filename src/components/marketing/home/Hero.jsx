@@ -3,7 +3,7 @@ import Eyebrow from '../Eyebrow'
 import MarketingButton from '../MarketingButton'
 import LivePairChart from '../../charts/LivePairChartAsync'
 import { PRODUCT } from '../../../lib/copy/brand'
-import { RISK_RULES } from '../../../data/riskRules'
+import { RISK_RULES } from '../../../constants/risk/RiskRuleConstants'
 
 /** The four figures the rule book is, shown as the desk states them. */
 const RULE_CHIPS = [

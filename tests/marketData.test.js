@@ -4,7 +4,7 @@ import { FOLD_TO_4H, foldCandles, toCandles } from '../src/lib/marketData/chartF
 import { oandaInstrumentFor, oandaQuery, toChartPayload } from '../src/lib/marketData/oanda.js'
 import { normalizeCalendar } from '../src/lib/marketData/calendar.js'
 import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../src/lib/time.js'
-import { sessionForCtMinutes } from '../src/data/riskRules.js'
+import { sessionForCtMinutes } from '../src/constants/risk/RiskRuleConstants.js'
 import { editionForMoment } from '../src/lib/briefing/compose.js'
 
 /**

@@ -1,4 +1,8 @@
-import { RISK_RULES, computeRewardToRisk, computeRealisedR } from '../../data/riskRules.js'
+import {
+  RISK_RULES,
+  computeRewardToRisk,
+  computeRealisedR,
+} from '../../constants/risk/RiskRuleConstants.js'
 import {
   INSTRUMENT_META,
   allowsSide,

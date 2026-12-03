@@ -6,7 +6,7 @@ import {
   decimalsForInstrument,
   INSTRUMENT_META,
 } from '../../constants/instruments/InstrumentConstants'
-import { SETUP_NAMES } from '../../data/riskRules'
+import { SETUP_NAMES } from '../../constants/risk/RiskRuleConstants'
 import { formatInstrumentPrice } from '../../lib/format'
 import { formatCt } from '../../lib/time'
 

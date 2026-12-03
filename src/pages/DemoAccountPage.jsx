@@ -12,7 +12,7 @@ import {
   INSTRUMENT_META,
   decimalsForInstrument,
 } from '../constants/instruments/InstrumentConstants'
-import { SETUP_NAMES } from '../data/riskRules'
+import { SETUP_NAMES } from '../constants/risk/RiskRuleConstants'
 import { formatCt } from '../lib/time.js'
 import { cn } from '../lib/cn'
 import {

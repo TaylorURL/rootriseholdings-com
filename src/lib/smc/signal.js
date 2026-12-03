@@ -2,7 +2,7 @@ import {
   allowsSide,
   describeSideConstraint,
 } from '../../constants/instruments/InstrumentConstants.js'
-import { RISK_RULES, computeRewardToRisk } from '../../data/riskRules.js'
+import { RISK_RULES, computeRewardToRisk } from '../../constants/risk/RiskRuleConstants.js'
 import { MAX_REVERSAL_RISK, MIN_CONTINUATION_SCORE, scoreStructure } from './score.js'
 
 /**

@@ -9,7 +9,7 @@ import {
   TRADED_INSTRUMENTS,
   INSTRUMENT_META,
 } from '../../constants/instruments/InstrumentConstants'
-import { RISK_RULES, SETUP_TYPES, SESSIONS } from '../../data/riskRules'
+import { RISK_RULES, SETUP_TYPES, SESSIONS } from '../../constants/risk/RiskRuleConstants'
 import {
   TRADE_GRADES,
   deriveTradeNumbers,

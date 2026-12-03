@@ -1,4 +1,4 @@
-import { expectancyInR } from '../../data/riskRules.js'
+import { expectancyInR } from '../../constants/risk/RiskRuleConstants.js'
 import { ctDateKey } from '../time.js'
 
 /**

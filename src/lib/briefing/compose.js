@@ -1,4 +1,4 @@
-import { RISK_RULES, RISK_RULES_DESCRIPTIONS } from '../../data/riskRules.js'
+import { RISK_RULES, RISK_RULES_DESCRIPTIONS } from '../../constants/risk/RiskRuleConstants.js'
 import {
   WATCH_ONLY_INSTRUMENTS,
   INSTRUMENT_META,

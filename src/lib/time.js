@@ -1,4 +1,4 @@
-import { sessionForCtMinutes } from '../data/riskRules.js'
+import { sessionForCtMinutes } from '../constants/risk/RiskRuleConstants.js'
 
 /**
  * Central Time helpers. The desk runs on America/Chicago: trading days,

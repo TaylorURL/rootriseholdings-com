@@ -6,7 +6,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useJournal } from '../../context/JournalContext'
 import BrandMark from '../marketing/BrandMark'
 import { COMPLIANCE } from '../../lib/copy/brand'
-import { RISK_RULES } from '../../data/riskRules'
+import { RISK_RULES } from '../../constants/risk/RiskRuleConstants'
 
 const ROW =
   'press focus-ring relative flex h-8 items-center gap-2.5 rounded-control px-2.5 text-[13px] font-medium transition-colors duration-150 ease-out'

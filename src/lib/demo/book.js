@@ -1,4 +1,4 @@
-import { RISK_RULES } from '../../data/riskRules.js'
+import { RISK_RULES } from '../../constants/risk/RiskRuleConstants.js'
 import { ctDateKey } from '../time.js'
 
 /**

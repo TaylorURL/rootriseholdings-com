@@ -17,7 +17,7 @@ import {
   INSTRUMENT_META,
   decimalsForInstrument,
 } from '../constants/instruments/InstrumentConstants'
-import { SETUP_NAMES } from '../data/riskRules'
+import { SETUP_NAMES } from '../constants/risk/RiskRuleConstants'
 import { formatInstrumentPrice, formatR, NO_VALUE } from '../lib/format'
 import { formatCt } from '../lib/time'
 import { cn } from '../lib/cn'
