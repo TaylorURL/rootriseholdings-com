@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
-import { preloadRoute } from './lib/routing/preloadRoute.js'
+import { preloadRoute } from './services/routes/PreloadRouteService.js'
 import { reloadOnce } from './services/routes/LazyRouteService.jsx'
 import './styles/index.css'
 
