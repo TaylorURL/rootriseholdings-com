@@ -6,8 +6,8 @@ import {
   blurUp,
   revealVariants,
   scaleIn,
-  useSafeReducedMotion,
 } from '../../utils/motion/MarketingMotionUtility'
+import { useSafeReducedMotion } from '../../hooks/motion/useSafeReducedMotion'
 
 /**
  * Fades and lifts its children into view as they are scrolled to, animating
