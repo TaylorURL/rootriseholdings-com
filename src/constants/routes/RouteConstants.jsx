@@ -5,10 +5,10 @@ import { lazyRoute } from '../../services/routes/LazyRouteService.jsx'
 export const HomeView = lazyRoute(() => import('../../views/marketing/HomeView'))
 export const LoginView = lazyRoute(() => import('../../views/marketing/LoginView'))
 export const PrivacyView = lazyRoute(() =>
-  import('../../views/marketing/LegalView').then((m) => ({ default: m.PrivacyView }))
+  import('../../views/marketing/PrivacyView').then((m) => ({ default: m.PrivacyView }))
 )
 export const TermsView = lazyRoute(() =>
-  import('../../views/marketing/LegalView').then((m) => ({ default: m.TermsView }))
+  import('../../views/marketing/TermsView').then((m) => ({ default: m.TermsView }))
 )
 export const ContactView = lazyRoute(() => import('../../views/marketing/ContactView'))
 

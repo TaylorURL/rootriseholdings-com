@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Section } from '../../components/marketing/Section'
-import PageMasthead from '../../components/marketing/layout/PageMasthead'
+import { Section } from './Section'
+import PageMasthead from './layout/PageMasthead'
 import { PRODUCT, COMPLIANCE } from '../../constants/brand/BrandConstants'
 import { BREADCRUMB_TRAILS } from '../../hooks/routes/useRouteMeta.js'
 
@@ -101,7 +101,7 @@ const INLINE_LINK =
   'focus-ring rounded-sm font-medium text-accent underline decoration-from-font underline-offset-2 transition-colors duration-200 ease-out [@media(hover:hover)]:hover:text-accent-bright'
 
 // Both legal pages share one layout: the navy masthead, then the sections as a numbered list.
-function LegalPage({ kind }) {
+export function LegalPage({ kind }) {
   const page = PAGES[kind]
   const trail = BREADCRUMB_TRAILS[`/${kind}`] ?? []
 
@@ -150,12 +150,4 @@ function LegalPage({ kind }) {
       </Section>
     </>
   )
-}
-
-export function PrivacyView() {
-  return <LegalPage kind="privacy" />
-}
-
-export function TermsView() {
-  return <LegalPage kind="terms" />
 }

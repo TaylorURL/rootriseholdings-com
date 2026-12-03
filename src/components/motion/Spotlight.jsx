@@ -10,7 +10,7 @@ import { usePointerGlow } from '../../hooks/motion/usePointerGlow'
  * @param {string} [props.className]
  * @param {string} [props.as='div']
  */
-export function SpotlightCard({ children, className, as: Tag = 'div', ...rest }) {
+export function Spotlight({ children, className, as: Tag = 'div', ...rest }) {
   const { ref, onPointerMove, onPointerLeave } = usePointerGlow()
   return (
     <Tag

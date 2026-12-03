@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Sunrise, Sunset, Clock, ChevronDown, ChevronUp, RefreshCw, PencilLine } from 'lucide-react'
 import Badge from '../ui/Badge'
-import { PANEL_TITLE, RuleLabel } from '../ui/Figures'
+import { PANEL_TITLE } from '../../constants/ui/TextStyleConstants'
+import { RuleLabel } from '../ui/RuleLabel'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import { Skeleton, SkeletonText, SkeletonRegion } from '../ui/Skeleton'
 

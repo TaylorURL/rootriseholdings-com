@@ -15,7 +15,7 @@ import {
 import PageHeader from '../../components/ui/PageHeader'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
-import { RuleLabel } from '../../components/ui/Figures'
+import { RuleLabel } from '../../components/ui/RuleLabel'
 import Select from '../../components/ui/Select'
 import { useJournal } from '../../context/journals/JournalContext'
 import { useAuth } from '../../context/auth/AuthContext'

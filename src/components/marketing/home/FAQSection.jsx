@@ -1,6 +1,7 @@
 import { Section, SectionHeading } from '../Section'
 import { FAQ } from '../../../constants/marketing/FAQConstants'
-import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
+import { StaggerGroup } from '../../motion/StaggerGroup'
+import { StaggerItem } from '../../motion/StaggerItem'
 
 /**
  * Questions and answers as ruled rows, question left and answer right, so the

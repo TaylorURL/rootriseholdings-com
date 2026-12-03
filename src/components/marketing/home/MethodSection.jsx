@@ -1,6 +1,7 @@
 import { Section, SectionHeading } from '../Section'
 import { METHOD_STEPS } from '../../../constants/marketing/MarketingContentConstants'
-import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
+import { StaggerGroup } from '../../motion/StaggerGroup'
+import { StaggerItem } from '../../motion/StaggerItem'
 
 // The method as three numbered rows. The large mono numbers read as an index, not as headings.
 export default function MethodSection({ ground = 'page' }) {

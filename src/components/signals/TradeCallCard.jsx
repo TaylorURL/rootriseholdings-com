@@ -1,6 +1,8 @@
 import { ArrowDownRight, ArrowUpRight, MinusCircle } from 'lucide-react'
 import Badge from '../ui/Badge'
-import { Figure, FigureRow, RULE_LABEL } from '../ui/Figures'
+import { Figure } from '../ui/Figure'
+import { FigureRow } from '../ui/FigureRow'
+import { RULE_LABEL } from '../../constants/ui/TextStyleConstants'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import {
   decimalsForInstrument,

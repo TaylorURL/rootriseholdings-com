@@ -1,6 +1,6 @@
 import Card from '../ui/Card'
 import Badge from '../ui/Badge'
-import { RULE_LABEL } from '../ui/Figures'
+import { RULE_LABEL } from '../../constants/ui/TextStyleConstants'
 import { RISK_RULES } from '../../constants/risk/RiskRuleConstants'
 import { cn } from '../../utils/styles/ClassNameUtility'
 import { formatCurrency } from '../../utils/formatting/FormatUtility'
