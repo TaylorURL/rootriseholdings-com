@@ -6,7 +6,7 @@ import {
   normalizeQuote,
   readFallbackQuotes,
   toQuotePayload,
-} from '../api/lib/quoteFallback.js'
+} from '../lib/services/quotes/QuoteFallbackService.js'
 import { fetchQuote, toCandles } from '../src/lib/marketData/chartFeed.js'
 
 const row = (overrides = {}) => ({

@@ -11,7 +11,7 @@ import {
   decimalsForInstrument,
 } from '../src/data/instruments.js'
 import { oandaInstrumentFor } from '../src/lib/marketData/oanda.js'
-import { FALLBACK_SYMBOLS, VENUE_NAMES } from '../api/lib/quoteFallback.js'
+import { FALLBACK_SYMBOLS, VENUE_NAMES } from '../lib/services/quotes/QuoteFallbackService.js'
 import { PUBLISHED_INSTRUMENTS } from '../src/lib/signals/engine.js'
 import { formatInstrumentPrice } from '../src/lib/format.js'
 

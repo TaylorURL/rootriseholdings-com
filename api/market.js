@@ -32,7 +32,11 @@
 
 import { oandaInstrumentFor, oandaQuery, toChartPayload } from '../src/lib/marketData/oanda.js'
 import { readSpotMetal, rebaseToSpot } from './lib/spotMetal.js'
-import { FALLBACK_SYMBOLS, readFallbackQuotes, toQuotePayload } from './lib/quoteFallback.js'
+import {
+  FALLBACK_SYMBOLS,
+  readFallbackQuotes,
+  toQuotePayload,
+} from '../lib/services/quotes/QuoteFallbackService.js'
 import { readFallbackSeries, toSeriesPayload } from './lib/seriesFallback.js'
 
 /**

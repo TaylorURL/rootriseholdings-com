@@ -19,7 +19,7 @@
  * it carries rather than by a message.
  */
 
-import { FALLBACK_SYMBOLS, VENUE_NAMES } from './quoteFallback.js'
+import { FALLBACK_SYMBOLS, VENUE_NAMES } from '../../lib/services/quotes/QuoteFallbackService.js'
 
 const CHART_URL = 'https://webql-redesign.cnbcfm.com/graphql'
 
