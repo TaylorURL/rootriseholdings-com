@@ -16,7 +16,7 @@ import {
   decimalsForInstrument,
   describeSideConstraint,
 } from '../constants/instruments/InstrumentConstants'
-import { useInstrumentQuotes } from '../lib/marketData/instrumentQuotes.js'
+import { useInstrumentQuotes } from '../hooks/markets/useInstrumentQuotes.js'
 import { useSignals } from '../context/SignalsContext'
 import { narrateInstrument } from '../lib/smc/narrate.js'
 import { cn } from '../utils/styles/ClassNameUtility'

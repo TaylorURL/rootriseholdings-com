@@ -5,7 +5,7 @@ import { DXY_SYMBOL, fetchDxy } from '../../services/markets/DXYService.js'
 import { fetchCandles } from '../../services/markets/CandleService.js'
 import { analyzeStructure } from '../../lib/smc/structure.js'
 import { presetFor } from '../../lib/smc/presets.js'
-import { useInstrumentQuotes } from '../../lib/marketData/instrumentQuotes.js'
+import { useInstrumentQuotes } from '../markets/useInstrumentQuotes.js'
 import { ctDateKey } from '../../lib/time.js'
 import { composeBriefing, editionForMoment } from '../../utils/briefings/BriefingUtility.js'
 

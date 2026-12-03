@@ -1,6 +1,6 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { cn } from '../../utils/styles/ClassNameUtility'
-import { useInstrumentQuotes } from '../../lib/marketData/instrumentQuotes.js'
+import { useInstrumentQuotes } from '../../hooks/markets/useInstrumentQuotes.js'
 import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility'
 
 function TickerItem({ quote }) {
