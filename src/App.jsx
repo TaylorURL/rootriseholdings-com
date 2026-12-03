@@ -6,7 +6,7 @@ import MarketingLayout from './components/marketing/layout/MarketingLayout'
 import ClickRipple from './components/ui/ClickRipple'
 import RoutePending from './components/layout/RoutePending'
 import { ChunkErrorBoundary } from './services/routes/LazyRouteService.jsx'
-import { useRouteMeta } from './lib/routing/routeMeta.js'
+import { useRouteMeta } from './hooks/routes/useRouteMeta.js'
 import {
   HomePage,
   LoginPage,

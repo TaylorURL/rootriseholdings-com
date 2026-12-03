@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Section } from '../../components/marketing/Section'
 import PageMasthead from '../../components/marketing/layout/PageMasthead'
 import { PRODUCT, COMPLIANCE } from '../../constants/brand/BrandConstants'
-import { BREADCRUMB_TRAILS } from '../../lib/routing/routeMeta.js'
+import { BREADCRUMB_TRAILS } from '../../hooks/routes/useRouteMeta.js'
 
 /**
  * The privacy and terms pages, rendered from one shape inside the marketing
