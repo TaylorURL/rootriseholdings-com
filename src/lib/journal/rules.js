@@ -1,6 +1,6 @@
 import { RISK_RULES } from '../../constants/risk/RiskRuleConstants.js'
 import { ctDateKey } from '../time.js'
-import { meetsMinimumRR } from './model.js'
+import { meetsMinimumRR } from '../../models/journals/Trade.js'
 
 /**
  * The rule book as a gate. `computeDayState` reduces the journal to what the

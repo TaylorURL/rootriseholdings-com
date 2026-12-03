@@ -9,7 +9,7 @@ import {
   closeTrade as closeTradeModel,
   validateTradeDraft,
   deriveTradeNumbers,
-} from '../lib/journal/model.js'
+} from '../models/journals/Trade.js'
 import { computeDayState, evaluateTradeGate } from '../lib/journal/rules.js'
 import { ctDateKey } from '../lib/time.js'
 

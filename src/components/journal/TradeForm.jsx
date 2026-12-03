@@ -15,7 +15,7 @@ import {
   deriveTradeNumbers,
   validateTradeDraft,
   suggestedSize,
-} from '../../lib/journal/model.js'
+} from '../../models/journals/Trade.js'
 import { evaluateTradeGate } from '../../lib/journal/rules.js'
 import { sessionForMoment } from '../../lib/time.js'
 import { useJournal } from '../../context/JournalContext'

@@ -8,7 +8,7 @@ import {
   allowsSide,
   describeSideConstraint,
 } from '../../constants/instruments/InstrumentConstants.js'
-import { sessionForMoment } from '../time.js'
+import { sessionForMoment } from '../../lib/time.js'
 
 /**
  * Trade model. The journal is R-based: each trade stores the dollar risk the
