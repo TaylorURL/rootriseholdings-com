@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { composeBriefing, editionForMoment } from '../src/utils/briefings/BriefingUtility.js'
-import { computeDayState } from '../src/utils/journals/JournalRuleUtility.js'
-import { analyzeStructure } from '../src/utils/smc/SMCStructureUtility.js'
+import { composeBriefing, editionForMoment } from '../BriefingUtility.js'
+import { computeDayState } from '../../journals/JournalRuleUtility.js'
+import { analyzeStructure } from '../../smc/SMCStructureUtility.js'
 
 const NOW = new Date('2026-08-21T19:30:00Z') // 14:30 CT
 
