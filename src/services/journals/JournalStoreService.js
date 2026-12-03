@@ -1,24 +1,13 @@
 /**
- * Journal persistence. One versioned record in browser storage holds trades,
- * account settings, and day plans; every mutation flows through
- * {@link saveJournal} so the storage shape stays in one file. The backend is a
- * parameter defaulting to window.localStorage, which is what lets the tests run
- * against a plain object and any other getItem/setItem store take its place.
+ * Saves the journal in browser storage as one versioned record (trades, settings, day plans).
+ * Every change goes through {@link saveJournal}. Storage is a parameter (localStorage by
+ * default), so tests can pass a plain object.
  */
 const STORAGE_KEY = 'rr.journal.v1'
 const VERSION = 1
 
-/**
- * Where the browser's own copy is kept the moment before the account's copy
- * first replaces it.
- *
- * The sync merges rather than overwrites, so in theory nothing is ever lost
- * and this is never read. It exists because "in theory" is doing real work in
- * that sentence: the merge is the first thing in this app to take two records
- * somebody typed and produce a third, and the cost of being wrong once is a
- * trading journal. One untouched copy of what the browser had, written before
- * anything is adopted, makes that recoverable rather than final.
- */
+// One untouched copy of this browser's journal, written before the first sync, so a bad
+// merge can be undone.
 const BACKUP_KEY = 'rr.journal.v1.pre-sync'
 
 export function emptyJournal() {
@@ -79,14 +68,8 @@ export function loadJournal(storage = defaultStorage()) {
 }
 
 /**
- * The journal as a file a reader can keep.
- *
- * The account holds the record now and this storage is the cache in front of
- * it, so a cleared profile is no longer the end of a journal. The file is still
- * worth having: it is the only copy that is not ours to lose, and the only one
- * a reader can read without us. It is the stored shape itself, stamped with
- * when it was written, so a file restored later is exactly the journal that was
- * saved.
+ * The journal as a file to download. It is the stored shape with a timestamp, so restoring
+ * it gives back exactly what was saved. It is the one copy that lives outside this app.
  *
  * @param {object} journal
  * @param {Date} [now]
@@ -120,17 +103,13 @@ export function saveJournal(journal, storage = defaultStorage()) {
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify(journal))
   } catch {
-    // Quota or private-mode failure — the in-memory copy still drives the UI.
+    // Storage full or private mode: the in-memory copy still drives the screen.
   }
 }
 
 /**
- * Keeps one untouched copy of what this browser held, once.
- *
- * Written before the first sync adopts anything and never overwritten
- * afterwards, because the copy worth keeping is the one from before any merge
- * ran - a second write would replace it with a record the sync had already
- * touched, which is the opposite of what it is for.
+ * Saves one copy of what this browser held, once, before the first sync. Never overwritten,
+ * since a later copy would already include merged data.
  *
  * @param {object} journal
  * @param {Storage | null} [storage]
@@ -146,15 +125,13 @@ export function backupJournalOnce(journal, storage = defaultStorage()) {
     )
     return true
   } catch {
-    // A browser that will not take the backup still gets the sync; the account
-    // copy is the durable one either way.
+    // Without the backup the sync still runs; the account copy is the lasting one.
     return false
   }
 }
 
 /**
- * The pre-sync copy, for a reader who needs to see what their browser held
- * before the account's record arrived.
+ * The pre-sync copy, showing what this browser held before the account's record arrived.
  *
  * @param {Storage | null} [storage]
  * @returns {object | null}
