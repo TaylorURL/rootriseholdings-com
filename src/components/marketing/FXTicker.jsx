@@ -4,7 +4,7 @@ import { Skeleton, SkeletonRegion } from '../ui/Skeleton'
 import { ChunkErrorBoundary, withChunkReload } from '../../lib/routing/lazyRoute.jsx'
 import { useArrived } from '../../lib/arrival.js'
 
-const FxTickerRows = lazy(withChunkReload(() => import('./FxTickerRows')))
+const FxTickerRows = lazy(withChunkReload(() => import('./FXTickerRows')))
 
 /** How many placeholder quotes stand in for the strip before any arrive. */
 const PENDING_ITEMS = 8
