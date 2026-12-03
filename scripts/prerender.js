@@ -10,7 +10,7 @@ import {
   PRERENDERED_ROUTES,
 } from '../src/lib/routing/routeMeta.data.js'
 import { FAQ } from '../src/lib/copy/faq.data.js'
-import { render } from '../dist-ssr/entry-server.js'
+import { render } from '../dist-ssr/EntryServer.js'
 
 /**
  * Writes each public route as a finished document: its own head, and its own
