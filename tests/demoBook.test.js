@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildDemoBook, DEMO_BOOK } from '../src/lib/demo/book.js'
+import { buildDemoBook, DEMO_BOOK } from '../src/utils/demo/DemoBookUtility.js'
 
 const DAY = 86_400_000
 const START = Date.UTC(2026, 0, 5, 15, 0)

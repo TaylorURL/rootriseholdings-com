@@ -7,7 +7,7 @@ import { Figure, FigureRow, PANEL_TITLE, RuleLabel } from '../components/ui/Figu
 import EquityCurveChart from '../components/charts/EquityCurveChart'
 import ChartInView from '../components/charts/ChartInViewport'
 import { useSignals } from '../context/SignalsContext'
-import { buildDemoBook, DEMO_BOOK } from '../lib/demo/book.js'
+import { buildDemoBook, DEMO_BOOK } from '../utils/demo/DemoBookUtility.js'
 import {
   INSTRUMENT_META,
   decimalsForInstrument,
