@@ -7,7 +7,7 @@ import {
   resolveSignal,
   signalFingerprint,
   signalStats,
-} from '../src/lib/signals/model.js'
+} from '../src/models/signals/Signal.js'
 import {
   WITHHELD_REASONS,
   readInstrument,

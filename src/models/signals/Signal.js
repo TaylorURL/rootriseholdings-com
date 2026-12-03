@@ -93,7 +93,7 @@ export function signalFingerprint({ symbol, timeframe, side, setup, target }) {
  * @param {object} args
  * @param {string} args.symbol
  * @param {string} args.timeframe
- * @param {object} args.call - from {@link import('../smc/signal.js').deriveTradeCall}
+ * @param {object} args.call - from {@link import('../../lib/smc/signal.js').deriveTradeCall}
  * @param {number|null} [args.price] - the live price when the call was published
  * @param {string|null} [args.venue] - the feed the call was read off
  * @param {number} [args.now] - epoch ms

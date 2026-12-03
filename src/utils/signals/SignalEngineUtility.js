@@ -5,7 +5,12 @@ import { analyzeStructure } from '../../lib/smc/structure.js'
 import { presetFor } from '../../lib/smc/presets.js'
 import { alignmentOf } from '../../lib/smc/score.js'
 import { deriveTradeCall } from '../../lib/smc/signal.js'
-import { createSignal, resolveSignal, SETTLED, signalFingerprint } from '../../lib/signals/model.js'
+import {
+  createSignal,
+  resolveSignal,
+  SETTLED,
+  signalFingerprint,
+} from '../../models/signals/Signal.js'
 
 /**
  * The pass that turns structure into a published record.

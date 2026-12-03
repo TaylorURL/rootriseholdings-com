@@ -11,7 +11,7 @@ import StandingCalls from '../components/signals/StandingCalls'
 import { Skeleton, SkeletonRegion } from '../components/ui/Skeleton'
 import { useSignals } from '../context/SignalsContext'
 import { PUBLISHED_INSTRUMENTS } from '../utils/signals/SignalEngineUtility.js'
-import { SETTLED } from '../lib/signals/model.js'
+import { SETTLED } from '../models/signals/Signal.js'
 import { requestNotificationAccess } from '../services/alerts/NotifyService.js'
 import {
   INSTRUMENT_META,
