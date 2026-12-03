@@ -3,7 +3,7 @@ import { useInView } from 'framer-motion'
 import { Skeleton, SkeletonRegion } from '../ui/Skeleton'
 import { ChunkErrorBoundary, withChunkReload } from '../../lib/routing/lazyRoute.jsx'
 import { useInstrumentQuote } from '../../lib/marketData/instrumentQuotes.js'
-import { useArrived } from '../../lib/arrival.js'
+import { useArrived } from '../../hooks/motion/useArrived.js'
 
 const LivePairChart = lazy(withChunkReload(() => import('./LivePairChart')))
 

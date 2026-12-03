@@ -2,7 +2,7 @@ import { Suspense, lazy } from 'react'
 import { cn } from '../../lib/cn'
 import { Skeleton, SkeletonRegion } from '../ui/Skeleton'
 import { ChunkErrorBoundary, withChunkReload } from '../../lib/routing/lazyRoute.jsx'
-import { useArrived } from '../../lib/arrival.js'
+import { useArrived } from '../../hooks/motion/useArrived.js'
 
 const FxTickerRows = lazy(withChunkReload(() => import('./FXTickerRows')))
 

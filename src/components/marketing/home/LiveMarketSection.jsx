@@ -4,7 +4,7 @@ import LivePairChart from '../../charts/LivePairChartAsync'
 import { PRIMARY_INSTRUMENTS } from '../../../constants/instruments/InstrumentConstants'
 import { useInstrumentQuotes } from '../../../lib/marketData/instrumentQuotes'
 import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
-import { useArrived } from '../../../lib/arrival.js'
+import { useArrived } from '../../../hooks/motion/useArrived.js'
 
 /**
  * The four charts the desk actually carries, priced live. The count in the
