@@ -16,10 +16,8 @@ import {
 import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility.js'
 
 /**
- * The signal record and the live structure read. The record comes from the server's sweep and
- * is only read here, so every device shows the same history. The structure read is recomputed
- * in the tab. Browser notifications here are the backup channel: they cover calls the server
- * has not delivered, for readers who turned them on in this browser.
+ * The record is only read here, from the server's sweep, so every device shows the same history.
+ * Browser notifications are the backup channel for calls the server has not delivered.
  */
 const SignalsContext = createContext(null)
 

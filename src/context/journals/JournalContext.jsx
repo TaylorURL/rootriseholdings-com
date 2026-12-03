@@ -19,9 +19,8 @@ import { computeDayState, evaluateTradeGate } from '../../utils/journals/Journal
 import { ctDateKey } from '../../utils/time/DeskTimeUtility.js'
 
 /**
- * Journal state for the whole app: trades, settings, day plans, and today's rule state.
- * Changes are checked here, so every page gets the same answer: a blocked trade cannot be
- * saved, and one that breaks a rule saves only after the break is acknowledged.
+ * Changes are checked here so every page gets the same answer: a blocked trade cannot be saved,
+ * and one that breaks a rule saves only after the break is acknowledged.
  */
 const JournalContext = createContext(null)
 

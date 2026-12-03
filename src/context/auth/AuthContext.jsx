@@ -15,9 +15,8 @@ import {
 } from '../../services/supabase/SupabaseService'
 
 /**
- * Sign-in state for the terminal, backed by Supabase auth. Sign-up is email and password only
- * (no confirmation mail), so an account works as soon as it is made. Components read
- * `session`, `user` and `isAuthenticated` and never touch the provider.
+ * Supabase sign-in state. Sign-up sends no confirmation mail, so an account works at once;
+ * components read `session`, `user` and `isAuthenticated`, never the provider.
  */
 const AuthContext = createContext(null)
 
