@@ -25,7 +25,7 @@ import {
   parseJournal,
   backupJournalOnce,
   loadBackupJournal,
-} from '../src/lib/journal/store.js'
+} from '../src/services/journals/JournalStoreService.js'
 
 const EQUITY = 100000
 

@@ -1,5 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { loadJournal, saveJournal, backupJournalOnce, currentEquity } from '../lib/journal/store.js'
+import {
+  loadJournal,
+  saveJournal,
+  backupJournalOnce,
+  currentEquity,
+} from '../services/journals/JournalStoreService.js'
 import { reconcile, sameRecord } from '../utils/journals/JournalMergeUtility.js'
 import { fetchJournal, pushJournal } from '../services/journals/JournalRemoteService.js'
 import { loadSupabase } from '../lib/supabase'

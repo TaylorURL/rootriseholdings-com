@@ -6,7 +6,7 @@ import {
   hasContent,
   sameRecord,
 } from '../src/utils/journals/JournalMergeUtility.js'
-import { emptyJournal } from '../src/lib/journal/store.js'
+import { emptyJournal } from '../src/services/journals/JournalStoreService.js'
 
 function trade(id, overrides = {}) {
   return {
