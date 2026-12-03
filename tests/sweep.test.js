@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import handler from '../api/sweep.js'
-import { SWEPT_INSTRUMENTS } from '../src/data/instruments.js'
+import { SWEPT_INSTRUMENTS } from '../src/constants/instruments/InstrumentConstants.js'
 
 /** A response object that records what the handler said, rather than sending it. */
 function recorder() {

@@ -15,7 +15,7 @@ import {
   INSTRUMENT_META,
   decimalsForInstrument,
   describeSideConstraint,
-} from '../data/instruments'
+} from '../constants/instruments/InstrumentConstants'
 import { useInstrumentQuotes } from '../lib/marketData/instrumentQuotes.js'
 import { useSignals } from '../context/SignalsContext'
 import { narrateInstrument } from '../lib/smc/narrate.js'

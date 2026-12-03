@@ -8,7 +8,10 @@ import EquityCurveChart from '../components/charts/EquityCurveChart'
 import ChartInView from '../components/charts/ChartInView'
 import { useSignals } from '../context/SignalsContext'
 import { buildDemoBook, DEMO_BOOK } from '../lib/demo/book.js'
-import { INSTRUMENT_META, decimalsForInstrument } from '../data/instruments'
+import {
+  INSTRUMENT_META,
+  decimalsForInstrument,
+} from '../constants/instruments/InstrumentConstants'
 import { SETUP_NAMES } from '../data/riskRules'
 import { formatCt } from '../lib/time.js'
 import { cn } from '../lib/cn'

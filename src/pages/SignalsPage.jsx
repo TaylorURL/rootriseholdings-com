@@ -13,7 +13,10 @@ import { useSignals } from '../context/SignalsContext'
 import { PUBLISHED_INSTRUMENTS } from '../lib/signals/engine.js'
 import { SETTLED } from '../lib/signals/model.js'
 import { requestNotificationAccess } from '../lib/alerts/notify.js'
-import { INSTRUMENT_META, decimalsForInstrument } from '../data/instruments'
+import {
+  INSTRUMENT_META,
+  decimalsForInstrument,
+} from '../constants/instruments/InstrumentConstants'
 import { SETUP_NAMES } from '../data/riskRules'
 import { formatInstrumentPrice, formatR, NO_VALUE } from '../lib/format'
 import { formatCt } from '../lib/time'

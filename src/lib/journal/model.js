@@ -1,5 +1,9 @@
 import { RISK_RULES, computeRewardToRisk, computeRealisedR } from '../../data/riskRules.js'
-import { INSTRUMENT_META, allowsSide, describeSideConstraint } from '../../data/instruments.js'
+import {
+  INSTRUMENT_META,
+  allowsSide,
+  describeSideConstraint,
+} from '../../constants/instruments/InstrumentConstants.js'
 import { sessionForMoment } from '../time.js'
 
 /**

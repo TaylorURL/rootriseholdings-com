@@ -5,7 +5,10 @@ import { fetchLastSweep, fetchSignals } from '../lib/signals/remote.js'
 import { describeFeedFailure } from '../lib/marketData/chartFeed.js'
 import { loadPreferences, savePreferences } from '../lib/signals/store.js'
 import { describeSignal, notificationState, sendNotification } from '../lib/alerts/notify.js'
-import { INSTRUMENT_META, decimalsForInstrument } from '../data/instruments.js'
+import {
+  INSTRUMENT_META,
+  decimalsForInstrument,
+} from '../constants/instruments/InstrumentConstants.js'
 import { formatInstrumentPrice } from '../lib/format.js'
 
 /**

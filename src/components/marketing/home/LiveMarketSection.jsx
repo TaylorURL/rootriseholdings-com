@@ -1,7 +1,7 @@
 import { Section, SectionHeading } from '../Section'
 import ChartInView from '../../charts/ChartInView'
 import LivePairChart from '../../charts/LivePairChartAsync'
-import { PRIMARY_INSTRUMENTS } from '../../../data/instruments'
+import { PRIMARY_INSTRUMENTS } from '../../../constants/instruments/InstrumentConstants'
 import { useInstrumentQuotes } from '../../../lib/marketData/instrumentQuotes'
 import { StaggerGroup, StaggerItem } from '../../motion/Stagger'
 import { useArrived } from '../../../lib/arrival.js'

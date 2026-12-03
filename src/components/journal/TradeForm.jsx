@@ -5,7 +5,10 @@ import Select from '../ui/Select'
 import SegmentedTabs from '../ui/SegmentedTabs'
 import AuthField from '../marketing/AuthField'
 import MarketingButton from '../marketing/MarketingButton'
-import { TRADED_INSTRUMENTS, INSTRUMENT_META } from '../../data/instruments'
+import {
+  TRADED_INSTRUMENTS,
+  INSTRUMENT_META,
+} from '../../constants/instruments/InstrumentConstants'
 import { RISK_RULES, SETUP_TYPES, SESSIONS } from '../../data/riskRules'
 import {
   TRADE_GRADES,

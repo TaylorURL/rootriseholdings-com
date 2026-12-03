@@ -3,7 +3,7 @@ import {
   WATCH_ONLY_INSTRUMENTS,
   INSTRUMENT_META,
   decimalsForInstrument,
-} from '../../data/instruments.js'
+} from '../../constants/instruments/InstrumentConstants.js'
 import { narrateInstrument } from '../smc/narrate.js'
 import { NO_VALUE } from '../format.js'
 import { ctMinutesOfDay, formatCt, sessionForMoment } from '../time.js'

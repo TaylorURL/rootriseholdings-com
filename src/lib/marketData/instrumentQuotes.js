@@ -1,5 +1,5 @@
 import { startTransition, useEffect, useState } from 'react'
-import { INSTRUMENTS } from '../../data/instruments.js'
+import { INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
 
 /**
  * Live quotes for the desk's instruments.

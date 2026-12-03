@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { PRIMARY_INSTRUMENTS } from '../../data/instruments.js'
+import { PRIMARY_INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
 import { fetchTodayCalendar } from '../marketData/calendar.js'
 import { DXY_SYMBOL, fetchDxy } from '../marketData/dxy.js'
 import { fetchCandles } from '../marketData/candles.js'

@@ -1,4 +1,4 @@
-import { SWEPT_INSTRUMENTS } from '../../data/instruments.js'
+import { SWEPT_INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
 import { fetchCandles } from '../marketData/candles.js'
 import { FEED_REASONS } from '../marketData/chartFeed.js'
 import { analyzeStructure } from '../smc/structure.js'

@@ -2,7 +2,10 @@ import { ArrowDownRight, ArrowUpRight, MinusCircle } from 'lucide-react'
 import Badge from '../ui/Badge'
 import { Figure, FigureRow, RULE_LABEL } from '../ui/Figures'
 import { cn } from '../../lib/cn'
-import { decimalsForInstrument, INSTRUMENT_META } from '../../data/instruments'
+import {
+  decimalsForInstrument,
+  INSTRUMENT_META,
+} from '../../constants/instruments/InstrumentConstants'
 import { SETUP_NAMES } from '../../data/riskRules'
 import { formatInstrumentPrice } from '../../lib/format'
 import { formatCt } from '../../lib/time'

@@ -1,4 +1,4 @@
-import { describeSideConstraint } from '../../data/instruments.js'
+import { describeSideConstraint } from '../../constants/instruments/InstrumentConstants.js'
 import { OTE_ZONE } from './structure.js'
 
 /**

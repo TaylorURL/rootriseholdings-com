@@ -9,7 +9,7 @@ import {
   TRADED_INSTRUMENTS,
   WATCH_ONLY_INSTRUMENTS,
   decimalsForInstrument,
-} from '../src/data/instruments.js'
+} from '../src/constants/instruments/InstrumentConstants.js'
 import { oandaInstrumentFor } from '../src/lib/marketData/oanda.js'
 import { FALLBACK_SYMBOLS, VENUE_NAMES } from '../lib/services/quotes/QuoteFallbackService.js'
 import { PUBLISHED_INSTRUMENTS } from '../src/lib/signals/engine.js'
