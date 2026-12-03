@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import marketHandler from '../api/market.js'
+import marketHandler from '../../../../api/market.js'
 import {
   FEED_REASONS,
   describeFeedFailure,
   fetchChart,
   setFeedOrigin,
-} from '../src/services/markets/ChartFeedService.js'
+} from '../ChartFeedService.js'
 
 /**
  * The feed's two answers, and the reader that has to tell them apart.
