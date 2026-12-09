@@ -47,9 +47,8 @@ function BriefingSection({ section, expanded, onToggle, onEditPlan }) {
         <span className="min-w-0 flex-1 leading-tight lg:w-[13rem] lg:flex-none">
           <span className="block truncate text-[13px] font-medium text-text">{section.title}</span>
           <span className="block truncate text-xs text-text-faint">{section.subtitle}</span>
-          {/* Below three columns there is no room beside the title, so the text moves under it. */}
-          {/* Removed from the layout, not just hidden, so a hidden copy cannot leave a blank gap
-              under an open section's heading. */}
+          {/* Under three columns the text moves below the title; display:none, not invisible,
+              so an open section leaves no blank gap. */}
           <span
             className={cn(
               'mt-0.5 block truncate text-xs text-text-muted lg:hidden',
