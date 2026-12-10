@@ -1,6 +1,7 @@
 /**
  * Run by the Vercel cron so setups are found with no tab open. Safe to run twice: publishing
- * skips standing fingerprints. A pass that reads nothing or cannot notify answers 503.
+ * skips standing fingerprints. A pass that reads nothing or cannot notify answers 503; one whose
+ * calls the notify endpoint did not deliver answers 200 and records its row as not ok.
  */
 
 import { sweep } from '../src/utils/signals/SignalEngineUtility.js'
@@ -100,6 +101,14 @@ export default async function handler(request, response) {
     const blind = read === 0 && outcome.attempted > 0
     // A refused credential means nobody hears about any call, however well the pass read.
     const deaf = announced.credential.state === 'refused'
+    // Any other way the endpoint fails leaves calls unheard too: a call it did not deliver (it stays
+    // unannounced and is retried next pass), an endpoint that did not answer the check, or one that
+    // holds nobody to tell. The pass still answers 200, but its row says it was not clean, so Job
+    // Watch tickets a run of them.
+    const undelivered =
+      announced.email.failed > 0 ||
+      announced.credential.state === 'unreachable' ||
+      announced.credential.recipients === 0
     const heartbeat = await recordSweepRun(client, {
       origin,
       instruments: outcome.attempted,
@@ -109,12 +118,12 @@ export default async function handler(request, response) {
       updated: written.updated,
       unread: outcome.unread,
       withheld: outcome.withheld,
-      ok: !blind && !deaf,
+      ok: !blind && !deaf && !undelivered,
       ms,
     })
 
     const body = {
-      ok: !blind && !deaf,
+      ok: !blind && !deaf && !undelivered,
       origin,
       standing: before.length,
       instruments: outcome.attempted,
@@ -145,6 +154,13 @@ export default async function handler(request, response) {
       response.setHeader('Cache-Control', 'no-store')
       response.status(503).json(body)
       return
+    }
+
+    if (undelivered) {
+      body.error =
+        announced.email.error ??
+        announced.credential.error ??
+        'the notifications endpoint holds no recipients, so a call would reach nobody'
     }
 
     const line = `sweep ${JSON.stringify(body)}`
