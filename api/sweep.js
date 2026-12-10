@@ -102,13 +102,10 @@ export default async function handler(request, response) {
     // A refused credential means nobody hears about any call, however well the pass read.
     const deaf = announced.credential.state === 'refused'
     // Any other way the endpoint fails leaves calls unheard too: a call it did not deliver (it stays
-    // unannounced and is retried next pass), an endpoint that did not answer the check, or one that
-    // holds nobody to tell. The pass still answers 200, but its row says it was not clean, so Job
-    // Watch tickets a run of them.
-    const undelivered =
-      announced.email.failed > 0 ||
-      announced.credential.state === 'unreachable' ||
-      announced.credential.recipients === 0
+    // unannounced and is retried next pass) or an endpoint that holds nobody to tell. The pass still
+    // answers 200, but its row says it was not clean, so Job Watch tickets a run of them. A check
+    // that went unanswered with nothing to send missed no call, so it stays a warning.
+    const undelivered = announced.email.failed > 0 || announced.credential.recipients === 0
     const heartbeat = await recordSweepRun(client, {
       origin,
       instruments: outcome.attempted,
