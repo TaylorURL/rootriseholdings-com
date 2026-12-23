@@ -54,7 +54,7 @@ export async function fetchLastSweep({ signal } = {}) {
     const supabase = await loadSupabase()
     const query = supabase
       .from('sweep_runs')
-      .select('*')
+      .select('ran_at, origin, instruments, read, published, unread, withheld, ok')
       .order('ran_at', { ascending: false })
       .limit(1)
     const { data, error } = signal ? await query.abortSignal(signal) : await query
