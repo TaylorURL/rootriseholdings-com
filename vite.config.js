@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { pageFragments } from './scripts/pageFragments.js'
 import { routeDocuments } from './scripts/routeDocuments.js'
 
 // Dev and preview have no functions, so this proxy stands in for api/calendar and api/market,
@@ -19,7 +20,7 @@ const proxy = {
 }
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), routeDocuments()],
+  plugins: [react(), pageFragments(), routeDocuments()],
   preview: { proxy },
   server: { proxy },
   build: {

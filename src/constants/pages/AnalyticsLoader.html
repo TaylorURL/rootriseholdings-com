@@ -1,0 +1,11 @@
+<!-- Traffic analytics. The site key is public on purpose: the collector only accepts it
+     from this site. It loads after the page does, so it can't slow the first screen. -->
+<script>
+  addEventListener('load', function () {
+    var tracker = document.createElement('script')
+    tracker.src = 'https://gujgtjqqurildqurpffh.supabase.co/functions/v1/analytics-tracker'
+    tracker.dataset.site = 'sa_40ab2ff4219c902d25c7d08ec8d5230a'
+    tracker.crossOrigin = 'anonymous'
+    document.head.appendChild(tracker)
+  })
+</script>

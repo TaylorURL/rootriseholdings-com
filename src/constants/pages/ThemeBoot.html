@@ -1,0 +1,18 @@
+<script>
+  // Resolve the theme before first paint to avoid a flash: stored choice →
+  // OS preference → dark default. Mirrors src/context/themes/ThemeContext.jsx.
+  ;(function () {
+    try {
+      var stored = localStorage.getItem('rr.theme')
+      var theme =
+        stored === 'light' || stored === 'dark' || stored === 'gray'
+          ? stored
+          : window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark'
+      document.documentElement.setAttribute('data-theme', theme)
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark')
+    }
+  })()
+</script>
