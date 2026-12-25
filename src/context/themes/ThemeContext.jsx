@@ -39,7 +39,7 @@ function readInitialTheme() {
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(readInitialTheme)
   // A prerendered page cannot know the reader's theme, so shells carry none until the app
-  // runs. Until then the tokens come from the page root, set by the inline script in index.html.
+  // runs. Until then the tokens come from the page root, set by constants/pages/ThemeBoot.html.
   const [resolved, setResolved] = useState(false)
 
   // A transition, so this update cannot hit boundaries still hydrating, which would make React
