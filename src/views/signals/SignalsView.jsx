@@ -12,13 +12,11 @@ import TradeCallCard from '../../components/signals/TradeCallCard'
 import StandingCalls from '../../components/signals/StandingCalls'
 import { Skeleton, SkeletonRegion } from '../../components/ui/Skeleton'
 import { useSignals } from '../../hooks/signals/useSignals'
-import { PUBLISHED_INSTRUMENTS } from '../../utils/signals/SignalEngineUtility.js'
+import { PUBLISHED_INSTRUMENTS } from '../../services/signals/SignalEngineService.js'
 import { SETTLED } from '../../models/signals/Signal.js'
 import { requestNotificationAccess } from '../../services/notifications/NotifyService.js'
-import {
-  INSTRUMENT_META,
-  decimalsForInstrument,
-} from '../../constants/instruments/InstrumentConstants'
+import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants'
+import { decimalsForInstrument } from '../../utils/instruments/InstrumentUtility'
 import { SETUP_NAMES } from '../../constants/risk/RiskRuleConstants'
 import { formatInstrumentPrice, formatR, NO_VALUE } from '../../utils/formatting/FormatUtility'
 import { formatCt } from '../../utils/time/DeskTimeUtility'

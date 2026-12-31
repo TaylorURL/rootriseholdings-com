@@ -1,4 +1,4 @@
-import { expectancyInR } from '../../constants/risk/RiskRuleConstants.js'
+import { expectancyInR } from '../risk/RiskMathUtility.js'
 import { ctDateKey } from '../time/DeskTimeUtility.js'
 
 // Stats over closed trades, in R first and dollars second. Callers pass already-filtered

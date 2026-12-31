@@ -1,3 +1,5 @@
+import { rebaseJournal } from '../../utils/journals/JournalMergeUtility.js'
+
 /**
  * The journal in browser storage as one versioned record. Storage is a parameter (localStorage
  * by default), so tests can pass a plain object.
@@ -47,6 +49,7 @@ function normalizeJournal(parsed) {
     trades: parsed.trades,
     settings: { ...base.settings, ...(parsed.settings ?? {}) },
     plans: parsed.plans ?? {},
+    ...(parsed.removals ? { removals: parsed.removals } : {}),
   }
 }
 
@@ -93,15 +96,26 @@ export function parseJournal(text) {
 }
 
 /**
+ * Another tab may have saved since this one last did, so its changes are carried over before the
+ * write instead of being overwritten.
+ *
  * @param {object} journal
  * @param {Storage | null} [storage]
+ * @param {object | null} [base] - what this tab last read or saved
+ * @returns {object | null} the journal now in storage, or null when it could not be written
  */
-export function saveJournal(journal, storage = defaultStorage()) {
-  if (!storage) return
+export function saveJournal(journal, storage = defaultStorage(), base = null) {
+  if (!storage) return null
   try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(journal))
+    let kept = journal
+    const raw = base ? storage.getItem(STORAGE_KEY) : null
+    const stored = raw ? parseJournal(raw) : null
+    if (stored) kept = rebaseJournal(base, journal, stored)
+    storage.setItem(STORAGE_KEY, JSON.stringify(kept))
+    return kept
   } catch {
     // Storage full or private mode: the in-memory copy still drives the screen.
+    return null
   }
 }
 

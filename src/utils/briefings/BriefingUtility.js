@@ -2,8 +2,8 @@ import { RISK_RULES, RISK_RULES_DESCRIPTIONS } from '../../constants/risk/RiskRu
 import {
   WATCH_ONLY_INSTRUMENTS,
   INSTRUMENT_META,
-  decimalsForInstrument,
 } from '../../constants/instruments/InstrumentConstants.js'
+import { decimalsForInstrument } from '../instruments/InstrumentUtility.js'
 import { narrateInstrument } from '../smc/SMCNarrationUtility.js'
 import { NO_VALUE } from '../formatting/FormatUtility.js'
 import { ctMinutesOfDay, formatCt, sessionForMoment } from '../time/DeskTimeUtility.js'

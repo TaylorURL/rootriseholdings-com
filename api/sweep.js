@@ -1,10 +1,9 @@
 /**
- * Run by the Vercel cron so setups are found with no tab open. Safe to run twice: publishing
- * skips standing fingerprints. A pass that reads nothing or cannot notify answers 503; one whose
- * calls the notify endpoint did not deliver answers 200 and records its row as not ok.
+ * Run by the Vercel cron so setups are found with no tab open. Safe to run twice at once: a
+ * standing call is never published again, and a settled one is never scored again.
  */
 
-import { sweep } from '../src/utils/signals/SignalEngineUtility.js'
+import { sweep } from '../src/services/signals/SignalEngineService.js'
 import { setFeedOrigin } from '../src/services/markets/ChartFeedService.js'
 import { clearCandleCache } from '../src/services/markets/CandleService.js'
 import { ORIGIN } from '../src/constants/routes/RouteMetaConstants.js'
@@ -101,10 +100,8 @@ export default async function handler(request, response) {
     const blind = read === 0 && outcome.attempted > 0
     // A refused credential means nobody hears about any call, however well the pass read.
     const deaf = announced.credential.state === 'refused'
-    // Any other way the endpoint fails leaves calls unheard too: a call it did not deliver (it stays
-    // unannounced and is retried next pass) or an endpoint that holds nobody to tell. The pass still
-    // answers 200, but its row says it was not clean, so Job Watch tickets a run of them. A check
-    // that went unanswered with nothing to send missed no call, so it stays a warning.
+    // A call that was not delivered, or nobody on the list, makes the pass not ok. An unanswered
+    // check with nothing to send missed no call, so it is only a warning.
     const undelivered = announced.email.failed > 0 || announced.credential.recipients === 0
     const heartbeat = await recordSweepRun(client, {
       origin,

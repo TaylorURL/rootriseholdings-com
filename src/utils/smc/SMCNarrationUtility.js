@@ -1,4 +1,4 @@
-import { describeSideConstraint } from '../../constants/instruments/InstrumentConstants.js'
+import { describeSideConstraint } from '../instruments/InstrumentUtility.js'
 import { OTE_ZONE } from './SMCStructureUtility.js'
 
 // Turns a structure read into briefing text. Every sentence restates a computed value, so the

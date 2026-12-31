@@ -15,9 +15,11 @@ import {
   INSTRUMENTS,
   INSTRUMENT_CATEGORIES,
   INSTRUMENT_META,
+} from '../../constants/instruments/InstrumentConstants'
+import {
   decimalsForInstrument,
   describeSideConstraint,
-} from '../../constants/instruments/InstrumentConstants'
+} from '../../utils/instruments/InstrumentUtility'
 import { useInstrumentQuotes } from '../../hooks/markets/useInstrumentQuotes.js'
 import { useSignals } from '../../hooks/signals/useSignals'
 import { narrateInstrument } from '../../utils/smc/SMCNarrationUtility.js'

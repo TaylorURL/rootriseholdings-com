@@ -20,10 +20,8 @@ import {
   GRID_STROKE,
   LOSS,
   ZERO_STROKE,
-  formatDayTick,
-  formatUsdTick,
-  niceTicks,
 } from '../../constants/charts/ChartThemeConstants'
+import { formatDayTick, formatUsdTick, niceTicks } from '../../utils/charts/ChartAxisUtility'
 import PageHeader from '../../components/ui/PageHeader'
 import Card from '../../components/ui/Card'
 import { Figure } from '../../components/ui/Figure'

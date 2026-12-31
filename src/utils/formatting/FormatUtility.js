@@ -1,7 +1,5 @@
-import {
-  decimalsForInstrument,
-  INSTRUMENT_META,
-} from '../../constants/instruments/InstrumentConstants.js'
+import { decimalsForInstrument } from '../instruments/InstrumentUtility.js'
+import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants.js'
 
 /**
  * @param {number} value

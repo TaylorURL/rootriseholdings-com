@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import { titleForPath } from '../../constants/navigation/NavigationConstants'
+import { titleForPath } from '../../utils/navigation/NavigationUtility'
 import { cn } from '../../utils/styles/ClassNameUtility'
 
 // The top of a page. The heading shows only when it says something the top bar doesn't,
