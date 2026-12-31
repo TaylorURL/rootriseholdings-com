@@ -1,4 +1,4 @@
-import { formatDayTick } from '../../../constants/charts/ChartThemeConstants'
+import { formatDayTick } from '../../../utils/charts/ChartAxisUtility'
 import { ChartTooltipShell, TooltipRow } from '../../../components/charts/ChartTooltip'
 import { formatCurrency, formatR, signedColor } from '../../../utils/formatting/FormatUtility'
 

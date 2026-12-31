@@ -1,13 +1,7 @@
-import {
-  RISK_RULES,
-  computeRewardToRisk,
-  computeRealisedR,
-} from '../../constants/risk/RiskRuleConstants.js'
-import {
-  INSTRUMENT_META,
-  allowsSide,
-  describeSideConstraint,
-} from '../../constants/instruments/InstrumentConstants.js'
+import { RISK_RULES } from '../../constants/risk/RiskRuleConstants.js'
+import { computeRewardToRisk, computeRealisedR } from '../risk/RiskMathUtility.js'
+import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants.js'
+import { allowsSide, describeSideConstraint } from '../instruments/InstrumentUtility.js'
 import { sessionForMoment } from '../../utils/time/DeskTimeUtility.js'
 
 /**

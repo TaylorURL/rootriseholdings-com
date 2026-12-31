@@ -24,7 +24,8 @@ A trading desk's journal, signal record and daily market briefing at `/app` (beh
 ## Journal storage
 
 - Each account's journal is one jsonb row: one versioned document, the same one the backup downloads.
-- Two devices editing at once is last-writer-wins on the whole row, but the client merges when it finds records on both sides, so both sets of trades survive.
+- A save only replaces the version it read (`updated_at`). If another device saved first, the client re-reads the row, carries its own edits onto it and tries again. Two tabs in one browser do the same through local storage.
+- A deleted trade or firm leaves a dated mark in the document's `removals`. Merging deletes only what is marked, so an old copy on another device cannot bring it back.
 - Row level security limits each journal to its owner. Only the service role writes signals.
 
 ## Commands

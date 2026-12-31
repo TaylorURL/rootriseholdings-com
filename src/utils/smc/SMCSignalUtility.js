@@ -1,8 +1,6 @@
-import {
-  allowsSide,
-  describeSideConstraint,
-} from '../../constants/instruments/InstrumentConstants.js'
-import { RISK_RULES, computeRewardToRisk } from '../../constants/risk/RiskRuleConstants.js'
+import { allowsSide, describeSideConstraint } from '../instruments/InstrumentUtility.js'
+import { RISK_RULES } from '../../constants/risk/RiskRuleConstants.js'
+import { computeRewardToRisk } from '../risk/RiskMathUtility.js'
 import { MAX_REVERSAL_RISK, MIN_CONTINUATION_SCORE, scoreStructure } from './SMCScoreUtility.js'
 
 /**

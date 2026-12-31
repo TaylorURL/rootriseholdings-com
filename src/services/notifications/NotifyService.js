@@ -33,7 +33,6 @@ export async function requestNotificationAccess() {
  * Sends one notification, if allowed. The tag is the signal's id, so a re-render or a second tab
  * cannot stack copies of the same call.
  *
- *
  * @param {object} args
  * @param {string} args.title
  * @param {string} args.body

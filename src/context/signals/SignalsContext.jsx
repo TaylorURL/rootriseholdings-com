@@ -1,5 +1,8 @@
 import { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { PUBLISHED_INSTRUMENTS, readInstrument } from '../../utils/signals/SignalEngineUtility.js'
+import {
+  PUBLISHED_INSTRUMENTS,
+  readInstrument,
+} from '../../services/signals/SignalEngineService.js'
 import { SETTLED, signalStats } from '../../models/signals/Signal.js'
 import { fetchLastSweep, fetchSignals } from '../../services/signals/SignalRemoteService.js'
 import { describeFeedFailure } from '../../services/markets/ChartFeedService.js'
@@ -9,10 +12,8 @@ import {
   notificationState,
   sendNotification,
 } from '../../services/notifications/NotifyService.js'
-import {
-  INSTRUMENT_META,
-  decimalsForInstrument,
-} from '../../constants/instruments/InstrumentConstants.js'
+import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants.js'
+import { decimalsForInstrument } from '../../utils/instruments/InstrumentUtility.js'
 import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility.js'
 
 /**

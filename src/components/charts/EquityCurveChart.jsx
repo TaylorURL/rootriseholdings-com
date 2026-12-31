@@ -21,10 +21,8 @@ import {
   GRID_STROKE,
   LOSS,
   REFERENCE_LABEL,
-  formatDayTick,
-  formatUsdTick,
-  niceTicks,
 } from '../../constants/charts/ChartThemeConstants'
+import { formatDayTick, formatUsdTick, niceTicks } from '../../utils/charts/ChartAxisUtility'
 
 /**
  * The line is colored by whether the balance is above or below the start. The tooltip states the

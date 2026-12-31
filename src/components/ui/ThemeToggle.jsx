@@ -12,7 +12,6 @@ const NEXT = {
 /**
  * Steps through the dark, light and gray themes, saved in the theme context.
  *
- *
  * @param {object} props
  * @param {string} [props.className] - extra classes on the button
  */

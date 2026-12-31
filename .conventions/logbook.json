@@ -1,0 +1,24 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 189,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "src/context/journals/JournalContext.jsx": "every delete, undo and backup restore writes its deletion marks, so a stale copy on another device merges correctly at sign-in",
+    "src/services/journals/JournalStoreService.js": "a refused browser write leaves the merge base where it was, and an emptied browser copy changes nothing",
+    "lib/services/signals/SignalStoreService.js": "the announcement stamp is not claimed before sending, because a repeated alert costs less than a lost one",
+    "src/services/journals/JournalRemoteService.js": "an account that could not be read is never written; the next edit tries again",
+    "src/utils/journals/JournalRemovalUtility.js": "deletions are kept as dated marks inside the journal document, because a copy that only lacks an entry cannot say whether it was deleted",
+    "src/utils/journals/JournalMergeUtility.js": "when two devices change the same entry, the later deletion mark decides and the account's copy wins a tie, so nothing entered is lost",
+    "src/constants/routes/RouteConstants.jsx": "a table of lazily loaded pages, so it stays a constant",
+    "lib/services/signals/__tests__": "the sweep tests cover api/sweep.js but live here, because every file under api/ is served as an endpoint",
+    "src/services/signals/__tests__/SignalEngineService.test.js": "kept with the file it covers",
+    "src/services/signals/SignalEngineService.js": "it reads the feed as part of its job, so it is a service, not a helper"
+  },
+  "misses": []
+}

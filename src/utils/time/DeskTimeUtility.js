@@ -1,4 +1,4 @@
-import { sessionForCtMinutes } from '../../constants/risk/RiskRuleConstants.js'
+import { SESSIONS } from '../../constants/risk/RiskRuleConstants.js'
 
 /**
  * Trading days, sessions and briefing editions are all in CT, so every date bucket goes through
@@ -50,6 +50,21 @@ export function ctMinutesOfDay(value) {
 }
 
 /**
+ * @param {number} minutes - minutes since midnight, Central Time
+ * @returns {string | null} matching session id, or null between sessions
+ */
+export function sessionForCtMinutes(minutes) {
+  for (const session of SESSIONS) {
+    const wraps = session.endMinCT < session.startMinCT
+    const inWindow = wraps
+      ? minutes >= session.startMinCT || minutes < session.endMinCT
+      : minutes >= session.startMinCT && minutes < session.endMinCT
+    if (inWindow) return session.id
+  }
+  return null
+}
+
+/**
  * @param {Date | string | number} value
  * @returns {string | null} the desk session the moment falls in, or null
  */
@@ -60,7 +75,6 @@ export function sessionForMoment(value) {
 /**
  * Formats a moment in Central Time. Intl refuses `dateStyle` or `timeStyle` mixed with single
  * fields, so either style replaces the default fields instead of adding to them.
- *
  *
  * @param {Date | string | number} value
  * @param {object} [options] - Intl.DateTimeFormat options merged over the default

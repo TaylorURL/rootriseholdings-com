@@ -8,7 +8,7 @@ import {
 } from '../../../utils/markets/OANDAUtility.js'
 import { normalizeCalendar } from '../CalendarService.js'
 import { ctDateKey, ctMinutesOfDay, sessionForMoment } from '../../../utils/time/DeskTimeUtility.js'
-import { sessionForCtMinutes } from '../../../constants/risk/RiskRuleConstants.js'
+import { sessionForCtMinutes } from '../../../utils/time/DeskTimeUtility.js'
 import { editionForMoment } from '../../../utils/briefings/BriefingUtility.js'
 
 // A chart response as the feed returns it: price arrays lined up with the timestamps, with

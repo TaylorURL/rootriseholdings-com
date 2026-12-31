@@ -8,14 +8,14 @@ import {
   SWEPT_INSTRUMENTS,
   TRADED_INSTRUMENTS,
   WATCH_ONLY_INSTRUMENTS,
-  decimalsForInstrument,
 } from '../InstrumentConstants.js'
+import { decimalsForInstrument } from '../../../utils/instruments/InstrumentUtility.js'
 import { oandaInstrumentFor } from '../../../utils/markets/OANDAUtility.js'
 import {
   FALLBACK_SYMBOLS,
   VENUE_NAMES,
 } from '../../../../lib/services/markets/QuoteFallbackService.js'
-import { PUBLISHED_INSTRUMENTS } from '../../../utils/signals/SignalEngineUtility.js'
+import { PUBLISHED_INSTRUMENTS } from '../../../services/signals/SignalEngineService.js'
 import { formatInstrumentPrice } from '../../../utils/formatting/FormatUtility.js'
 
 const NO_FALLBACK = new Set()

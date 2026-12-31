@@ -4,10 +4,8 @@ import { Figure } from '../ui/Figure'
 import { FigureRow } from '../ui/FigureRow'
 import { RULE_LABEL } from '../../constants/ui/TextStyleConstants'
 import { cn } from '../../utils/styles/ClassNameUtility'
-import {
-  decimalsForInstrument,
-  INSTRUMENT_META,
-} from '../../constants/instruments/InstrumentConstants'
+import { decimalsForInstrument } from '../../utils/instruments/InstrumentUtility'
+import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants'
 import { SETUP_NAMES } from '../../constants/risk/RiskRuleConstants'
 import { formatInstrumentPrice } from '../../utils/formatting/FormatUtility'
 import { formatCt } from '../../utils/time/DeskTimeUtility'

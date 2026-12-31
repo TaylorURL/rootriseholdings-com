@@ -5,8 +5,9 @@ import {
   backupJournalOnce,
   currentEquity,
 } from '../../services/journals/JournalStoreService.js'
-import { reconcile, sameRecord } from '../../utils/journals/JournalMergeUtility.js'
-import { fetchJournal, pushJournal } from '../../services/journals/JournalRemoteService.js'
+import { rebaseJournal, sameRecord } from '../../utils/journals/JournalMergeUtility.js'
+import { markKept, markRemoved, replaceRecord } from '../../utils/journals/JournalRemovalUtility.js'
+import { syncJournal } from '../../services/journals/JournalRemoteService.js'
 import { loadSupabase } from '../../services/supabase/SupabaseService'
 import { useAuth } from '../../hooks/auth/useAuth.js'
 import {
@@ -42,104 +43,80 @@ export function JournalProvider({ children }) {
   const userId = user?.id ?? null
   useMinuteTick()
 
-  // Null until the first sync answers. Nothing is pushed before then, or a new device would
-  // overwrite an account it never read.
-  const syncedFor = useRef(null)
-  /** The record the account is known to be holding, so an unchanged one is not resent. */
-  const lastPushed = useRef(null)
+  // The account as last read or written, tagged with its user. Null until the first sync answers,
+  // and nothing is written before then.
+  const account = useRef(null)
+  const signedInAs = useRef(userId)
+  signedInAs.current = userId
+  const saved = useRef(journal)
+  const busy = useRef(false)
+  const failedFor = useRef(null)
+  const [turn, setTurn] = useState(0)
   const [sync, setSync] = useState({ state: 'idle', outcome: null, error: null })
 
   useEffect(() => {
-    saveJournal(journal)
+    const held = saveJournal(journal, undefined, saved.current)
+    // A refused write leaves storage, and so the base for the next merge, as it was.
+    if (!held) return
+    saved.current = held
+    // Another tab's changes came back with the save.
+    if (held !== journal) setJournal((current) => rebaseJournal(journal, current, held))
   }, [journal])
 
   /**
-   * Merges the account's journal with this browser's, once per sign-in. Signed out, only local
-   * storage is used. Signed in, the account is the record and local storage is its cache.
+   * The first exchange after sign-in merges the account with this browser's copy; later ones save
+   * edits once typing stops. One runs at a time, so a save always knows the version it replaces.
    */
   useEffect(() => {
     if (!userId) {
-      syncedFor.current = null
-      lastPushed.current = null
+      account.current = null
+      failedFor.current = null
       setSync({ state: 'idle', outcome: null, error: null })
       return
     }
-    if (syncedFor.current === userId) return
+    // The running exchange bumps `turn` when it ends, which brings this effect back.
+    if (busy.current) return
+    const known = account.current?.userId === userId ? account.current : null
+    if (known && sameRecord(known.record, journal)) return
+    // After a failure, wait for the next edit instead of retrying in a loop.
+    if (failedFor.current?.userId === userId && failedFor.current.journal === journal) return
 
-    let active = true
-    setSync({ state: 'syncing', outcome: null, error: null })
-
-    const run = async () => {
-      const supabase = await loadSupabase()
-      const remote = await fetchJournal(supabase, userId)
-      if (!active) return
-
-      // Merge the current record, not the one captured when the fetch started, so edits made
-      // during the fetch are kept.
-      let decision = null
-      setJournal((current) => {
-        decision = reconcile(current, remote)
-        if (!decision.adopt) return current
-        // Save the untouched local copy before anything replaces it.
-        backupJournalOnce(current)
-        return decision.adopt
-      })
-
-      if (!active || !decision) return
-
-      if (decision.push) {
-        const written = await pushJournal(supabase, userId, decision.push, {
-          migrated: decision.migrated,
-        })
-        if (!active) return
-        if (!written.ok) {
-          setSync({ state: 'failed', outcome: decision.outcome, error: written.error })
-          return
+    if (!known) setSync({ state: 'syncing', outcome: null, error: null })
+    const timer = setTimeout(
+      async () => {
+        busy.current = true
+        const sent = journal
+        let result
+        try {
+          result = await syncJournal(await loadSupabase(), userId, sent, known)
+        } catch (cause) {
+          result = { ok: false, outcome: null, error: String(cause?.message ?? cause), known }
         }
-      }
+        busy.current = false
+        setTurn((value) => value + 1)
+        if (signedInAs.current !== userId) return
 
-      lastPushed.current = decision.push ?? decision.adopt ?? remote.record
-      syncedFor.current = userId
-      setSync({
-        state: remote.state === 'unavailable' || remote.state === 'error' ? 'failed' : 'synced',
-        outcome: decision.outcome,
-        error: remote.error,
-      })
-    }
-
-    run()
-    return () => {
-      active = false
-    }
-  }, [userId])
-
-  /**
-   * Pushes later changes once typing stops (a form writes on every keystroke). Waits for the
-   * first sync, so an edit never reaches the account before the merge.
-   */
-  useEffect(() => {
-    if (!userId || syncedFor.current !== userId) return
-    // Skip an unchanged record, or the first render after sign-in would push it straight back.
-    if (lastPushed.current !== null && sameRecord(lastPushed.current, journal)) return
-
-    let active = true
-    const timer = setTimeout(async () => {
-      const supabase = await loadSupabase()
-      if (!active) return
-      const written = await pushJournal(supabase, userId, journal)
-      if (!active) return
-      if (written.ok) lastPushed.current = journal
-      setSync((previous) =>
-        written.ok
-          ? { state: 'synced', outcome: previous.outcome, error: null }
-          : { state: 'failed', outcome: previous.outcome, error: written.error }
-      )
-    }, PUSH_DEBOUNCE_MS)
-    return () => {
-      active = false
-      clearTimeout(timer)
-    }
-  }, [journal, userId, sync.state])
+        failedFor.current = result.ok ? null : { userId, journal: sent }
+        if (result.known) account.current = { ...result.known, userId }
+        if (result.ok) {
+          const held = result.known.record
+          if (!sameRecord(held, sent)) {
+            // Save the untouched local copy before anything replaces it.
+            if (!known) backupJournalOnce(sent)
+            // Edits made while the exchange ran are carried onto its result.
+            setJournal((current) => rebaseJournal(sent, current, held))
+          }
+        }
+        setSync((previous) => ({
+          state: result.ok ? 'synced' : 'failed',
+          outcome: result.outcome ?? previous.outcome,
+          error: result.error,
+        }))
+      },
+      known ? PUSH_DEBOUNCE_MS : 0
+    )
+    return () => clearTimeout(timer)
+  }, [journal, userId, turn])
 
   const equity = currentEquity(journal)
   const dayState = useMemo(
@@ -189,7 +166,7 @@ export function JournalProvider({ children }) {
 
   const deleteTrade = useCallback((tradeId) => {
     setJournal((previous) => ({
-      ...previous,
+      ...markRemoved(previous, tradeId),
       trades: previous.trades.filter((trade) => trade.id !== tradeId),
     }))
   }, [])
@@ -203,13 +180,13 @@ export function JournalProvider({ children }) {
       const trades = [...previous.trades, trade].sort(
         (a, b) => new Date(a.openedAt) - new Date(b.openedAt)
       )
-      return { ...previous, trades }
+      return { ...markKept(previous, trade.id), trades }
     })
   }, [])
 
   /** Replaces the whole record, which is what restoring a backup file is. */
   const replaceJournal = useCallback((record) => {
-    setJournal(record)
+    setJournal((previous) => replaceRecord(previous, record))
   }, [])
 
   const updateSettings = useCallback((patch) => {
@@ -222,7 +199,7 @@ export function JournalProvider({ children }) {
         ? previous.settings.firms.map((entry) => (entry.id === firm.id ? firm : entry))
         : [...previous.settings.firms, firm]
       return {
-        ...previous,
+        ...markKept(previous, firm.id),
         settings: {
           ...previous.settings,
           firms,
@@ -236,7 +213,7 @@ export function JournalProvider({ children }) {
     setJournal((previous) => {
       const firms = previous.settings.firms.filter((entry) => entry.id !== firmId)
       return {
-        ...previous,
+        ...markRemoved(previous, firmId),
         settings: {
           ...previous.settings,
           firms,

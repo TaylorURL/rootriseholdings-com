@@ -11,10 +11,8 @@ import EquityCurveChart from '../../components/charts/EquityCurveChart'
 import ChartInViewport from '../../components/charts/ChartInViewport'
 import { useSignals } from '../../hooks/signals/useSignals'
 import { buildDemoBook, DEMO_BOOK } from '../../utils/demo/DemoBookUtility.js'
-import {
-  INSTRUMENT_META,
-  decimalsForInstrument,
-} from '../../constants/instruments/InstrumentConstants'
+import { INSTRUMENT_META } from '../../constants/instruments/InstrumentConstants'
+import { decimalsForInstrument } from '../../utils/instruments/InstrumentUtility'
 import { SETUP_NAMES } from '../../constants/risk/RiskRuleConstants'
 import { formatCt } from '../../utils/time/DeskTimeUtility.js'
 import { cn } from '../../utils/styles/ClassNameUtility'

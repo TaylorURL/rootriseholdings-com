@@ -1,15 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createSignal } from '../../../models/signals/Signal.js'
-import { clearCandleCache } from '../../../services/markets/CandleService.js'
-import { deriveTradeCall } from '../../smc/SMCSignalUtility.js'
-import { bar, read } from '../../smc/__tests__/TradeSetup.js'
+import { clearCandleCache } from '../../markets/CandleService.js'
+import { deriveTradeCall } from '../../../utils/smc/SMCSignalUtility.js'
+import { bar, read } from '../../../utils/smc/__tests__/TradeSetup.js'
 import {
   WITHHELD_REASONS,
   readInstrument,
   scoreAgainstRead,
   sweep,
-} from '../SignalEngineUtility.js'
+} from '../SignalEngineService.js'
 
 // Gold's venues differ by tens of dollars, and a scale error hits targets before stops,
 // so a call is not scored against a venue it was not made on.

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { pageFragments } from './scripts/pageFragments.js'
-import { routeDocuments } from './scripts/routeDocuments.js'
+import { pageFragments } from './scripts/PageFragmentService.js'
+import { routeDocuments } from './scripts/RouteDocumentService.js'
 
 // Dev and preview have no functions, so this proxy stands in for api/calendar and api/market,
 // with a browser user-agent because the market feed refuses requests without one.

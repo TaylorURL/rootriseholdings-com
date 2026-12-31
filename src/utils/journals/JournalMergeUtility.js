@@ -1,3 +1,5 @@
+import { mergeRemovals, withoutRemoved } from './JournalRemovalUtility.js'
+
 /**
  * Nothing either side holds is lost: trades, firms and plans join by identity, and plain values
  * take the account's copy, since every other device reads it.
@@ -72,12 +74,17 @@ export function mergeJournals(mine, theirs) {
   if (!theirs) return mine
   if (!mine) return theirs
 
-  const firms = mergeFirms(mine.settings?.firms ?? [], theirs.settings?.firms ?? [])
+  const removals = mergeRemovals(mine.removals, theirs.removals)
+  const firms = withoutRemoved(
+    mergeFirms(mine.settings?.firms ?? [], theirs.settings?.firms ?? []),
+    removals
+  )
 
   return {
     ...theirs,
     version: theirs.version ?? mine.version,
-    trades: mergeTrades(mine.trades ?? [], theirs.trades ?? []),
+    removals,
+    trades: withoutRemoved(mergeTrades(mine.trades ?? [], theirs.trades ?? []), removals),
     settings: {
       ...mine.settings,
       ...theirs.settings,
@@ -97,6 +104,53 @@ export function mergeJournals(mine, theirs) {
   }
 }
 
+// One setting, whichever side changed it; the account's copy when both did.
+function pick(base, mine, theirs) {
+  return sameRecord(theirs, base) ? mine : sameRecord(mine, base) ? theirs : (theirs ?? mine)
+}
+
+function rebaseValues(base = {}, mine = {}, theirs = {}) {
+  const merged = {}
+  for (const key of new Set([...Object.keys(theirs), ...Object.keys(mine)])) {
+    const kept = pick(base[key], mine[key], theirs[key])
+    if (kept !== undefined) merged[key] = kept
+  }
+  return merged
+}
+
+/**
+ * Like mergeJournals, but given the starting record both sides came from, so a setting changed
+ * here is not undone by an older copy. A blank copy, from emptied storage, changes nothing.
+ *
+ * @returns {object}
+ */
+export function rebaseJournal(base, mine, theirs) {
+  if (!theirs || !(hasContent(theirs) || theirs.removals)) return mine
+  if (!base) return mergeJournals(mine, theirs)
+  if (sameRecord(base, theirs)) return mine
+
+  const merged = mergeJournals(mine, theirs)
+  const { firms } = merged.settings
+  const baseFirms = new Map((base.settings?.firms ?? []).map((firm) => [firm.id, firm]))
+  const myFirms = new Map((mine.settings?.firms ?? []).map((firm) => [firm.id, firm]))
+  const settings = rebaseValues(base.settings, mine.settings, theirs.settings)
+  return {
+    ...merged,
+    settings: {
+      ...settings,
+      pointValues: rebaseValues(
+        base.settings?.pointValues,
+        mine.settings?.pointValues,
+        theirs.settings?.pointValues
+      ),
+      firms: firms.map((firm) =>
+        myFirms.has(firm.id) ? pick(baseFirms.get(firm.id), myFirms.get(firm.id), firm) : firm
+      ),
+      activeFirmId: mergeActiveFirmId(null, settings.activeFirmId, firms),
+    },
+  }
+}
+
 /**
  * Compares two records by content, ignoring key order, so an unchanged merge is not
  * written back on every load.
@@ -112,7 +166,10 @@ export function sameRecord(a, b) {
 function stable(value) {
   if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null'
   if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`
-  const keys = Object.keys(value).sort()
+  // JSON drops undefined fields, so a stored copy must still match the record it came from.
+  const keys = Object.keys(value)
+    .filter((key) => value[key] !== undefined)
+    .sort()
   return `{${keys.map((key) => `${JSON.stringify(key)}:${stable(value[key])}`).join(',')}}`
 }
 

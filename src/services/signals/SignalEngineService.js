@@ -1,10 +1,10 @@
 import { SWEPT_INSTRUMENTS } from '../../constants/instruments/InstrumentConstants.js'
-import { fetchCandles } from '../../services/markets/CandleService.js'
-import { FEED_REASONS } from '../../services/markets/ChartFeedService.js'
-import { analyzeStructure } from '../smc/SMCStructureUtility.js'
-import { presetFor } from '../smc/SMCPresetUtility.js'
-import { alignmentOf } from '../smc/SMCScoreUtility.js'
-import { deriveTradeCall } from '../smc/SMCSignalUtility.js'
+import { fetchCandles } from '../markets/CandleService.js'
+import { FEED_REASONS } from '../markets/ChartFeedService.js'
+import { analyzeStructure } from '../../utils/smc/SMCStructureUtility.js'
+import { presetFor } from '../../utils/smc/SMCPresetUtility.js'
+import { alignmentOf } from '../../utils/smc/SMCScoreUtility.js'
+import { deriveTradeCall } from '../../utils/smc/SMCSignalUtility.js'
 import {
   createSignal,
   resolveSignal,
