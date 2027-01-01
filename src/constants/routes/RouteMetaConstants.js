@@ -5,7 +5,7 @@
 const ORIGIN = 'https://www.rootriseholdings.com'
 
 const DEFAULT_META = {
-  title: 'Root & Rise · Trade on Structure',
+  title: 'Root & Rise · Smart Money Concepts Trading Desk',
   description:
     'Root & Rise is a Smart Money Concepts trading desk: structure read on gold and the US indices, a rule-gated journal, and a daily briefing from live data.',
 }
@@ -30,7 +30,7 @@ const ROUTE_META = {
   '/contact': {
     title: 'Contact · Root & Rise Trading Desk',
     description:
-      'Reach the Root & Rise desk about the platform, the rule book, or access. One inbox, read by the person who runs it: no form routing, queue, or sales follow-up.',
+      'Reach the Root & Rise desk about the platform, the rule book, or access. One inbox, read by the person who runs it, with no queue or sales follow-up.',
   },
   '/app': {
     title: 'Dashboard · Root & Rise Terminal',
